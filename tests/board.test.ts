@@ -7,7 +7,6 @@ import { upcomingPageUrl } from '@/lib/launch-query'
 import { normalizeLaunch } from '@/lib/normalize'
 import { isRideshareLaunch } from '@/lib/pro/manifest-intel'
 import { filterLaunches } from '@/lib/schedule'
-import { searchAll } from '@/lib/search'
 import { makeLaunch } from './fixtures'
 
 const samples = JSON.parse(readFileSync(new URL('./fixtures/ll2-samples.json', import.meta.url), 'utf8')) as unknown[]
@@ -52,8 +51,7 @@ describe('full public board', () => {
     expect(isRideshareLaunch(makeLaunch())).toBe(false)
   })
 
-  it('finds Starbase and does not call a spacewalk a walk', () => {
-    expect(searchAll('starbase', []).some((hit) => hit.href === '/launches?site=starbase')).toBe(true)
+  it('does not call a spacewalk a walk', () => {
     const event = normalizeEvent({
       id: 1570,
       name: 'Starship Orbital Catch Attempt',

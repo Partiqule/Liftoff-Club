@@ -27,10 +27,8 @@ describe('live board cache', () => {
     expect(newer.toISOString()).not.toBe(older.toISOString())
     expect(launchLastModified(null, fetchedAt).toISOString()).toBe(fetchedAt)
     const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8')
-    const day = readFileSync(new URL('../components/launch-day.tsx', import.meta.url), 'utf8')
     expect(css).not.toMatch(/box-shadow:\s*0\s+0/)
     expect(css).not.toContain('dayglow')
-    expect(day).not.toContain('dayglow')
   })
 
   it('keeps the next launch in the shell and leaves a flown row out', () => {

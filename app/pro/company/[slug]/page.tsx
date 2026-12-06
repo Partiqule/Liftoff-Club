@@ -87,9 +87,6 @@ export default async function CompanyTimelinePage({ params }: { params: Promise<
         ))}
       </ul>
       {shown.length === 0 ? <p className="note">No public launch, test, award, or filing is tied to this company yet.</p> : null}
-      <p>
-        <Link href={`/companies/${company.slug}`}>Family profile</Link>
-      </p>
     </main>
   )
 }

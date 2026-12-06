@@ -67,7 +67,7 @@ export function Tonight() {
       {place ? (
         <div className="hero-actions">
           <Link className="btn" href="/sky/finder">
-            Plan the viewing
+            Point at the sky
           </Link>
         </div>
       ) : null}

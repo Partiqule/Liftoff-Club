@@ -66,7 +66,7 @@ export function dueAlerts(input: {
       id,
       title: `Soon: ${launch.name}`,
       body,
-      url: `/launches/${launch.id}/day`,
+      url: `/launches/${launch.id}`,
       when,
     })
   }

@@ -1,29 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { AiOrbit } from '@/components/ai-orbit'
-import { AskLaunch } from '@/components/ask-launch'
 import { GlossaryText } from '@/components/glossary-text'
 import { CalendarLinks } from '@/components/calendar-links'
 import { Countdown } from '@/components/countdown'
-import { JobsCorner } from '@/components/jobs'
 import { LocalTime } from '@/components/local-time'
 import { LaunchViewed } from '@/components/analytics'
 import { LaunchRemind } from '@/components/launch-remind'
 import { ShareLaunch } from '@/components/share-launch'
-import { OrbitGlobe } from '@/components/orbit-globe'
-import { RocketFigure } from '@/components/rocket-figure'
 import { StatusStamp } from '@/components/status-stamp'
 import { VisibilityCard } from '@/components/visibility-card'
-import { aiNotesForLaunch } from '@/lib/ai-orbit'
 import { explainLaunch } from '@/lib/explain'
-import { orbitSpecForLaunch } from '@/lib/orbit-pattern'
-import { starshipChangeFor } from '@/lib/starship-changes'
 import { getLaunch, getLaunches, launchesToPrerender } from '@/lib/launches'
 import { publishedReason } from '@/lib/slip'
-import { slipsFor } from '@/lib/slip-store'
 import { spotsForLaunch } from '@/lib/viewing-spots'
-import { rocketId } from '@/lib/rocket-photos'
 import { HOME_COPY } from '@/lib/home-copy'
 import { siteUrl } from '@/lib/site'
 
@@ -49,13 +39,9 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
   const launch = await getLaunch(id)
   if (!launch) notFound()
   const story = await explainLaunch(launch)
-  const aiNotes = aiNotesForLaunch(launch)
   const loose = /day|month|year|quarter|week/i.test(launch.precision ?? '')
-  const history = await slipsFor(launch.id)
   const reason = publishedReason(launch)
   const spots = spotsForLaunch(launch.padName, launch.padLocation)
-  const orbit = orbitSpecForLaunch(launch)
-  const change = starshipChangeFor(launch.name)
   return (
     <main id="content" className="wrap page">
       <LaunchViewed />
@@ -81,14 +67,8 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
             {HOME_COPY.see}
           </a>
         </p>
-        <p className="day-link">
-          <Link className="btn btn-quiet" href={`/launches/${launch.id}/day`}>
-            Launch day
-          </Link>
-        </p>
         <LaunchRemind launchId={launch.id} />
         <ShareLaunch name={launch.name} net={launch.net} url={`${siteUrl()}/launches/${launch.id}`} />
-        <RocketFigure rocketName={launch.rocketName} />
       </div>
       <div className="detail-grid">
         <article>
@@ -99,35 +79,15 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
           <p className="story when-adult">
             <GlossaryText text={story.adult} />
           </p>
-          <p className="meta">
-            {story.source === 'model'
-              ? 'Story drafted by a model from the public listing and cached on the server.'
-              : 'Story written from the public listing. A model key can be added later; none is required.'}
-          </p>
-          <AiOrbit notes={aiNotes} />
           <div id="from-here">
             <VisibilityCard launch={launch} />
           </div>
-          {orbit ? <OrbitGlobe spec={orbit} /> : null}
-          {change ? (
-            <>
-              <h2>What changed from the last flight</h2>
-              <p>
-                <GlossaryText text={change.note} />
-              </p>
-              <p className="meta">
-                Source: <a href={change.sourceUrl}>{change.sourceTitle}</a>
-              </p>
-            </>
-          ) : null}
         </article>
         <aside>
           <p className="kicker">Flight plate</p>
           <dl className="plate">
             <dt>Rocket</dt>
-            <dd>
-              <Link href={`/rockets/${rocketId(launch.rocketName)}`}>{launch.rocketName}</Link>
-            </dd>
+            <dd>{launch.rocketName}</dd>
             <dt>Pad</dt>
             <dd>{launch.padName}</dd>
             <dt>Orbit</dt>
@@ -168,78 +128,8 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
               <GlossaryText text={launch.landingDescription} />
             </p>
           ) : null}
-          <div className="when-adult">
-            <p className="kicker">The record</p>
-            <dl className="plate">
-              <dt>Destination</dt>
-              <dd>{launch.spacecraftDestination ? <GlossaryText text={launch.spacecraftDestination} /> : 'Not listed'}</dd>
-              <dt>Customers</dt>
-              <dd>
-                {launch.manifest.filter((item) => item.role !== 'provider').map((item) => item.company).filter((name, index, all) => all.indexOf(name) === index).join(', ') ||
-                  'Not named'}
-              </dd>
-              {launch.boosterSerial ? (
-                <>
-                  <dt>History</dt>
-                  <dd>
-                    {[
-                      launch.boosterReused === true ? 'Flown before' : launch.boosterReused === false ? 'First flight' : null,
-                      launch.boosterCareerFlights ? `${launch.boosterCareerFlights} flights` : null,
-                      launch.boosterSuccessfulLandings != null ? `${launch.boosterSuccessfulLandings} landings` : null,
-                      launch.previousFlightName ? `Last: ${launch.previousFlightName}` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ') || 'No extra history'}
-                  </dd>
-                </>
-              ) : null}
-            </dl>
-            {launch.webcasts?.length ? (
-              <div className="tickets">
-                {launch.webcasts.map((video) => (
-                  <a key={video.url} className="ticket" href={video.url}>
-                    {video.title}
-                  </a>
-                ))}
-              </div>
-            ) : null}
-            <h2>What changed</h2>
-            <p>
-              Status is {launch.statusName}. The clock below uses the time zone saved on this device.
-            </p>
-            {launch.net ? (
-              <p className="meta">
-                <LocalTime iso={launch.net} />
-              </p>
-            ) : (
-              <p className="meta">Time not set</p>
-            )}
-            <p>{reason ? `Reason: ${reason}` : 'No reason was published.'}</p>
-            {launch.infoUrl ? (
-              <p className="meta">
-                <a href={launch.infoUrl}>Source page</a>
-              </p>
-            ) : null}
-            {history.length > 1 ? (
-              <ul className="jobs">
-                {history.slice(1).map((point) => (
-                  <li key={`${point.at}-${point.status}`}>
-                    <p>
-                      {point.status}
-                      {point.net ? (
-                        <>
-                          {' · '}
-                          <LocalTime iso={point.net} />
-                        </>
-                      ) : null}
-                    </p>
-                    <p className="meta">{point.reason ? `Reason: ${point.reason}` : 'No reason was published.'}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <h2>Clock changes</h2>
-            {(launch.updates ?? []).length === 0 ? <p className="note">No public note of a scrub or delay.</p> : null}
+          <p>{reason ? `Reason: ${reason}` : 'No reason was published.'}</p>
+          {(launch.updates ?? []).length > 0 ? (
             <ul className="jobs">
               {(launch.updates ?? []).map((update) => (
                 <li key={`${update.at ?? 'note'}-${update.text.slice(0, 24)}`}>
@@ -254,7 +144,7 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
                 </li>
               ))}
             </ul>
-          </div>
+          ) : null}
           <div className="tickets" style={{ marginTop: '1rem' }}>
             {launch.webcastUrl ? (
               <a className="ticket" href={launch.webcastUrl}>
@@ -311,8 +201,6 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
           </p>
         </section>
       ) : null}
-      <JobsCorner launch={launch} />
-      <AskLaunch launchId={launch.id} />
       <CalendarLinks launch={launch} baseUrl={siteUrl()} />
     </main>
   )

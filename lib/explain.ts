@@ -67,15 +67,16 @@ export function templateExplain(launch: LaunchCore): Explainer {
   } else if (isCrew(launch)) {
     const ship = launch.spacecraftName ? ` in a ship called ${launch.spacecraftName}` : ''
     const dest = launch.spacecraftDestination ? ` They are headed for ${launch.spacecraftDestination}.` : ''
-    kid = `People are riding this ${rocket}${ship}. ${provider} is launching them from ${where}.${dest} Everyone who loves them will be watching the clock.`
+    kid = `People are riding this ${rocket}${ship}. They launch from ${where}.${dest} Everyone who loves them will be watching the clock.`
   } else if (isClassified(launch)) {
-    kid = `${provider} is launching a ${rocket} from ${where}. The owner of the cargo has not said what is on board. Families can still watch the rocket fly. We just do not get to know the boxes inside.`
+    kid = `A ${rocket} is launching from ${where}. The owner of the cargo has not said what is on board. Families can still watch the rocket fly. We just do not get to know the boxes inside.`
   } else if (/moon|lunar|artemis/i.test(`${launch.name} ${launch.missionName ?? ''} ${launch.orbitName ?? ''} ${launch.spacecraftDestination ?? ''}`)) {
-    kid = `This ${rocket} is aimed farther than a lap around Earth. ${provider} is sending it from ${where}${carrying ? `, carrying ${carrying}` : ''}. The ride starts as a very loud climb, then a long quiet coast.`
+    kid = `This ${rocket} is aimed farther than a lap around Earth. It leaves from ${where}${carrying ? `, carrying ${carrying}` : ''}. The ride starts as a very loud climb, then a long quiet coast.`
   } else if (isCargo(launch)) {
-    kid = `${provider} is sending ${launch.spacecraftName ?? 'a cargo ship'} up on a ${rocket} from ${where}. It is a delivery run for people already in space: food, experiments, and spare parts.`
+    const shipName = launch.spacecraftName ?? 'A cargo ship'
+    kid = `${shipName} is going up on a ${rocket} from ${where}. It is a delivery run for people already in space: food, experiments, and spare parts.`
   } else if (/test|demo|maiden/i.test(`${launch.missionType ?? ''} ${launch.name}`)) {
-    kid = `This is a practice flight. ${provider} is flying a ${rocket} from ${where} to learn whether the rocket behaves. The cargo matters, and so does the simple question: did it work?`
+    kid = `This is a practice flight. A ${rocket} is flying from ${where} to learn whether the rocket behaves. The cargo matters, and so does the simple question: did it work?`
   } else {
     const customers = launch.customers
       .map((agency) => agency.name)
@@ -86,11 +87,11 @@ export function templateExplain(launch: LaunchCore): Explainer {
       : customers.length > 0
         ? `It is for ${customers.join(' and ')}.`
         : 'The public listing does not name a cargo yet.'
-    kid = `${provider} is launching a rocket called ${rocket} from ${where}. ${cargoSentence}${orbitLine ? ` ${orbitLine}` : ''}`
+    kid = `A rocket called ${rocket} is launching from ${where}. ${cargoSentence}${orbitLine ? ` ${orbitLine}` : ''}`
   }
 
   const adultBits = [
-    `${provider} is flying a ${rocket} from ${launch.padName}${launch.padLocation ? `, ${launch.padLocation}` : ''}.`,
+    `A ${rocket} is flying from ${launch.padName}${launch.padLocation ? `, ${launch.padLocation}` : ''}.`,
     launch.missionName ? `Mission: ${launch.missionName}.` : null,
     launch.missionDescription ? launch.missionDescription.replace(/\s+/g, ' ').trim() : null,
     launch.orbitName ? `Planned orbit: ${launch.orbitName}.` : null,
