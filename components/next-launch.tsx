@@ -6,6 +6,7 @@ import { Countdown } from '@/components/countdown'
 import { LocationPrompt } from '@/components/location-prompt'
 import { useClub } from '@/components/club-provider'
 import { useZonedText } from '@/components/use-zone'
+import { StatusStamp } from '@/components/status-stamp'
 import { VisibilityCard } from '@/components/visibility-card'
 import { HOME_COPY, missionTitle, placeLine, rocketTitle } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
@@ -30,6 +31,9 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
   return (
     <section className="next-card wrap">
       <p className="kicker">{HOME_COPY.kicker}</p>
+      <p className="next-status">
+        <StatusStamp abbrev={launch.statusAbbrev} name={launch.statusName} />
+      </p>
       <Link className="next-title" href={`/launches/${launch.id}`}>
         <h1>{rocketTitle(launch)}</h1>
         {mission ? <p className="next-mission">{mission}</p> : null}

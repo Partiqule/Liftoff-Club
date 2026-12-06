@@ -49,5 +49,7 @@ describe('simple home', () => {
     expect(launches).not.toContain('SpaceX')
     expect(copy).not.toContain('Thanksgiving')
     expect(read('components/next-launch.tsx')).toContain('VisibilityCard')
+    expect(read('components/next-launch.tsx')).toContain('StatusStamp')
+    expect(read('components/next-launch.tsx')).not.toContain('Trail')
   })
 })
