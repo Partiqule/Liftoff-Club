@@ -5,7 +5,7 @@ import { PhoneAlerts } from '@/components/phone-alerts'
 import { useClub } from '@/components/club-provider'
 import { defaultSettings } from '@/lib/settings'
 
-export function SettingsPanel({ providers }: { providers: string[] }) {
+export function SettingsPanel() {
   const { settings, updateSettings, notifyPermission, enableNotifications } = useClub()
   const notes = settings.notifications
   return (
@@ -96,45 +96,6 @@ export function SettingsPanel({ providers }: { providers: string[] }) {
             </button>
           ))}
         </div>
-        <div className="choice" role="group" aria-label="Which providers">
-          {(
-            [
-              ['all', 'All providers'],
-              ['spacex', 'SpaceX only'],
-              ['chosen', 'Choose'],
-            ] as const
-          ).map(([mode, label]) => (
-            <button
-              key={mode}
-              className="btn btn-quiet"
-              type="button"
-              aria-pressed={notes.providerMode === mode}
-              onClick={() => updateSettings({ ...settings, notifications: { ...notes, providerMode: mode } })}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {notes.providerMode === 'chosen' ? (
-          <div>
-            {providers.map((provider) => {
-              const on = notes.providers.includes(provider)
-              return (
-                <label className="check" key={provider}>
-                  <input
-                    type="checkbox"
-                    checked={on}
-                    onChange={() => {
-                      const next = on ? notes.providers.filter((item) => item !== provider) : [...notes.providers, provider]
-                      updateSettings({ ...settings, notifications: { ...notes, providers: next } })
-                    }}
-                  />
-                  <span>{provider}</span>
-                </label>
-              )
-            })}
-          </div>
-        ) : null}
         <label className="check">
           <input
             type="checkbox"
@@ -150,51 +111,6 @@ export function SettingsPanel({ providers }: { providers: string[] }) {
             onChange={(event) => updateSettings({ ...settings, notifications: { ...notes, includeSky: event.target.checked } })}
           />
           <span>Include space station and Starlink passes</span>
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={notes.starlinkTrains}
-            onChange={(event) => updateSettings({ ...settings, notifications: { ...notes, starlinkTrains: event.target.checked } })}
-          />
-          <span>Alert me about a recent Starlink train. Times are approximate.</span>
-        </label>
-        <p className="kicker">Saved rules</p>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={notes.rules.starship}
-            onChange={(event) =>
-              updateSettings({ ...settings, notifications: { ...notes, rules: { ...notes.rules, starship: event.target.checked } } })
-            }
-          />
-          <span>Any Starship</span>
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={notes.rules.visibleFromHere}
-            onChange={(event) =>
-              updateSettings({
-                ...settings,
-                notifications: { ...notes, rules: { ...notes.rules, visibleFromHere: event.target.checked } },
-              })
-            }
-          />
-          <span>Anything we might see from here</span>
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={notes.rules.hourWithWeather}
-            onChange={(event) =>
-              updateSettings({
-                ...settings,
-                notifications: { ...notes, rules: { ...notes.rules, hourWithWeather: event.target.checked } },
-              })
-            }
-          />
-          <span>One hour before, with the sky call</span>
         </label>
       </section>
 

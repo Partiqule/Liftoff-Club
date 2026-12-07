@@ -104,7 +104,7 @@ function notice(launch: LaunchSnap, kind: PushNotice['kind'], title: string, bod
     kind,
     title,
     body,
-    url: `/launches/${launch.id}/day`,
+    url: `/launches/${launch.id}`,
     tag: `${kind}:${launch.id}`,
     mark,
     net: launch.net,

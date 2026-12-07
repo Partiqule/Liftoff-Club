@@ -1,14 +1,21 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { BUILD_STORY } from '@/lib/about-build'
+import { RADAR_COPY } from '@/lib/radar'
 
-describe('build case study', () => {
-  it('covers the story a recruiter needs, without invented counts', () => {
-    const text = BUILD_STORY.flatMap((section) => [section.title, ...section.paragraphs, ...(section.points ?? [])]).join('\n')
-    expect(BUILD_STORY.map((section) => section.id)).toEqual(['why', 'who', 'data', 'architecture', 'design', 'next'])
-    for (const phrase of ['Launch Library 2', 'CelesTrak', 'Natural Earth', 'Gloock', 'Inclusive Sans', 'Barlow', 'clock is not set', 'approximate']) {
-      expect(text).toContain(phrase)
+function read(path: string): string {
+  return readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+}
+
+describe('source credits', () => {
+  it('keeps CelesTrak and the NASA Blue Marble credit on the family site', () => {
+    const footer = read('components/footer.tsx')
+    const globe = read('components/home-globe-fallback.tsx')
+    const radar = Object.values(RADAR_COPY).join('\n')
+    for (const text of [footer, globe, radar]) {
+      expect(text).toContain('CelesTrak')
+      expect(text).toContain('NASA')
+      expect(text.toLowerCase()).not.toContain('walk')
+      expect(text).toContain('NASA Blue Marble')
     }
-    expect(text).not.toMatch(/\b\d{2,}\s+(users|families|customers|launches a day)\b/i)
-    expect(text.toLowerCase()).not.toContain('walk')
   })
 })

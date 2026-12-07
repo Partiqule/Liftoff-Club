@@ -8,7 +8,6 @@ import { compass8, heightPhrase } from '@/lib/geo'
 import { leadPass } from '@/lib/planner'
 import { isVisibleTrain } from '@/lib/trains'
 import { watchingPlace } from '@/lib/places'
-import { Trail } from '@/components/trail'
 import { zoneAbbrev } from '@/lib/pro/time'
 import { formatClock } from '@/lib/time'
 import { useZonedText } from '@/components/use-zone'
@@ -32,7 +31,6 @@ export function Tonight() {
   return (
     <section className={`tonight wrap light-${tone}`} aria-busy={skyState === 'loading' || skyState === 'idle'}>
       <p className="kicker">{place ? town : 'Your sky'}</p>
-      <Trail tone={tone} span="hero" />
       <h1>Tonight</h1>
       {place ? <p className="meta">Watching from {place.label}</p> : <LocationPrompt />}
       {who && direction && clock ? (
@@ -67,7 +65,7 @@ export function Tonight() {
       {place ? (
         <div className="hero-actions">
           <Link className="btn" href="/sky/finder">
-            Plan the viewing
+            Point at the sky
           </Link>
         </div>
       ) : null}

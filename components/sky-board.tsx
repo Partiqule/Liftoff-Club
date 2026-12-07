@@ -4,7 +4,6 @@ import { useClub } from '@/components/club-provider'
 import { watchingPlace } from '@/lib/places'
 import { compass8, heightPhrase } from '@/lib/geo'
 import { bestPasses, planForPass } from '@/lib/planner'
-import { Trail } from '@/components/trail'
 import { useZonedText } from '@/components/use-zone'
 import { formatClock } from '@/lib/time'
 import { zoneAbbrev } from '@/lib/pro/time'
@@ -79,7 +78,6 @@ function PassList({
         return (
           <li className={`pass light-${tone}`} key={pass.id}>
             <div>
-              <Trail tone={tone} />
               <div className="pass-time">{clock}</div>
               <div className="meta">{Math.round(pass.durationSec / 60)} min</div>
             </div>

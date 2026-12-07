@@ -137,7 +137,7 @@ describe('sky finder words', () => {
         riseAzimuth: null,
       }),
     ).toBe('ISS is marked on the map')
-    const files = ['components/sky-finder.tsx', 'components/sky-finder-card.tsx', 'components/sky-dome.tsx', 'lib/sky-point.ts', 'ios/App/App/Info.plist']
+    const files = ['components/sky-finder.tsx', 'components/sky-dome.tsx', 'lib/sky-point.ts', 'ios/App/App/Info.plist']
     for (const file of files) {
       const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
       expect(source.toLowerCase()).not.toContain('walk')

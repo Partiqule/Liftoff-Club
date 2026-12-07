@@ -73,7 +73,6 @@ describe('parent phone polish', () => {
     const files = [
       'app/launches/page.tsx',
       'app/glossary/page.tsx',
-      'app/brief/page.tsx',
       'app/error.tsx',
       'app/not-found.tsx',
       'components/tonight.tsx',
@@ -86,7 +85,7 @@ describe('parent phone polish', () => {
       expect(source).not.toMatch(/[—–]/)
     }
     expect(read('app/launches/page.tsx')).toContain('Launches')
-    expect(read('app/launches/page.tsx')).toContain('Next SpaceX')
+    expect(read('app/launches/page.tsx')).not.toContain('SpaceX')
     expect(read('components/home-live.tsx')).not.toContain('home-links')
     expect(read('components/tonight.tsx')).not.toContain('Ad astra')
     expect(read('components/sky-board.tsx')).toContain('if (!place || skyState === \'error\') return null')

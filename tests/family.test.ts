@@ -128,7 +128,7 @@ describe('alerts', () => {
       already: new Set(),
     })
     expect(visible).toHaveLength(1)
-    expect(visible[0].url).toContain('/day')
+    expect(visible[0].url).toBe('/launches/launch-1')
   })
 })
 
