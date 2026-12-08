@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import { Cited } from '@/components/pro/cited'
 import { MonthChart } from '@/components/pro/month-chart'
 import { TrackerTable } from '@/components/pro/tracker-table'
-import { previewSlice } from '@/lib/pro/access-gate'
 import { loadProBoard } from '@/lib/pro/load'
-import { readViewer } from '@/lib/pro/viewer'
 
 export const revalidate = 3600
 export const maxDuration = 60
@@ -15,9 +13,8 @@ export const metadata: Metadata = {
 }
 
 export default async function TrackerPage() {
-  const viewer = await readViewer()
   const { rows } = await loadProBoard()
-  const shown = previewSlice(rows, viewer.level, 2)
+  const shown = rows
   return (
     <main id="content" className="wrap page">
       <p className="kicker">Competitors and constellations</p>

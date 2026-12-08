@@ -8,14 +8,14 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: { default: 'Pro', template: '%s · Liftoff Club Pro' },
-  description: 'Liftoff Club Pro is a desk for space industry teams who need launch, manifest, and constellation intel. Free during early access.',
+  description: 'Liftoff Club Pro is a desk for space industry teams who need launch, manifest, and constellation intel. Free.',
 }
 
 export default async function ProLayout({ children }: { children: ReactNode }) {
   const viewer = await readViewer()
   return (
-    <ProShell level={viewer.level} email={viewer.email}>
-      <PreviewBanner level={viewer.level} email={viewer.email} />
+    <ProShell email={viewer.email}>
+      <PreviewBanner email={viewer.email} />
       {children}
     </ProShell>
   )

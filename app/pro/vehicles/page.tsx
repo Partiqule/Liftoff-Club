@@ -1,23 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { previewSlice } from '@/lib/pro/access-gate'
+import { FREE_LINE } from '@/lib/pro/access-gate'
 import { VEHICLES, type VehicleCell } from '@/lib/pro/vehicles'
-import { readViewer } from '@/lib/pro/viewer'
 
 export const metadata: Metadata = {
   title: 'Vehicles',
   description: 'Published payload capacity and price lines for launch vehicles. A blank rate stays unpublished.',
 }
 
-export default async function VehiclesPage() {
-  const viewer = await readViewer()
-  const rows = previewSlice(VEHICLES, viewer.level, 2)
+export default function VehiclesPage() {
+  const rows = VEHICLES
   return (
     <main id="content" className="wrap page">
       <p className="kicker">Capacity and price</p>
       <h1>Vehicles</h1>
       <p className="lede">Each figure is copied from a public page, with the link and the date we read it. If that page does not state the figure, the cell says not published.</p>
-      <p className="meta">Free during early access.</p>
+      <p className="meta">{FREE_LINE}</p>
       <div className="pro-scroll">
         <table className="pro-table">
           <thead>

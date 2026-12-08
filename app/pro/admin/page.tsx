@@ -30,8 +30,8 @@ export default async function AdminPage() {
   return (
     <main id="content" className="wrap page">
       <p className="kicker">Admin</p>
-      <h1>Early access</h1>
-      <p className="lede">Every sign up is listed here. A new request is approved on its own and the sign in link goes out with the note. Revoke closes a desk. The family site stays account free.</p>
+      <h1>Sign up notes</h1>
+      <p className="lede">Notes from the access form stay in this list. They do not open or close the desk. The desk is free. The family site stays account free.</p>
       {viewer.admin ? null : <p className="note">Enter the admin token, or sign in with an email on the admin list.</p>}
       <AdminDesk rows={rows} />
     </main>

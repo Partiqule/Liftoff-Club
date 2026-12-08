@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { companiesOnBoard } from '@/lib/company-board'
 import { CONSTELLATIONS } from '@/lib/constellation-data'
-import { previewSlice } from '@/lib/pro/access-gate'
 import { loadProBoard } from '@/lib/pro/load'
-import { readViewer } from '@/lib/pro/viewer'
 
 export const revalidate = 3600
 
@@ -14,10 +12,9 @@ export const metadata: Metadata = {
 }
 
 export default async function BriefIndex() {
-  const viewer = await readViewer()
   const { board } = await loadProBoard()
-  const companies = previewSlice(companiesOnBoard(board.launches).sort((a, b) => a.name.localeCompare(b.name)), viewer.level, 3)
-  const constellations = previewSlice(CONSTELLATIONS, viewer.level, 2)
+  const companies = companiesOnBoard(board.launches).sort((a, b) => a.name.localeCompare(b.name))
+  const constellations = CONSTELLATIONS
   return (
     <main id="content" className="wrap page">
       <p className="kicker">One page brief</p>

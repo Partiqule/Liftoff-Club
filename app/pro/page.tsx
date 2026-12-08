@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { OpenAccessButton } from '@/components/pro/open-access'
 import { TierCompare } from '@/components/tier-compare'
 import { TrackerTable } from '@/components/pro/tracker-table'
-import { previewSlice } from '@/lib/pro/access-gate'
 import { PRO_COPY } from '@/lib/pro/copy'
 import { loadProBoard } from '@/lib/pro/load'
-import { readViewer } from '@/lib/pro/viewer'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,9 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ProHome() {
-  const viewer = await readViewer()
   const { rows } = await loadProBoard()
-  const shown = previewSlice(rows, viewer.level, 2)
   return (
     <main id="content" className="wrap page pro-home">
       <p className="kicker">Industry desk</p>
@@ -26,13 +21,6 @@ export default async function ProHome() {
       <p className="lede">{PRO_COPY.lede}</p>
       <p className="meta">{PRO_COPY.offer}</p>
       <TierCompare />
-      {viewer.level === 'full' ? (
-        <p className="meta">You are signed in. {PRO_COPY.offer}</p>
-      ) : (
-        <p>
-          <OpenAccessButton />
-        </p>
-      )}
       <div className="pro-personas">
         <section className="pro-card">
           <h2>{PRO_COPY.companyTitle}</h2>
@@ -65,7 +53,7 @@ export default async function ProHome() {
       </div>
       <h2>Sample of the tracker</h2>
       <p className="lede">These rows are the live public records. A blank cell means we do not have a sourced figure. A brief is a one page sheet you choose from the list.</p>
-      <TrackerTable rows={shown} />
+      <TrackerTable rows={rows} />
       <p>
         <Link href="/pro/tracker">Open the full tracker</Link>
       </p>

@@ -63,7 +63,8 @@ describe('digest gate', () => {
     expect(digestShouldSend({ event: 'workflow_dispatch', admin: false, now: new Date('2026-11-17T18:00:00Z') })).toBe(true)
     expect(digestShouldSend({ event: null, admin: true, now: new Date('2026-11-17T18:00:00Z') })).toBe(true)
     const text = `${digestText({ title: 'Liftoff Club Pro digest', windowLabel: 'The next seven days.', launches: [], tests: [], slips: [], filings: [] }, 'https://liftoffclub.app')}\n${digestConfirmText('https://liftoffclub.app/in').text}`
-    expect(text).toContain('Free during early access.')
+    expect(text).toContain('Free.')
+    expect(text).not.toContain('early access')
     expect(commerceFree(text)).toBe(true)
     expect(text.toLowerCase()).not.toContain('walk')
   })

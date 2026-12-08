@@ -5,11 +5,10 @@ import { companiesOnBoard } from '@/lib/company-board'
 import { getCatalogCompany } from '@/lib/companies'
 import { eventsForCompany, getEvents } from '@/lib/events'
 import { getLaunches } from '@/lib/launches'
-import { previewSlice } from '@/lib/pro/access-gate'
+import { FREE_LINE } from '@/lib/pro/access-gate'
 import { awardsForCompany } from '@/lib/pro/awards-feed'
 import { loadFilings } from '@/lib/pro/filings-feed'
 import { mergeTimeline, type TimelineItem } from '@/lib/pro/timeline'
-import { readViewer } from '@/lib/pro/viewer'
 import { launchMatchesCompany } from '@/lib/business/review'
 
 export const dynamic = 'force-dynamic'
@@ -22,13 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CompanyTimelinePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const viewer = await readViewer()
   const board = await getLaunches()
   const company = getCatalogCompany(slug) ?? companiesOnBoard(board.launches).find((item) => item.slug === slug) ?? null
   if (!company) notFound()
   const events = await getEvents()
   const filings = await loadFilings()
-  const awards = viewer.level === 'full' ? await awardsForCompany(company.name) : []
+  const awards = await awardsForCompany(company.name)
   const names = new Set([company.name.toLowerCase()])
   const launches = board.launches.filter((launch) => launchMatchesCompany(launch, slug))
   const items = mergeTimeline([
@@ -67,13 +65,13 @@ export default async function CompanyTimelinePage({ params }: { params: Promise<
         href: row.url,
       })),
   ])
-  const shown = previewSlice(items, viewer.level, 4)
+  const shown = items
   return (
     <main id="content" className="wrap page">
       <p className="kicker">Timeline</p>
       <h1>{company.name}</h1>
       <p className="lede">{company.brief}</p>
-      <p className="meta">Newest first. Free during early access.</p>
+      <p className="meta">Newest first. {FREE_LINE}</p>
       <ul className="pro-cards">
         {shown.map((item) => (
           <li key={item.id} className="pro-card">

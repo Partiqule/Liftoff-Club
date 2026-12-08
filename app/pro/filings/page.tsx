@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import { previewSlice } from '@/lib/pro/access-gate'
+import { FREE_LINE } from '@/lib/pro/access-gate'
 import { filterFilings } from '@/lib/pro/filings-model'
 import { loadFilings } from '@/lib/pro/filings-feed'
-import { readViewer } from '@/lib/pro/viewer'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,18 +11,16 @@ export const metadata: Metadata = {
 }
 
 export default async function FilingsPage({ searchParams }: { searchParams: Promise<{ company?: string; type?: string }> }) {
-  const viewer = await readViewer()
   const query = await searchParams
   const board = await loadFilings()
-  const filtered = filterFilings(board.rows, query)
-  const rows = previewSlice(filtered, viewer.level, 3)
+  const rows = filterFilings(board.rows, query)
   const types = [...new Set(board.rows.map((row) => row.type))].sort()
   return (
     <main id="content" className="wrap page">
       <p className="kicker">Spectrum</p>
       <h1>Filings</h1>
       <p className="lede">Recent FCC filings whose text mentions a satellite, a space station, or an earth station. Each row links to the public document.</p>
-      <p className="meta">Free during early access.</p>
+      <p className="meta">{FREE_LINE}</p>
       {board.notice ? <p className="note">{board.notice}</p> : null}
       <form className="pro-filters" method="get">
         <label className="pro-field">

@@ -4,8 +4,8 @@
  */
 export const PRO_COPY = {
   title: 'Liftoff Club Pro',
-  lede: 'A desk for people who sell, study, or write about spaceflight. The family site stays free. This desk is the pilot.',
-  offer: 'Free during early access.',
+  lede: 'A desk for people who sell, study, or write about spaceflight. The family site stays free. This desk is open to everyone.',
+  offer: 'Free.',
   footerLine:
     'Independent project. Liftoff Club is not affiliated with or endorsed by any launch provider or agency. Company and agency names only identify launches and belong to their owners.',
   companyTitle: 'Company desks',
@@ -23,7 +23,7 @@ export const PRO_COPY = {
     'Outreach timing when a watched clock moves, a status scrubs, or a manifest gains a name.',
     'Saved target accounts, constellations, rockets, and launch sites in this browser.',
   ],
-  accessTitle: 'Request early access',
-  accessBody: 'Leave your name, work email, company, and role. Free during early access. A valid note emails a sign in link. The desk opens after you open that link.',
-  savedBody: 'Saved targets and alert rules stay in this browser. The desk opens after you open the sign in link. Free during early access.',
+  accessTitle: 'The desk is open',
+  accessBody: 'Saved targets and alert rules stay in this browser. An account is not required.',
+  savedBody: 'Saved targets and alert rules stay in this browser.',
 } as const

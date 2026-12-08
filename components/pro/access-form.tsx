@@ -98,10 +98,10 @@ export function AccessForm({ tier = 'pro' }: { tier?: AccessTier }) {
         <input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
       </label>
       <button className="btn" type="submit" disabled={pending}>
-        {pending ? 'Sending' : 'Request early access'}
+        {pending ? 'Sending' : 'Save this note'}
       </button>
       <p className="note">
-        Your name, work email, company, and role are saved with the sign up. A business note also saves company size and what you track, if you wrote it. They are not sold. Free during early access. <Link href="/privacy">Privacy</Link>
+        Your name, work email, company, and role are saved with the sign up. A business note also saves company size and what you track, if you wrote it. They are not sold. Free. <Link href="/privacy">Privacy</Link>
       </p>
       {message ? <p className="meta">{message}</p> : null}
     </form>

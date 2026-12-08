@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AccessForm } from '@/components/pro/access-form'
 import { TierCompare } from '@/components/tier-compare'
 import { BUSINESS_COPY } from '@/lib/tiers'
 
@@ -30,10 +29,6 @@ export default function BusinessPage() {
         ))}
       </ul>
       <TierCompare />
-      <h2 id="access">{BUSINESS_COPY.accessTitle}</h2>
-      <p>{BUSINESS_COPY.accessBody}</p>
-      <p className="meta">{BUSINESS_COPY.offer}</p>
-      <AccessForm tier="business" />
     </main>
   )
 }

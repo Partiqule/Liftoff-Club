@@ -35,8 +35,8 @@ describe('magic link callback', () => {
 
 describe('signed in desk', () => {
   it('hides the request form and shows sign out after a real session', () => {
-    expect(deskChrome('full')).toEqual({ requestAccess: false, signOut: true })
-    expect(deskChrome('preview')).toEqual({ requestAccess: true, signOut: false })
+    expect(deskChrome(true)).toEqual({ requestAccess: false, signOut: true })
+    expect(deskChrome(false)).toEqual({ requestAccess: false, signOut: false })
     const copy = `${WELCOME_COPY.title} ${WELCOME_COPY.body} ${WELCOME_COPY.close} ${EXPIRED_COPY.title} ${EXPIRED_COPY.body} ${EXPIRED_COPY.button}`
     expect(copy).toContain("You're in")
     expect(copy).toContain('Email a fresh link')
