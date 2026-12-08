@@ -2,6 +2,7 @@ import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { cronAuthorized, pushConfigured, readPushEnv } from '@/lib/push/config'
 import { GITHUB_OIDC_AUD, GITHUB_OIDC_ISS, GITHUB_OIDC_REF, GITHUB_OIDC_REPO, alertCallerAllowed, oidcClaimsAllow, verifyOidcSignature } from '@/lib/push/github-oidc'
+import { alertTimeZone } from '@/lib/pro/time'
 import { applyNotices, planNotices, type PushRecord } from '@/lib/push/plan'
 import { parseSubscribe } from '@/lib/push/record'
 
@@ -32,6 +33,28 @@ describe('phone alert plan', () => {
     const again = applyNotices(base, notices, [launch])
     expect(planNotices(at + 5 * 60 * 1000, again, [launch]).some((item) => item.kind === 'hour')).toBe(false)
     expect(planNotices(Date.parse('2026-11-16T19:50:00Z'), base, [launch]).some((item) => item.kind === 'hour')).toBe(false)
+  })
+
+  it('writes the hour alert in the saved town zone, not Mountain Time', () => {
+    const zone = alertTimeZone('America/New_York', 'America/Denver')
+    const notices = planNotices(Date.parse('2026-11-16T19:10:00Z'), { ...base, timezone: zone }, [launch])
+    expect(zone).toBe('America/New_York')
+    expect(notices[0]?.body).toMatch(/3:00 PM EST/)
+    expect(notices[0]?.body).not.toMatch(/M[DS]T/)
+    const parsed = parseSubscribe(
+      { subscription: { endpoint: 'https://push.example/2', keys: { p256dh: 'key', auth: 'auth' } }, launchIds: ['flight'] },
+      false,
+    )
+    expect(parsed.ok && parsed.value.timezone).toBe('UTC')
+    const kept = parseSubscribe(
+      {
+        subscription: { endpoint: 'https://push.example/3', keys: { p256dh: 'key', auth: 'auth' } },
+        launchIds: ['flight'],
+        timezone: 'Europe/London',
+      },
+      false,
+    )
+    expect(kept.ok && kept.value.timezone).toBe('Europe/London')
   })
 
   it('sends liftoff on the check nearest the clock', () => {

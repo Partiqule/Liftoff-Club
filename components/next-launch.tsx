@@ -22,7 +22,6 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
       <section className="next-card wrap">
         <p className="kicker">{HOME_COPY.kicker}</p>
         <h1>{HOME_COPY.emptyTitle}</h1>
-        <p className="lede">{HOME_COPY.emptyLede}</p>
       </section>
     )
   }
@@ -61,7 +60,6 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
       {open ? (
         <div id="from-here">
           {settings.location ? <VisibilityCard launch={{ ...launch, windowEnd: null }} /> : <LocationPrompt />}
-          <p className="note">{HOME_COPY.guess}</p>
         </div>
       ) : null}
     </section>

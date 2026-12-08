@@ -93,7 +93,7 @@ describe('parent phone polish', () => {
     expect(read('app/glossary/page.tsx')).not.toContain('corner')
     expect(read('app/not-found.tsx')).toContain('Back home')
     expect(read('app/error.tsx')).toContain('This page did not load.')
-    expect(HOME_COPY.emptyLede).toBe('No upcoming flight is posted right now.')
+    expect(HOME_COPY.emptyTitle).toBe('No launch posted yet')
     for (const text of Object.values(HOME_COPY)) expect(text).not.toMatch(/[—–-]/)
   })
 })

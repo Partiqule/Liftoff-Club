@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { useClub } from '@/components/club-provider'
-import { isTimeZone } from '@/lib/pro/time'
+import { alertTimeZone, deviceTimeZone, isTimeZone } from '@/lib/pro/time'
 import { formatWhen, textWhenReady } from '@/lib/time'
 
 function subscribe() {
@@ -25,6 +25,16 @@ export function useActiveZone(): string {
   )
   if (settings.zoneMode === 'chosen' && isTimeZone(settings.zone)) return settings.zone
   return browser
+}
+
+export function useDeviceZone(): string {
+  return useSyncExternalStore(subscribe, deviceTimeZone, () => 'UTC')
+}
+
+/** Saved town first. This device when no town is set. */
+export function useAlertZone(): string {
+  const { settings } = useClub()
+  return alertTimeZone(settings.location?.timezone, useDeviceZone())
 }
 
 /** False during server render and hydration, true after the client zone can be read. */

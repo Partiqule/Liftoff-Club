@@ -35,11 +35,13 @@ export function Countdown({
       <p className="count-word" aria-hidden="true">
         {word}
       </p>
-      <p className={size === 'xl' ? 'day-count' : undefined} aria-hidden="true" suppressHydrationWarning>
-        <span className={size === 'xl' ? 'day-clock count-digits' : 'count-digits'} suppressHydrationWarning>
-          {parts.digits}
-        </span>
-      </p>
+      {parts.digits ? (
+        <p className={size === 'xl' ? 'day-count' : undefined} aria-hidden="true" suppressHydrationWarning>
+          <span className={size === 'xl' ? 'day-clock count-digits' : 'count-digits'} suppressHydrationWarning>
+            {parts.digits}
+          </span>
+        </p>
+      ) : null}
     </div>
   )
 }

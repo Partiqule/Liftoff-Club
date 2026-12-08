@@ -30,6 +30,40 @@ export function isTimeZone(zone: string): boolean {
   }
 }
 
+/**
+ * Phone alerts follow the saved town. With no town, they follow this device.
+ * A missing zone must not become Mountain Time.
+ */
+export function alertTimeZone(townZone: string | null | undefined, deviceZone: string | null | undefined): string {
+  if (townZone && isTimeZone(townZone)) return townZone
+  if (deviceZone && isTimeZone(deviceZone)) return deviceZone
+  return 'UTC'
+}
+
+export function deviceTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  } catch {
+    return 'UTC'
+  }
+}
+
+/** Spoken zone name for the alert settings line. Dashes are turned into spaces. */
+export function zoneGenericName(zone: string, date = new Date()): string {
+  if (zone === 'UTC' || zone === 'Etc/UTC' || zone === 'Etc/GMT') return 'UTC'
+  const named = genericZoneName(zone, date) || zoneAbbrev(zone, date) || 'your time'
+  return named.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+function genericZoneName(zone: string, date: Date): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longGeneric' }).formatToParts(date)
+    return parts.find((part) => part.type === 'timeZoneName')?.value?.trim() ?? ''
+  } catch {
+    return ''
+  }
+}
+
 export function formatLaunchWhen(
   iso: string | null | undefined,
   precision: string | null | undefined,

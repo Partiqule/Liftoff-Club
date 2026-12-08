@@ -13,9 +13,8 @@ export function SettingsPanel() {
       <LocationEditor />
 
       <section>
-        <p className="kicker">Reading voice</p>
-        <h2>Kids mode is the default</h2>
-        <p className="lede">Plain words for a seven year old. Turn it off when you want the fuller account. There are no kid accounts and no grown up accounts.</p>
+        <h2>Kids mode</h2>
+        <p className="lede">Plain words for kids. Turn it off for more detail.</p>
         <button
           className="switch"
           type="button"
@@ -29,9 +28,8 @@ export function SettingsPanel() {
       </section>
 
       <section>
-        <p className="kicker">Outside at night</p>
         <h2>Night red</h2>
-        <p className="lede">Dims the page to red so bright white and blue do not wash out your night vision. Saved on this device.</p>
+        <p className="lede">Red light that saves your night vision.</p>
         <button
           className="switch"
           type="button"
@@ -45,11 +43,8 @@ export function SettingsPanel() {
       </section>
 
       <section>
-        <p className="kicker">Bedtime</p>
         <h2>Quiet hours for alerts</h2>
-        <p className="lede">
-          The countdown still works. Alerts stay silent between these hours in the time zone shown next to the clock. Your phone’s own calendar alarms are separate.
-        </p>
+        <p className="lede">No alerts between these hours.</p>
         <div className="quiet-fields">
           <label>
             From
@@ -71,11 +66,8 @@ export function SettingsPanel() {
       </section>
 
       <section>
-        <p className="kicker">Alerts</p>
-        <h2>A nudge, not a promise</h2>
-        <p className="lede">
-          Alerts fire while this tab is open, and on phones that allow alerts from an installed web app. A sleeping phone may stay quiet. The calendar feed is the reliable reminder.
-        </p>
+        <h2>Launch alerts</h2>
+        <p className="lede">For a reminder you can count on, add the launch to your calendar.</p>
         {notifyPermission === 'unsupported' ? (
           <p className="note">This browser does not offer notifications. Subscribe to the launch calendar instead.</p>
         ) : (

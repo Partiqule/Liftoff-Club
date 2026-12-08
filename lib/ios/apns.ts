@@ -1,5 +1,6 @@
 import { createHash, createPrivateKey, createSign, createVerify, type KeyObject } from 'node:crypto'
 import type { PushNotice } from '@/lib/push/plan'
+import { isTimeZone } from '@/lib/pro/time'
 
 export { shareLaunchText } from '@/lib/share-text'
 
@@ -68,7 +69,7 @@ export function parseApnsRegister(body: unknown, kidsMode: boolean): { ok: true;
       sent: {},
       quietStart: clock(raw.quietStart, '21:00'),
       quietEnd: clock(raw.quietEnd, '07:00'),
-      timezone: typeof raw.timezone === 'string' && raw.timezone.length < 80 ? raw.timezone : 'America/Denver',
+      timezone: typeof raw.timezone === 'string' && raw.timezone.length < 80 && isTimeZone(raw.timezone) ? raw.timezone : 'UTC',
       paused: kidsMode || raw.kidsMode === true,
     },
   }

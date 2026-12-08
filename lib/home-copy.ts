@@ -2,10 +2,8 @@ import type { Launch } from '@/lib/types'
 
 export const HOME_COPY = {
   kicker: 'Next launch',
-  emptyTitle: 'Nothing posted yet',
-  emptyLede: 'No upcoming flight is posted right now.',
-  see: 'Can I see it from here?',
-  guess: 'A family guess from distance and daylight. Not a promise.',
+  emptyTitle: 'No launch posted yet',
+  see: 'Can we see it from here?',
   placeMissing: 'Place not posted',
 } as const
 

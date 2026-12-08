@@ -23,10 +23,10 @@ export function LocationPrompt() {
 
   return (
     <div className="location-prompt">
-      <p className="lede">No town is chosen yet. Sky times stay general until you pick a place.</p>
+      <p className="lede">Where are you watching from?</p>
       <div className="hero-actions">
         <button className="btn" type="button" onClick={() => void onDevice()} disabled={busy}>
-          {busy ? 'Finding you…' : "Use this phone's location"}
+          {busy ? 'Finding you…' : 'Use my location'}
         </button>
         <Link className="btn btn-quiet" href="/settings#place">
           Search for a town

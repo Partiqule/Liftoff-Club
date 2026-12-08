@@ -22,24 +22,17 @@ export function SkyBoard() {
   const trains = passes.filter(isVisibleTrain).slice(0, 4)
   return (
     <section className="wrap page">
-      <h2>What crosses the sky</h2>
-      <p className="lede when-kid">
-        The space station is the bright one. Starlink satellites are usually dim dots. Give your eyes a minute in the dark.
-      </p>
-      <p className="lede when-adult">
-        Times can miss by a couple of minutes. Starlink is a sample of recent, lower satellites spread across orbit planes, not the full catalog of thousands.
-      </p>
+      <p className="lede">Give your eyes a minute in the dark.</p>
       {skyNotice ? <p className="banner">{skyNotice}</p> : null}
       <h2>Space station</h2>
-      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={iss} place={place.label} weather={weather} empty="No station pass in the next day and a half." />}
-      <h2 id="trains">Recent trains</h2>
-      <p className="meta">Approximate. Satellites from launches in the last few days, in a dark sky, with the satellites in sunlight. Not the full Starlink list.</p>
-      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={trains} place={place.label} weather={weather} empty="No recent train clears the dark sky and cloud check." />}
-      <h2>Starlink sample</h2>
+      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={iss} place={place.label} weather={weather} empty="No station pass in the next day or so." />}
+      <h2 id="trains">New Starlink satellites</h2>
+      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={trains} place={place.label} weather={weather} empty="No new Starlink line tonight." />}
+      <h2>Starlink</h2>
       {!place ? null : waiting ? (
         <SkySkeleton />
       ) : (
-        <PassList passes={starlink} place={place.label} weather={weather} empty="No Starlink pass cleared the faint-and-low filter tonight." />
+        <PassList passes={starlink} place={place.label} weather={weather} empty="No Starlink pass worth watching tonight." />
       )}
     </section>
   )
@@ -87,18 +80,18 @@ function PassList({
                 Face {compass8(pass.riseAzimuth)}. Highest {heightPhrase(pass.maxElevation)}, toward {compass8(pass.peakAzimuth)}.
               </div>
               <details>
-                <summary>Family plan</summary>
+                <summary>Plan our night</summary>
                 <div className="plan">
                   <div>
-                    <strong>When</strong>
+                    <strong>When to go out</strong>
                     {plan.when}
                   </div>
                   <div>
-                    <strong>Where</strong>
+                    <strong>Where to look</strong>
                     {plan.where}
                   </div>
                   <div>
-                    <strong>Bring</strong>
+                    <strong>What to bring</strong>
                     {plan.bring.join(' ')}
                   </div>
                   <p className="when-kid">{plan.kid}</p>

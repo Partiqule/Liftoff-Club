@@ -16,12 +16,8 @@ export default async function HistoryPage() {
   const missions = assembleHistory(board.launches)
   return (
     <main id="content" className="wrap page">
-      <p className="kicker">History</p>
       <h1>Flights people still talk about</h1>
-      <p className="lede when-kid">A few famous rockets and trips. Each one has a public page you can open.</p>
-      <p className="lede when-adult">
-        Famous flights stay on this list. A completed launch already on the board is added when it is notable, such as a Starship test, a heavy rocket, or a crew flight. The date comes from that listing. A hand written story is optional. If a number is not on the cited page, it is not repeated here.
-      </p>
+      <p className="lede">A few famous rockets and trips. Each one has a public page you can open.</p>
       {missions.map((mission) => (
         <section key={mission.id} id={mission.id}>
           <p className="kicker">{mission.rocket}</p>

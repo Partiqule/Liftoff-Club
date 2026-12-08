@@ -73,7 +73,7 @@ export function buildBrief(input: {
     }))
   const visible = input.passes.filter((pass) => pass.grade === 'great' || pass.grade === 'good' || pass.grade === 'fair')
   const sky = !input.placeLabel
-    ? 'Set your location to see which passes are overhead.'
+    ? 'Set your town to see which passes are overhead.'
     : visible.length
       ? `${visible.length} pass${visible.length === 1 ? '' : 'es'} worth a look from ${input.placeLabel}. First: ${visible[0]?.name ?? 'a satellite'}.`
       : `Nothing bright is listed over ${input.placeLabel} in the passes we have.`

@@ -10,7 +10,7 @@ import { filterLaunches, isStillAhead } from '@/lib/schedule'
 
 export const metadata: Metadata = {
   title: 'Launches',
-  description: 'Upcoming launches worldwide, with a calendar you can subscribe to when a rocket slips.',
+  description: 'Upcoming launches worldwide, with a calendar you can subscribe to when a launch moves.',
 }
 
 function launchesHref(filter: { who?: string; when?: string }, offset: number): string {
@@ -43,9 +43,8 @@ export default async function LaunchesPage({
   const httpsFeed = `${base}/calendar/feed.ics`
   return (
     <main id="content" className="wrap page">
-      <p className="kicker">Upcoming</p>
       <h1>Launches</h1>
-      <p className="lede">Every upcoming launch on the public list. Times refresh every few minutes.</p>
+      <p className="lede">Every launch coming up.</p>
       <SourceNote board={board} />
       <nav className="filters" aria-label="Filter launches">
         <Link href="/launches" aria-current={!who && !when ? 'page' : undefined}>
@@ -58,7 +57,7 @@ export default async function LaunchesPage({
           This week
         </Link>
       </nav>
-      {ahead.length === 0 ? <p className="note">Nothing in this filter is still ahead.</p> : null}
+      {ahead.length === 0 ? <p className="note">No launches here yet.</p> : null}
       <ul className="board">
         {shown.items.map((launch) => (
           <li key={launch.id}>
@@ -91,7 +90,7 @@ export default async function LaunchesPage({
         <div className="section-head">
           <h2>Calendar</h2>
         </div>
-        <p className="lede">Add the launches to your calendar. A slip updates the same event.</p>
+        <p className="lede">Add the launches to your calendar. If a launch moves, the event moves with it.</p>
         {local ? <p className="note">This copy is running on your computer, so a phone cannot subscribe yet. You can still download any single launch.</p> : null}
         <div className="tickets">
           <a className="ticket" href={httpsFeed}>

@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <main id="content" className="wrap page">
-      <p className="kicker">For the grown up in the room</p>
       <h1>For parents</h1>
-      <p className="lede">Kids mode, a saved town, bedtime for alerts, and nothing that asks a child to make an account.</p>
+      <p className="lede">Set up your town and bedtime. No accounts.</p>
       <SettingsPanel />
     </main>
   )

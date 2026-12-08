@@ -12,7 +12,7 @@ export default function OfflinePage() {
     <main id="content" className="wrap page">
       <p className="kicker">No connection</p>
       <h1>The sky is still there</h1>
-      <p className="lede">Live launch times need a connection. Open Liftoff Club again when you are back online. Saved settings stay on this device.</p>
+      <p className="lede">Live launch times need a connection.</p>
       <CachedBoard />
       <p>
         <Link className="btn" href="/">

@@ -17,14 +17,14 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: 'Liftoff Club', template: '%s · Liftoff Club' },
-  description: 'Look up together. A family companion for rocket launches and the night sky, with kids mode on and a plain answer about whether you can see it.',
+  description: 'Look up together. Rocket launches and the night sky, for families.',
   applicationName: 'Liftoff Club',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Liftoff Club', statusBarStyle: 'black-translucent' },
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Liftoff Club',
-    description: 'Look up together. Launches, the night sky, and a plain answer about whether you can see it from your town.',
+    description: 'Look up together. Launches and the night sky, from your town.',
     type: 'website',
     siteName: 'Liftoff Club',
     url: '/',

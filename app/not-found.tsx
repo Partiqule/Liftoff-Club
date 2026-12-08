@@ -19,7 +19,7 @@ export default function NotFound() {
       </Link>
       <p className="kicker">Off the map</p>
       <h1>That page is not in the sky.</h1>
-      <p className="lede">The address may be old, or the launch has already left the board.</p>
+      <p className="lede">The link may be old, or the launch has already flown.</p>
       <div className="hero-actions">
         <Link className="btn" href="/">
           Back home

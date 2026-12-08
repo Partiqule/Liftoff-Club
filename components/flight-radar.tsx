@@ -228,9 +228,6 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
           </li>
         ))}
       </ul>
-      <p className="meta">
-        {RADAR_COPY.creditBefore} <a href="https://celestrak.org">{RADAR_COPY.creditName}</a>.
-      </p>
     </section>
   )
 }

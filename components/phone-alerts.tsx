@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
 import { useClub } from '@/components/club-provider'
-import { useActiveZone } from '@/components/use-zone'
+import { useAlertZone, useClientReady } from '@/components/use-zone'
+import { isTimeZone, zoneGenericName } from '@/lib/pro/time'
 import { iosNeedsHomeScreen, readFollowedLaunchIds, urlBase64ToUint8Array, writeFollowedLaunchIds, PUSH_LAUNCHES_KEY } from '@/lib/push/browser'
 
 const NO_LAUNCHES: string[] = []
@@ -114,7 +116,10 @@ export function PhoneAlerts() {
   const prompt = useSyncExternalStore(subscribeInstall, () => installPrompt, () => null)
   const ios = useSyncExternalStore(subscribeClientFlag, () => clientFlag && iosNeedsHomeScreen(), () => false)
   const followed = useSyncExternalStore(subscribePush, readFollowedLaunchIds, () => NO_LAUNCHES)
-  const timezone = useActiveZone()
+  const timezone = useAlertZone()
+  const zoneReady = useClientReady()
+  const townZone = Boolean(settings.location?.timezone && isTimeZone(settings.location.timezone))
+  const zoneName = zoneGenericName(timezone)
 
   useEffect(() => {
     if (!pushEnabled) return
@@ -145,7 +150,7 @@ export function PhoneAlerts() {
         launchIds,
         quietStart: settings.quietStart,
         quietEnd: settings.quietEnd,
-        timezone: settings.location?.timezone ?? 'UTC',
+        timezone,
         kidsMode: false,
       }),
     })
@@ -175,9 +180,8 @@ export function PhoneAlerts() {
   return (
     <>
       <section>
-        <p className="kicker">On a phone</p>
         <h2>Add Liftoff Club to the home screen</h2>
-        <p className="lede">The rocket C icon is the app icon. A home screen icon opens the club without the browser bar. iOS delivers launch alerts only after that install.</p>
+        <p className="lede">On iPhone, alerts only work after you add Liftoff Club to your home screen.</p>
         {prompt ? (
           <button className="btn" type="button" onClick={() => void prompt.prompt()}>
             Add to this phone
@@ -196,34 +200,33 @@ export function PhoneAlerts() {
       </section>
 
       <section>
-        <p className="kicker">Phone alerts</p>
         <h2>One hour before, and at liftoff</h2>
+        {townZone || zoneReady ? <p className="meta">Times in the alert use {zoneName}.</p> : null}
         {settings.kidsMode ? (
-          <p className="lede">Kids mode is on, so phone alerts stay off. A parent turns kids mode off, then allows alerts. Times in the alert are Mountain Time.</p>
+          <p className="lede">Kids mode is on, so phone alerts stay off. A parent turns kids mode off, then allows alerts.</p>
         ) : pushReady === 'unknown' ? (
-          <p className="lede">Checking whether this copy can send phone alerts. Times in the alert are Mountain Time.</p>
+          <p className="lede">Checking whether this copy can send phone alerts.</p>
         ) : !pushEnabled ? (
-          <p className="lede">This copy of the site does not have phone alerts turned on yet. The calendar feed still works. Times in the alert are Mountain Time.</p>
+          <p className="lede">This copy of the site does not have phone alerts turned on yet. The calendar feed still works.</p>
         ) : ios ? (
-          <p className="lede">Add Liftoff Club to the home screen first. iOS only sends web alerts to an installed home screen app. Times in the alert are Mountain Time.</p>
+          <p className="lede">Add Liftoff Club to the home screen first. iOS only sends web alerts to an installed home screen app.</p>
         ) : (
           <>
             <p className="lede">
-              A parent can allow alerts for launches they follow. You get a note about one hour before liftoff, at liftoff, and when the public clock moves. Times are Mountain Time. Quiet hours still apply.
+              A parent can allow alerts for launches they follow. You get a note about one hour before liftoff, at liftoff, and when the public clock moves. Quiet hours still apply.
             </p>
             <button className="btn" type="button" onClick={() => void allow()}>
               Allow phone alerts
             </button>
-            <p className="meta">{followed.length === 0 ? 'No launch is followed on this phone yet. Open a launch and choose Remind this phone.' : `${followed.length} launch${followed.length === 1 ? '' : 'es'} followed on this phone.`}</p>
+            <p className="meta">{followed.length === 0 ? 'No reminders yet. Open a launch and tap Remind me.' : `${followed.length} reminder${followed.length === 1 ? '' : 's'} on this phone.`}</p>
           </>
         )}
       </section>
 
       <section>
-        <p className="kicker">Privacy</p>
         <h2>What this browser keeps</h2>
         <p className="lede">
-          Town, kids mode, quiet hours, companies you follow, space words you open, and which alerts already fired. Phone alerts, when a parent allows them, store a browser address so a launch time can be sent. No name and no email. Weather and city search go straight from your browser to Open-Meteo.
+          Your town and settings stay on this device. No name, no email. Details on the <Link href="/privacy">Privacy</Link> page.
         </p>
         <button className="btn btn-quiet" type="button" onClick={() => void erase()}>
           Erase saved settings
