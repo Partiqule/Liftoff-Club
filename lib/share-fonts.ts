@@ -2,12 +2,12 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 export type ShareFonts = {
-  gloock: Buffer | null
-  inclusive: Buffer | null
+  jost: Buffer | null
+  jostMedium: Buffer | null
 }
 
-const GLOOCK_URL = 'https://github.com/google/fonts/raw/main/ofl/gloock/Gloock-Regular.ttf'
-const INCLUSIVE_URL = 'https://github.com/google/fonts/raw/main/ofl/inclusivesans/InclusiveSans%5Bwght%5D.ttf'
+const JOST_URL = 'https://github.com/indestructible-type/Jost/raw/master/fonts/ttf/Jost-400-Book.ttf'
+const JOST_MEDIUM_URL = 'https://github.com/indestructible-type/Jost/raw/master/fonts/ttf/Jost-500-Medium.ttf'
 
 async function readFirst(files: string[]): Promise<Buffer | null> {
   for (const file of files) {
@@ -32,18 +32,18 @@ async function fetchFont(url: string): Promise<Buffer | null> {
   }
 }
 
-/** Bundled TTF first, then the font package, then Google Fonts. Never throws. */
+/** Bundled Jost first, then the font package, then the upstream files. Never throws. */
 export async function loadShareFonts(): Promise<ShareFonts> {
   const root = process.cwd()
-  let gloock = await readFirst([
-    path.join(root, 'lib/fonts/Gloock-Regular.ttf'),
-    path.join(root, 'node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff'),
+  let jost = await readFirst([
+    path.join(root, 'lib/fonts/Jost-Regular.woff'),
+    path.join(root, 'node_modules/@fontsource/jost/files/jost-latin-400-normal.woff'),
   ])
-  let inclusive = await readFirst([
-    path.join(root, 'lib/fonts/InclusiveSans-Regular.ttf'),
-    path.join(root, 'node_modules/@fontsource/inclusive-sans/files/inclusive-sans-latin-400-normal.woff'),
+  let jostMedium = await readFirst([
+    path.join(root, 'lib/fonts/Jost-Medium.woff'),
+    path.join(root, 'node_modules/@fontsource/jost/files/jost-latin-500-normal.woff'),
   ])
-  if (!gloock) gloock = await fetchFont(GLOOCK_URL)
-  if (!inclusive) inclusive = await fetchFont(INCLUSIVE_URL)
-  return { gloock, inclusive }
+  if (!jost) jost = await fetchFont(JOST_URL)
+  if (!jostMedium) jostMedium = await fetchFont(JOST_MEDIUM_URL)
+  return { jost, jostMedium }
 }

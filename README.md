@@ -10,7 +10,7 @@ The story of the build, in plain language, is at [/about/build](https://liftoffc
 
 ## What it feels like
 
-Night sky, solid type, and a launch trail. Text does not glow. Mission marks are drawn for the club. They are not copies of anyone’s logo.
+Printed paper, geometric type, and a round mission mark. Text does not glow. Mission marks are drawn for the club. They are not copies of anyone’s logo.
 
 ![Tonight from Centennial, desktop](docs/screenshots/02-home-desktop.png)
 
@@ -24,7 +24,7 @@ Night sky, solid type, and a launch trail. Text does not glow. Mission marks are
 
 - Next.js App Router, React, TypeScript
 - Vercel for hosting
-- Self hosted type: Gloock for titles, Inclusive Sans for reading, Barlow for labels and figures (SIL Open Font License)
+- Self hosted type: Jost for titles, reading, and labels (Owen Earl, SIL Open Font License), via next/font
 - satellite.js, plain JavaScript build, for pass estimates
 - Optional Vercel Web Analytics. Query strings are stripped. No cookies are required for the family site
 

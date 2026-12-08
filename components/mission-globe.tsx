@@ -30,18 +30,18 @@ export function MissionGlobe({
             <circle cx="0" cy="0" r={DISC} />
           </clipPath>
         </defs>
-        <circle cx="0" cy="0" r={DISC} fill="#1a4a73" />
+        <circle cx="0" cy="0" r={DISC} fill="#1B3A5C" />
         <g clipPath="url(#mission-disk)">
           {landPaths.map((item) => (
-            <path key={item.key} d={item.d} fill={item.lit ? '#e6d3b4' : '#8ea4b8'} />
+            <path key={item.key} d={item.d} fill={item.lit ? '#E7D3A8' : '#8A6230'} />
           ))}
-          <path d={nightPath(sun, camera)} fill="#07060f" opacity="0.28" />
+          <path d={nightPath(sun, camera)} fill="#160C0B" opacity="0.28" />
           {paths.map((d, index) => (
-            <path key={index} d={d} fill="none" stroke="#f3d7b0" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+            <path key={index} d={d} fill="none" stroke="#E25A2A" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
           ))}
-          {dot ? <circle cx={dot.x} cy={dot.y} r="3.2" fill="#f6f3ec" /> : null}
+          {dot ? <circle cx={dot.x} cy={dot.y} r="3.2" fill="#F3EBDD" /> : null}
         </g>
-        <circle cx="0" cy="0" r={DISC} fill="none" stroke="rgba(197,210,226,0.35)" />
+        <circle cx="0" cy="0" r={DISC} fill="none" stroke="#E2B340" strokeWidth="1.25" />
       </svg>
       <figcaption className="kicker">Approximate path</figcaption>
     </figure>

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { dueAlerts } from '@/lib/alerts'
+import { NIGHT, PAPER } from '@/lib/palette'
 import { track } from '@/lib/track'
 import { defaultSettings, loadFired, loadSettings, saveFired, saveSettings } from '@/lib/settings'
 import type { LaunchBrief, Place, Settings, SkyPass } from '@/lib/types'
@@ -87,6 +88,8 @@ export function ClubProvider({ briefs, children }: { briefs: LaunchBrief[]; chil
   useEffect(() => {
     document.documentElement.dataset.voice = settings.kidsMode ? 'kid' : 'adult'
     document.documentElement.dataset.night = settings.nightRed ? 'red' : 'sky'
+    const theme = document.querySelector('meta[name="theme-color"]')
+    if (theme) theme.setAttribute('content', settings.nightRed ? NIGHT : PAPER)
     if (settings.location) document.documentElement.dataset.place = settings.location.label
     else delete document.documentElement.dataset.place
   }, [settings])

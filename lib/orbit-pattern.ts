@@ -73,7 +73,7 @@ export type OrbitPattern = {
   traceMs?: number
 }
 
-const PATH = '#f3d7b0'
+const PATH = '#E25A2A'
 
 export const ORBIT_UI = {
   gesture: 'Tap to explore',

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
+import { INK, NAVY_TEXT, PAPER } from '@/lib/palette'
 import { loadShareFonts } from '@/lib/share-fonts'
 import { formatLaunchWhen } from '@/lib/pro/time'
 
@@ -19,8 +20,8 @@ export async function launchCard(launch: {
   ])
   const src = `data:image/png;base64,${logo.toString('base64')}`
   const loaded = [
-    fonts.gloock ? { name: 'Gloock', data: fonts.gloock, weight: 400 as const, style: 'normal' as const } : null,
-    fonts.inclusive ? { name: 'Inclusive Sans', data: fonts.inclusive, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.jost ? { name: 'Jost', data: fonts.jost, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.jostMedium ? { name: 'Jost', data: fonts.jostMedium, weight: 500 as const, style: 'normal' as const } : null,
   ].filter((font) => font !== null)
   const when = formatLaunchWhen(launch.net, launch.precision, launch.statusName)
   const image = (
@@ -30,17 +31,17 @@ export async function launchCard(launch: {
         height: '100%',
         display: 'flex',
         alignItems: 'center',
-        background: '#07060f',
-        color: '#f6f3ec',
+        background: PAPER,
+        color: INK,
         padding: '72px',
         gap: '48px',
       }}
     >
       <img src={src} width={220} height={220} alt="" />
       <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '760px' }}>
-        <div style={{ display: 'flex', fontSize: 28, color: '#c5d2e2' }}>Liftoff Club</div>
-        <div style={{ display: 'flex', fontFamily: 'Gloock', fontSize: 64, lineHeight: 1.05, marginTop: 16 }}>{launch.name}</div>
-        <div style={{ display: 'flex', fontSize: 32, color: '#c5d2e2', marginTop: 18 }}>{launch.rocketName}</div>
+        <div style={{ display: 'flex', fontFamily: 'Jost', fontWeight: 500, fontSize: 28, letterSpacing: '0.16em', color: NAVY_TEXT }}>LIFTOFF CLUB</div>
+        <div style={{ display: 'flex', fontFamily: 'Jost', fontWeight: 500, fontSize: 64, lineHeight: 1.05, marginTop: 16 }}>{launch.name}</div>
+        <div style={{ display: 'flex', fontSize: 32, color: NAVY_TEXT, marginTop: 18 }}>{launch.rocketName}</div>
         <div style={{ display: 'flex', fontSize: 32, marginTop: 12 }}>{when}</div>
       </div>
     </div>
