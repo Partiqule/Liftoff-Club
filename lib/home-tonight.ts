@@ -1,0 +1,90 @@
+import { nightBounds, tonightStation, plainClock, type Flyover } from '@/lib/flyover'
+import { rocketTitle } from '@/lib/home-copy'
+import type { HomeCard } from '@/lib/home-card'
+import { daylightPass } from '@/lib/planner'
+import { zoneAbbrev } from '@/lib/pro/time'
+import type { Place, SkyPass } from '@/lib/types'
+import { seeLaunch } from '@/lib/visibility'
+import { NO_GOOD_PASS, SKY_TOO_BRIGHT } from '@/lib/tonight-voice'
+
+export type HomeTonight =
+  | { kind: 'need-town' }
+  | { kind: 'checking' }
+  | { kind: 'station'; flyover: Flyover; line: string }
+  | { kind: 'launch'; line: string }
+  | { kind: 'none'; line: string }
+
+/** A launch the family might see during this town's night. */
+export function visibleLaunchTonight(launches: HomeCard[], place: Place, now: number): HomeCard | null {
+  const bounds = nightBounds(now, place.timezone)
+  if (!bounds) return null
+  const hits = launches.filter((launch) => {
+    if (!launch.net || launch.historical) return false
+    const when = Date.parse(launch.net)
+    if (!Number.isFinite(when) || when < bounds.start || when >= bounds.end) return false
+    const verdict = seeLaunch(
+      {
+        name: launch.name,
+        rocketName: launch.rocketName,
+        provider: launch.provider,
+        padLat: launch.padLat,
+        padLon: launch.padLon,
+        padName: launch.padName,
+        precision: launch.precision,
+        net: launch.net,
+        windowEnd: null,
+      },
+      place,
+      new Date(when),
+    )
+    return verdict.grade === 'likely' || verdict.grade === 'maybe'
+  })
+  hits.sort((a, b) => Date.parse(a.net ?? '') - Date.parse(b.net ?? ''))
+  return hits[0] ?? null
+}
+
+export function launchTonightLine(launch: HomeCard, place: Place): string {
+  const when = launch.net ? Date.parse(launch.net) : NaN
+  const verdict = seeLaunch(
+    {
+      name: launch.name,
+      rocketName: launch.rocketName,
+      provider: launch.provider,
+      padLat: launch.padLat,
+      padLon: launch.padLon,
+      padName: launch.padName,
+      precision: launch.precision,
+      net: launch.net,
+      windowEnd: null,
+    },
+    place,
+    Number.isFinite(when) ? new Date(when) : new Date(),
+  )
+  const abbrev = launch.net ? zoneAbbrev(place.timezone, new Date(launch.net)).replace(/[—–-]/g, ' ') : ''
+  const clock = launch.net ? `${plainClock(launch.net, place.timezone)} ${abbrev}`.trim() : ''
+  const look = verdict.direction ? ` Look ${verdict.direction}.` : ''
+  const rocket = rocketTitle(launch)
+  if (!clock) return `You might see ${rocket} tonight.${look}`
+  return `You might see ${rocket} tonight at ${clock}.${look}`
+}
+
+/**
+ * Home answers this town's night first.
+ * A good station pass, then a launch you might see, then a plain no.
+ */
+export function homeTonight(input: {
+  place: Place | null
+  passes: SkyPass[]
+  launches: HomeCard[]
+  now: number
+  ready: boolean
+}): HomeTonight {
+  if (!input.place) return { kind: 'need-town' }
+  if (!input.ready) return { kind: 'checking' }
+  const flyover = tonightStation(input.passes, input.now, input.place.timezone)
+  if (flyover) return { kind: 'station', flyover, line: flyover.line }
+  const launch = visibleLaunchTonight(input.launches, input.place, input.now)
+  if (launch) return { kind: 'launch', line: launchTonightLine(launch, input.place) }
+  const bright = input.passes.some((pass) => pass.kind === 'iss' && daylightPass(pass))
+  return { kind: 'none', line: bright ? `${NO_GOOD_PASS} ${SKY_TOO_BRIGHT}` : NO_GOOD_PASS }
+}

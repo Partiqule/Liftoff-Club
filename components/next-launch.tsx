@@ -21,7 +21,7 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
     return (
       <section className="next-card wrap">
         <p className="kicker">{HOME_COPY.kicker}</p>
-        <h1>{HOME_COPY.emptyTitle}</h1>
+        <h2>{HOME_COPY.emptyTitle}</h2>
       </section>
     )
   }
@@ -34,7 +34,7 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
         <StatusStamp abbrev={launch.statusAbbrev} name={launch.statusName} />
       </p>
       <Link className="next-title" href={`/launches/${launch.id}`}>
-        <h1>{rocketTitle(launch)}</h1>
+        <h2>{rocketTitle(launch)}</h2>
         {mission ? <p className="next-mission">{mission}</p> : null}
       </Link>
       <p className="meta next-place">{placeLine(launch)}</p>
@@ -48,7 +48,7 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
       <Countdown net={launch.net} size="lg" />
       <p className="next-see">
         <button
-          className="btn"
+          className="btn btn-fill"
           type="button"
           aria-expanded={open}
           aria-controls="from-here"

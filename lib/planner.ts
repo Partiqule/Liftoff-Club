@@ -1,5 +1,16 @@
 import { compass8, heightPhrase } from '@/lib/geo'
+import { eyeVisible } from '@/lib/sky-point'
 import type { PassGrade, SeeVerdict, SkyPass } from '@/lib/types'
+
+/** A pass you can actually see. Daylight and shadow do not count. */
+export function seeablePass(pass: SkyPass): boolean {
+  return eyeVisible(pass.illuminatedAtPeak, pass.sunElevationAtPeak) && pass.grade !== 'poor'
+}
+
+/** The sun is still up enough to hide a satellite. */
+export function daylightPass(pass: SkyPass): boolean {
+  return pass.sunElevationAtPeak > -6
+}
 
 export function gradePass(input: {
   kind: 'iss' | 'starlink'
@@ -130,7 +141,7 @@ const GRADE_RANK: Record<PassGrade, number> = { great: 0, good: 1, fair: 2, poor
 
 export function bestPasses(passes: SkyPass[], kind: 'iss' | 'starlink', limit: number): SkyPass[] {
   return passes
-    .filter((pass) => pass.kind === kind)
+    .filter((pass) => pass.kind === kind && seeablePass(pass))
     .slice()
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
     .filter((pass, _, all) => {
@@ -150,13 +161,12 @@ export function bestPasses(passes: SkyPass[], kind: 'iss' | 'starlink', limit: n
 
 export function leadPass(passes: SkyPass[], nowMs: number): SkyPass | null {
   const soon = nowMs + 36 * 60 * 60 * 1000
-  const iss = passes.filter((pass) => pass.kind === 'iss' && Date.parse(pass.start) < soon && pass.grade !== 'poor')
+  const visible = passes.filter((pass) => seeablePass(pass) && Date.parse(pass.start) < soon)
+  const iss = visible.filter((pass) => pass.kind === 'iss')
   if (iss.length > 0) {
     return iss.sort((a, b) => GRADE_RANK[a.grade] - GRADE_RANK[b.grade] || Date.parse(a.start) - Date.parse(b.start))[0]
   }
-  const anyIss = passes.filter((pass) => pass.kind === 'iss' && Date.parse(pass.start) < soon)
-  if (anyIss.length > 0) return anyIss.sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0]
-  const star = passes.filter((pass) => pass.kind === 'starlink' && pass.grade !== 'poor' && Date.parse(pass.start) < soon)
+  const star = visible.filter((pass) => pass.kind === 'starlink')
   if (star.length > 0) {
     return star.sort((a, b) => GRADE_RANK[a.grade] - GRADE_RANK[b.grade] || b.maxElevation - a.maxElevation)[0]
   }

@@ -51,7 +51,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; transition: color 160ms ease; }
 a { color: inherit; text-decoration: none; transition: color 160ms ease; }
 a:hover { color: var(--core); }
-:focus-visible { outline: 2px solid var(--core); outline-offset: 3px; }
+:focus-visible { outline: none; background-color: rgba(243, 215, 176, 0.28); }
 ::selection { background: rgba(243, 215, 176, 0.35); color: var(--ink); }
 
 .galaxy {
@@ -359,6 +359,15 @@ h3 { font-size: 1.25rem; line-height: 1.2; }
 }
 .btn-quiet { color: var(--cold); }
 .btn:hover, .ticket:hover { color: var(--ink); transform: none; filter: none; }
+.btn-fill {
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  background: var(--core);
+  color: var(--void);
+  border-radius: 999px;
+}
+.btn-fill:hover { color: var(--void); }
+.btn-fill:focus-visible { outline: none; background: var(--ink); color: var(--void); }
 .term {
   display: inline;
   position: relative;
@@ -555,14 +564,22 @@ dialog.term-card .kicker { font-size: 0.95rem; margin: 0; }
 
 input.field, .quiet-fields input {
   width: 100%;
-  background: transparent;
+  background: var(--dust);
   border: 0;
-  border-radius: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.55rem 0;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
   font-size: 1.35rem;
   font-weight: 500;
   letter-spacing: -0.03em;
+}
+input.field:focus-visible,
+.quiet-fields input:focus-visible,
+.sighting-name input:focus-visible,
+.pro-select:focus-visible,
+.pro-access select:focus-visible {
+  outline: none;
+  background: rgba(243, 215, 176, 0.38);
+  color: var(--ink);
 }
 input.field::placeholder { color: var(--ink-quiet); }
 .results { list-style: none; margin: 0.4rem 0 0; padding: 0; }
@@ -763,11 +780,10 @@ html:not([data-voice]) .when-adult { display: none; }
   display: block;
   width: 100%;
   margin-top: 0.25rem;
-  background: transparent;
+  background: var(--dust);
   border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.45rem 0;
-  border-radius: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
 }
 .pro-check { display: flex; align-items: center; gap: 0.5rem; }
 .pro-cards, .pro-index { list-style: none; margin: 0.6rem 0 0; padding: 0; }
@@ -811,7 +827,18 @@ body:has(.pro-app) { padding-bottom: 0; }
 
 .next-card { padding: 0.85rem 0 0.2rem; }
 .next-title { display: block; color: inherit; text-decoration: none; margin-bottom: 0.7rem; }
-.next-card h1 { font-size: clamp(2.15rem, 7.2vw, 4rem); }
+.next-card h1, .next-card h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 7.2vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h1.tonight-lead {
+  font-size: clamp(1.65rem, 4.8vw, 2.45rem);
+  line-height: 1.2;
+  max-width: 16em;
+}
 .next-mission {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 3.2vw, 2.05rem);
@@ -901,7 +928,7 @@ body:has(.pro-app) { padding-bottom: 0; }
   padding: 0 0.9rem;
   cursor: pointer;
 }
-.radar-over:focus-visible { outline: 2px solid var(--core); outline-offset: 4px; }
+.radar-over:focus-visible { outline: none; background: transparent; }
 .radar-name {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
@@ -964,11 +991,11 @@ body:has(.pro-app) { padding-bottom: 0; }
   margin-right: 0.45rem;
   background: var(--ink-quiet);
 }
-.radar-you { background: transparent; border: 1.5px solid var(--ink); box-sizing: border-box; }
+.radar-you { background: var(--ink); border: 0; box-sizing: border-box; }
 .path-pad {
   display: inline-block;
-  background: transparent;
-  border: 1.5px solid #f3d7b0;
+  background: #f3d7b0;
+  border: 0;
   transform: rotate(45deg);
   border-radius: 1px;
 }
@@ -1049,9 +1076,6 @@ body:has(.pro-app) { padding-bottom: 0; }
 .sighting-name input {
   width: 100%;
   margin: 0;
-  padding: 0.15rem 0 0.35rem;
-  border: 0;
-  background: transparent;
   font-family: var(--font-text);
   font-size: 1.45rem;
   letter-spacing: 0;

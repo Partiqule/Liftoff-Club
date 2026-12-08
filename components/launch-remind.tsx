@@ -20,9 +20,6 @@ export function LaunchRemind({ launchId }: { launchId: string }) {
   const followed = useSyncExternalStore(subscribe, readFollowedLaunchIds, () => NO_LAUNCHES)
   const on = followed.includes(launchId)
   if (pushReady !== 'on') return null
-  if (settings.kidsMode) {
-    return <p className="meta">Phone alerts are off in kids mode.</p>
-  }
   return (
     <p>
       <button
@@ -33,7 +30,7 @@ export function LaunchRemind({ launchId }: { launchId: string }) {
           const next = on ? followed.filter((id) => id !== launchId) : [...followed, launchId]
           writeFollowedLaunchIds(next)
           void syncPhoneAlerts({
-            kidsMode: false,
+            kidsMode: settings.kidsMode,
             quietStart: settings.quietStart,
             quietEnd: settings.quietEnd,
             timezone: zone,
