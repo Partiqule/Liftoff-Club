@@ -16,10 +16,9 @@ export function SpaceWords() {
   return (
     <>
       <section>
-        <p className="kicker">On this device</p>
         <h2>My space words</h2>
         {saved.length === 0 ? (
-          <p className="note">Tap a word on a launch, on the timeline, or on launch day. It stays here, and only in this browser.</p>
+          <p className="note">Tap a word on a launch to save it here.</p>
         ) : (
           <div className="word-list">
             {saved.map((id) => {

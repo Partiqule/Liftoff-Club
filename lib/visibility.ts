@@ -31,8 +31,8 @@ export function seeLaunch(
       miles: null,
       kilometers: null,
       direction: null,
-      summary: 'Add your town and we will say if this rocket can show up in your sky.',
-      detail: 'Distance and daylight both matter. The app keeps the town on this device.',
+      summary: "Add your town and we'll say if you can see it.",
+      detail: '',
     }
   }
   if (launch.padLat == null || launch.padLon == null) {
@@ -105,7 +105,7 @@ export function seeLaunch(
       miles,
       kilometers,
       direction,
-      summary: `Twilight launches of big rockets sometimes make a glowing cloud people see from far away. Look ${direction}. It is never a promise.`,
+      summary: `Twilight launches of big rockets sometimes make a glowing cloud people see from far away. Look ${direction}.`,
       detail: `About ${milesLabel} miles ${direction}. Falcon 9 and a few other large rockets can throw a sunlit plume, the “jellyfish,” during twilight. Clouds and the exact path decide. Most families still watch the broadcast.${clockNote}`,
     }
   }

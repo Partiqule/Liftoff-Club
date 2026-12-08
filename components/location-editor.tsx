@@ -48,18 +48,13 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
 
   return (
     <div id="place">
-      {heading ? (
-        <>
-          <p className="kicker">Your town</p>
-          <h2>Where you watch from</h2>
-        </>
-      ) : null}
+      {heading ? <h2>Where you watch from</h2> : null}
       {settings.location ? (
         <p className="lede">
-          Watching from <strong>{settings.location.label}</strong>. This stays in this browser. Nothing is sent to a Liftoff Club account, because there is not one.
+          Watching from <strong>{settings.location.label}</strong>.
         </p>
       ) : (
-        <p className="lede">A city or ZIP is enough. It stays on this device and is used to check the sky.</p>
+        <p className="lede">A city or ZIP is enough. It stays on this device.</p>
       )}
       <form onSubmit={onSearch}>
         <label className="sr-only" htmlFor="place-query">
@@ -75,10 +70,10 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
         />
         <div className="form-row">
           <button className="btn" type="button" onClick={() => void onDevice()} disabled={busy !== null}>
-            {busy === 'device' ? 'Finding you…' : "Use this phone's location"}
+            {busy === 'device' ? 'Finding you…' : 'Use my location'}
           </button>
           <button className="btn btn-quiet" type="submit" disabled={busy !== null || query.trim().length === 0}>
-            {busy === 'search' ? 'Looking…' : 'Find this place'}
+            {busy === 'search' ? 'Looking…' : 'Find it'}
           </button>
         </div>
       </form>

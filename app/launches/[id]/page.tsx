@@ -57,7 +57,7 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
           {launch.windowEnd ? (
             <>
               {' '}
-              · window to <LocalTime iso={launch.windowEnd} />
+              · until <LocalTime iso={launch.windowEnd} />
             </>
           ) : null}
           {loose ? ' · the clock can still move' : null}
@@ -84,7 +84,7 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
           </div>
         </article>
         <aside>
-          <p className="kicker">Flight plate</p>
+          <p className="kicker">The details</p>
           <dl className="plate">
             <dt>Rocket</dt>
             <dd>{launch.rocketName}</dd>
@@ -128,7 +128,7 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
               <GlossaryText text={launch.landingDescription} />
             </p>
           ) : null}
-          <p>{reason ? `Reason: ${reason}` : 'No reason was published.'}</p>
+          {reason ? <p>{`Reason: ${reason}`}</p> : null}
           {(launch.updates ?? []).length > 0 ? (
             <ul className="jobs">
               {(launch.updates ?? []).map((update) => (
@@ -161,9 +161,8 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
       </div>
       {spots.length > 0 ? (
         <section>
-          <p className="kicker">Public places</p>
           <h2>Viewing spots</h2>
-          <p className="lede">Places run by a park or a visitor center near this site. A listing is not a promise you can see the rocket from there.</p>
+          <p className="lede">Public places near this launch site.</p>
           <ul className="jobs">
             {spots.map((spot) => (
               <li key={spot.id}>
@@ -182,7 +181,6 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
       ) : null}
       {launch.timeline.length > 0 ? (
         <section>
-          <p className="kicker">Timeline</p>
           <h2>Calls on the clock</h2>
           <ol className="jobs">
             {launch.timeline.map((event) => (

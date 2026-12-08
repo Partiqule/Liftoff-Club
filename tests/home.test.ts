@@ -12,8 +12,8 @@ describe('simple home', () => {
       expect(text.toLowerCase()).not.toContain('walk')
       expect(text).not.toMatch(/[—–-]/)
     }
-    expect(HOME_COPY.see).toBe('Can I see it from here?')
-    expect(HOME_COPY.guess).toContain('Not a promise')
+    expect(HOME_COPY.see).toBe('Can we see it from here?')
+    expect(Object.values(HOME_COPY).join(' ')).not.toContain('Not a promise')
   })
 
   it('names the rocket, the mission, and the place from the listing', () => {
@@ -31,7 +31,7 @@ describe('simple home', () => {
     expect(placeLine({ padName: '', padLocation: null })).toBe(HOME_COPY.placeMissing)
   })
 
-  it('keeps the next launch and the globe on home, and moves the old blocks', () => {
+  it('keeps the next launch on home and the globe on sky', () => {
     const page = read('app/page.tsx')
     const home = read('components/home-live.tsx')
     const sky = read('app/sky/page.tsx')
@@ -41,7 +41,9 @@ describe('simple home', () => {
     expect(page).not.toContain('Tonight')
     expect(page).not.toContain('TierCompare')
     expect(home).toContain('NextLaunchCard')
-    expect(home).toContain('HomeGlobe')
+    expect(home).not.toContain('HomeGlobe')
+    expect(sky).toContain('OrbitNow')
+    expect(read('components/orbit-now.tsx')).toContain('HomeGlobe')
     expect(home).not.toContain('FlightStrip')
     expect(home).not.toContain('Next SpaceX')
     expect(sky).toContain('Tonight')

@@ -100,7 +100,7 @@ export function templateExplain(launch: LaunchCore): Explainer {
       : null,
     launch.landingDescription,
     launch.statusDescription ? `Status: ${launch.statusName}. ${launch.statusDescription}` : `Status: ${launch.statusName}.`,
-    looseClock(launch) ? 'The published time can still slip. Rockets wait for weather, boats, and the range.' : null,
+    looseClock(launch) ? 'The published time can still move. Rockets wait for weather, boats, and the range.' : null,
   ].filter((part): part is string => Boolean(part))
 
   return {

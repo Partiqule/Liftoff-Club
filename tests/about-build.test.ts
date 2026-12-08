@@ -7,15 +7,13 @@ function read(path: string): string {
 }
 
 describe('source credits', () => {
-  it('keeps CelesTrak and the NASA Blue Marble credit on the family site', () => {
+  it('keeps CelesTrak and the NASA Blue Marble credit in the family footer', () => {
     const footer = read('components/footer.tsx')
-    const globe = read('components/home-globe-fallback.tsx')
-    const radar = Object.values(RADAR_COPY).join('\n')
-    for (const text of [footer, globe, radar]) {
-      expect(text).toContain('CelesTrak')
-      expect(text).toContain('NASA')
-      expect(text.toLowerCase()).not.toContain('walk')
-      expect(text).toContain('NASA Blue Marble')
-    }
+    expect(footer).toContain('CelesTrak')
+    expect(footer).toContain('NASA Blue Marble')
+    expect(footer.toLowerCase()).not.toContain('walk')
+    expect(read('lib/sky-point.ts')).toContain('CelesTrak')
+    expect(read('components/home-globe-fallback.tsx')).not.toContain('NASA Blue Marble')
+    expect(Object.values(RADAR_COPY).join('\n')).not.toContain('NASA Blue Marble')
   })
 })

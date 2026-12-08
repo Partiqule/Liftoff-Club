@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { useClub } from '@/components/club-provider'
+import { useAlertZone } from '@/components/use-zone'
 import { readFollowedLaunchIds, writeFollowedLaunchIds } from '@/lib/push/browser'
 
 const NO_LAUNCHES: string[] = []
@@ -14,12 +15,13 @@ function subscribe(listener: () => void) {
 
 export function LaunchRemind({ launchId }: { launchId: string }) {
   const { settings } = useClub()
+  const zone = useAlertZone()
   const pushReady = usePushReady()
   const followed = useSyncExternalStore(subscribe, readFollowedLaunchIds, () => NO_LAUNCHES)
   const on = followed.includes(launchId)
   if (pushReady !== 'on') return null
   if (settings.kidsMode) {
-    return <p className="meta">Phone alerts stay off while kids mode is on. A parent can turn it off under For parents.</p>
+    return <p className="meta">Phone alerts are off in kids mode.</p>
   }
   return (
     <p>
@@ -34,11 +36,11 @@ export function LaunchRemind({ launchId }: { launchId: string }) {
             kidsMode: false,
             quietStart: settings.quietStart,
             quietEnd: settings.quietEnd,
-            timezone: settings.location?.timezone ?? 'UTC',
+            timezone: zone,
           })
         }}
       >
-        {on ? 'This phone will be reminded' : 'Remind this phone'}
+        {on ? 'Reminder on' : 'Remind me'}
       </button>
     </p>
   )

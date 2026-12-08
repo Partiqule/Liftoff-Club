@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { useClub } from '@/components/club-provider'
 import { readFollowedLaunchIds } from '@/lib/push/browser'
+import { alertTimeZone, deviceTimeZone } from '@/lib/pro/time'
 import type { Settings } from '@/lib/types'
 
 export function NativeBridge() {
@@ -54,7 +55,7 @@ async function publish(device: string, settings: Settings) {
       launchIds: readFollowedLaunchIds(),
       quietStart: settings.quietStart,
       quietEnd: settings.quietEnd,
-      timezone: settings.location?.timezone ?? 'UTC',
+      timezone: alertTimeZone(settings.location?.timezone, deviceTimeZone()),
       kidsMode: settings.kidsMode,
     }),
   }).catch(() => undefined)

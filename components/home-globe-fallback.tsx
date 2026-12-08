@@ -1,6 +1,6 @@
 /**
- * Still frame of the home globe. Shown until that code loads.
- * The legend and credit match the live frame so the page does not jump.
+ * Still frame of the orbit globe. Shown until that code loads.
+ * The legend matches the live frame so the page does not jump.
  */
 export function HomeGlobeFallback() {
   return (
@@ -40,10 +40,7 @@ export function HomeGlobeFallback() {
       <p className="meta radar-path" aria-hidden="true">
         &nbsp;
       </p>
-      <p className="meta">Tap a dot for a name, altitude, speed, and the next orbit.</p>
-      <p className="meta">
-        Earth image: NASA Blue Marble, public domain. Orbit data from <a href="https://celestrak.org">CelesTrak</a>.
-      </p>
+      <p className="meta">Tap a dot to see what it is.</p>
     </section>
   )
 }

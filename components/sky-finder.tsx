@@ -188,7 +188,6 @@ export function SkyFinder({ initialCatalog = null }: { initialCatalog?: { object
 
   return (
     <section className="wrap page">
-      <p className="kicker">{place ? place.label : SKY_COPY.pageKicker}</p>
       <h1>{SKY_COPY.pageTitle}</h1>
       <p className="lede">{SKY_COPY.pageLede}</p>
       <p className="meta">
