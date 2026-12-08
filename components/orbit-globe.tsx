@@ -136,7 +136,7 @@ function overlayFor(pattern: OrbitPattern, ascent: { lat: number; lon: number }[
   if (ascent && ascent.length > 2) {
     chains.push({
       id: 'ascent',
-      color: '#c5d2e2',
+      color: '#E2B340',
       points: ascent.map((point) => ({ ...point, radius: 1 })),
     })
   }

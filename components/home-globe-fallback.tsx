@@ -21,15 +21,15 @@ export function HomeGlobeFallback() {
       <p className="note">Checking saved orbits.</p>
       <ul className="radar-legend">
         <li>
-          <i style={{ background: '#f3d7b0' }} />
+          <i style={{ background: '#E25A2A' }} />
           Stations
         </li>
         <li>
-          <i style={{ background: '#b7aec8' }} />
+          <i style={{ background: '#8A6230' }} />
           Starlink trains
         </li>
         <li>
-          <i style={{ background: '#c5d2e2' }} />
+          <i style={{ background: '#E2B340' }} />
           Bright satellites
         </li>
         <li>

@@ -145,19 +145,19 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
       <ul className="radar-legend" aria-label="Colors on the globe">
         <li>
           <button type="button" aria-pressed={legend === 'station'} onClick={() => pickLegend('station')}>
-            <i style={{ background: '#f3d7b0' }} />
+            <i style={{ background: '#E25A2A' }} />
             {RADAR_COPY.legendStations}
           </button>
         </li>
         <li>
           <button type="button" aria-pressed={legend === 'starlink'} onClick={() => pickLegend('starlink')}>
-            <i style={{ background: '#b7aec8' }} />
+            <i style={{ background: '#8A6230' }} />
             {RADAR_COPY.legendTrains}
           </button>
         </li>
         <li>
           <button type="button" aria-pressed={legend === 'bright'} onClick={() => pickLegend('bright')}>
-            <i style={{ background: '#c5d2e2' }} />
+            <i style={{ background: '#E2B340' }} />
             {RADAR_COPY.legendBright}
           </button>
         </li>

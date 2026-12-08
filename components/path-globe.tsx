@@ -47,7 +47,7 @@ export function PathGlobe({
   const along = track.length > 1 ? pointAlong(track, progress) : null
   const showNow = Boolean(along && progress > 0.02)
   const overlay: RadarOverlay = {
-    chains: track.length > 1 ? [{ id: 'path', color: '#f3d7b0', points: track.map((point) => ({ ...point, radius: 1 })) }] : [],
+    chains: track.length > 1 ? [{ id: 'path', color: '#E25A2A', points: track.map((point) => ({ ...point, radius: 1 })) }] : [],
     marks: [
       ...(pad ? [{ id: 'pad', lat: pad.lat, lon: pad.lon, shape: 'diamond' as const }] : []),
       ...(showNow && along ? [{ id: 'now', lat: along.lat, lon: along.lon }] : []),
@@ -94,7 +94,7 @@ export function PathGlobe({
       </figcaption>
       <ul className="radar-legend">
         <li>
-          <i style={{ background: '#f3d7b0' }} />
+          <i style={{ background: '#E25A2A' }} />
           {PATH_COPY.legendPath}
         </li>
         <li>
@@ -103,7 +103,7 @@ export function PathGlobe({
         </li>
         {showNow ? (
           <li>
-            <i style={{ background: '#f6f3ec' }} />
+            <i style={{ background: '#F3EBDD' }} />
             {PATH_COPY.legendNow}
           </li>
         ) : null}

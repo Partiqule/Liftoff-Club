@@ -31,6 +31,22 @@ export function isTimeZone(zone: string): boolean {
 }
 
 /**
+ * Clocks follow the saved town. With no town, they follow this device.
+ * A chosen zone still wins when a person set one on purpose.
+ */
+export function displayTimeZone(input: {
+  townZone?: string | null
+  deviceZone?: string | null
+  mode?: 'auto' | 'chosen'
+  chosenZone?: string | null
+}): string {
+  if (input.mode === 'chosen' && input.chosenZone && isTimeZone(input.chosenZone)) return input.chosenZone
+  if (input.townZone && isTimeZone(input.townZone)) return input.townZone
+  if (input.deviceZone && isTimeZone(input.deviceZone)) return input.deviceZone
+  return 'UTC'
+}
+
+/**
  * Phone alerts follow the saved town. With no town, they follow this device.
  * A missing zone must not become Mountain Time.
  */
@@ -101,7 +117,9 @@ export function formatMountain(iso: string | null | undefined, zone: string = MO
     hour: 'numeric',
     minute: '2-digit',
   }).format(date)
-  return `${formatted} ${zoneAbbrev(zone, date)}`
+  const abbrev = zoneAbbrev(zone, date)
+  if (abbrev === 'UTC') return formatted
+  return `${formatted} ${abbrev}`
 }
 
 export function mountainMonth(iso: string): number | null {

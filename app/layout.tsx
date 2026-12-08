@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import Script from 'next/script'
-import { barlow, gloock, inclusive } from './fonts'
+import { jost } from './fonts'
 import { ClubAnalytics } from '@/components/analytics'
 import { ClubProvider } from '@/components/club-provider'
 import { Footer } from '@/components/footer'
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#07060f',
-  colorScheme: 'dark',
+  themeColor: '#F3EBDD',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const briefs = briefsForShell(board.launches).map(toBrief)
   const schedule = iosSchedule(board.launches, siteUrl())
   return (
-    <html lang="en" className={`${gloock.variable} ${inclusive.variable} ${barlow.variable}`} suppressHydrationWarning>
+    <html lang="en" className={jost.variable} suppressHydrationWarning>
       <body>
         <div className="galaxy" aria-hidden="true">
           <div className="field-nebula" />

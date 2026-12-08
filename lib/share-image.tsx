@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
+import { INK, NAVY_TEXT, PAPER } from '@/lib/palette'
 import { loadShareFonts } from '@/lib/share-fonts'
 
 export const size = { width: 1200, height: 630 }
@@ -14,8 +15,8 @@ export default async function renderShareImage() {
   ])
   const src = `data:image/png;base64,${logo.toString('base64')}`
   const loaded = [
-    fonts.gloock ? { name: 'Gloock', data: fonts.gloock, weight: 400 as const, style: 'normal' as const } : null,
-    fonts.inclusive ? { name: 'Inclusive Sans', data: fonts.inclusive, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.jost ? { name: 'Jost', data: fonts.jost, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.jostMedium ? { name: 'Jost', data: fonts.jostMedium, weight: 500 as const, style: 'normal' as const } : null,
   ].filter((font) => font !== null)
   const image = (
     <div
@@ -24,17 +25,17 @@ export default async function renderShareImage() {
         height: '100%',
         display: 'flex',
         alignItems: 'center',
-        background: '#07060f',
-        color: '#f6f3ec',
+        background: PAPER,
+        color: INK,
         padding: '72px',
         gap: '56px',
       }}
     >
       <img src={src} width={440} height={440} alt="" />
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', fontFamily: 'Inclusive Sans', fontSize: 32, color: '#c5d2e2' }}>Look up together</div>
-        <div style={{ display: 'flex', fontFamily: 'Gloock', fontSize: 84, lineHeight: 1, marginTop: 12 }}>Liftoff Club</div>
-        <div style={{ display: 'flex', fontFamily: 'Inclusive Sans', fontSize: 28, color: '#c5d2e2', marginTop: 20 }}>Launches and the night sky.</div>
+        <div style={{ display: 'flex', fontFamily: 'Jost', fontWeight: 500, fontSize: 28, letterSpacing: '0.18em', color: NAVY_TEXT }}>LOOK UP TOGETHER</div>
+        <div style={{ display: 'flex', fontFamily: 'Jost', fontWeight: 500, fontSize: 84, lineHeight: 1, marginTop: 12 }}>Liftoff Club</div>
+        <div style={{ display: 'flex', fontFamily: 'Jost', fontSize: 28, color: NAVY_TEXT, marginTop: 20 }}>Launches and the night sky.</div>
       </div>
     </div>
   )

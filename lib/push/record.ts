@@ -25,6 +25,7 @@ export function subscriptionId(endpoint: string): string {
 }
 
 export function parseSubscribe(body: unknown, kidsMode: boolean): { ok: true; value: StoredPush } | { ok: false; error: string; status: number } {
+  void kidsMode
   if (!body || typeof body !== 'object') return { ok: false, error: 'Missing subscription.', status: 400 }
   const raw = body as Record<string, unknown>
   const subscription = raw.subscription
@@ -54,7 +55,7 @@ export function parseSubscribe(body: unknown, kidsMode: boolean): { ok: true; va
       quietStart,
       quietEnd,
       timezone,
-      paused: kidsMode,
+      paused: false,
     },
   }
 }

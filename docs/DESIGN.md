@@ -1,43 +1,39 @@
 # Liftoff Club design
 
-One night sky. One launch trail. Everything on the site belongs to that picture.
+Printed paper from the Apollo years. Optimism, a round badge, and type that could sit on a poster. Nothing here pretends to be a real space agency.
 
-These principles govern color, type, motion, and components. If a new screen needs a new trick, it does not belong.
+These principles govern color, type, and components. If a new screen needs a new trick, it does not belong.
 
 ## 1. One voice
 
-Three faces, one job each.
+One face, three jobs.
 
-- **Gloock** is the display face for the wordmark and headlines. It is a high contrast serif drawn by Duarte Constante. Copyright 2022 The Gloock Project Authors. Licensed under the SIL Open Font License 1.1. We self host the Latin files from `@fontsource/gloock`.
-- **Inclusive Sans** is the reading face for stories, lists, and controls. It is drawn by Olivia King. Copyright 2024 The Inclusive Sans Project Authors. Licensed under the SIL Open Font License 1.1. We self host the Latin 400 and 500 files from `@fontsource/inclusive-sans`.
-- **Barlow** is the data face for small labels, timestamps, and figures. It is drawn by Jeremy Tribby. Copyright 2017 The Barlow Project Authors. Licensed under the SIL Open Font License 1.1. We self host the Latin 300 and 400 files from `@fontsource/barlow`. Labels are small, uppercase, and widely spaced. Figures are light, with tabular numerals and a small unit.
+**Jost** is the geometric sans for the wordmark, headlines, reading, labels, and figures. It is drawn by Owen Earl. Copyright 2020 The Jost Project Authors. Licensed under the SIL Open Font License 1.1. We self host the Latin 400 and 500 files from `@fontsource/jost` with `next/font`. Labels are small, uppercase, and widely spaced. Figures use tabular numerals.
 
-We do not mix in a monospace, a script, or another family.
+We do not mix in a serif, a monospace, a script, or another family.
 
-Actions are words with a trail under them. They are not filled buttons, pills, stamps, or tickets. If two elements do different jobs, they differ by brightness and size, not by a new shape.
+Actions are words. They are not filled buttons with rules under them. Separate regions with space, a color block, or a round badge.
 
-## 2. A field with depth
+## 2. Paper, not a galaxy
 
-The page sits in a deep field, not on a flat dark panel. Color comes from real deep field photographs: a near black void, dusty violet, cold blue, and a small amount of warm core light. Nebula color is soft and large. Stars sit in layers, far ones faint and slow, near ones slightly brighter. Nothing is a stock gradient hero.
+The page sits on warm cream paper. A quiet halftone stands in for printed grain. Color is deep navy, a warm red orange, mustard, and black ink. Night red keeps a dark red field so a family can read outside, with the same hues shifted lighter. Kids mode keeps the paper and uses mustard for labels. Grown up mode uses navy labels. Both meet WCAG AA.
 
-## 3. The trail is the signature
+## 3. The badge is the signature
 
-A launch leaves an arc. That arc is the logo, the divider, the way you see progress, and the shape of launch day. The countdown and the timeline sit on a trajectory. A pass across the sky is drawn as an arc. Loading is a trail, not a spinner. A bright head marks where the flight is now. If you removed the words, the curve should still say this is Liftoff Club.
+A circle with a stitched rim is the club mark and the “We saw it” card. It is original. It is not a seal, a worm, a meatball, or a real mission patch. The Earth picture stays the public domain Blue Marble, credited in the footer. No glow, and no plume.
 
-## 4. Light carries the meaning
+## 4. Color carries the meaning
 
-Importance is brightness. A pass you can see glows. A pass in cloud or daylight fades until it is quiet. A launch that is soon is brighter than one that is far off. We do not add a badge, a colored chip, or a second accent to say the same thing.
-
-The only warm light is the core of the trail. It is used sparingly, like a galaxy center, not like a brand orange painted on controls.
+Importance is size and the red orange accent. A pass you can see is a clear word. A quiet fact stays in navy, still dark enough to read. We do not add a second accent to say the same thing, and we do not draw rules between sections.
 
 ## 5. Few things, and one of them is large
 
-Each screen has room to breathe. The first view offers one confident moment: tonight’s direction, a launch, or the clock on launch day. Supporting facts stay quieter and smaller. Launch day is almost empty: a full screen trajectory with the time riding the trail.
+Each screen has room to breathe. The first view offers one confident moment: the next launch, the sky, or the badge. Supporting facts stay quieter and smaller.
 
 ## 6. Clear for a child, calm for an adult
 
-Sentences are short and concrete. The tone is not cute, and it does not talk down. Kids mode changes the words, not the visual system. Contrast stays high: parchment text on the void, cold blue only for secondary lines that still meet a clear reading bar. Touch targets stay large. The same layout works on a phone, a tablet, and a television.
+Sentences are short and concrete. Kids mode changes the words and the label color, not the jobs on the page. Touch targets stay large. The same layout works on a phone and a desk.
 
 ## 7. Motion can leave
 
-The star field drifts slowly. A point of light at the head of a trail breathes. None of that motion carries information by itself. When the device asks for reduced motion, the field and the trail hold still. The words and the glow remain.
+The paper grain does not move. When the device asks for reduced motion, nothing has to stop for the page to make sense.

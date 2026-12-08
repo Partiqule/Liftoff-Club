@@ -31,7 +31,7 @@ describe('iPhone push and share', () => {
     expect(parsed.ok).toBe(false)
   })
 
-  it('signs a token the public key accepts, and keeps kids mode paused', () => {
+  it('signs a token the public key accepts, and still alerts while kids mode is on', () => {
     const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' })
     const pem = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString()
     const config = readApnsEnv({
@@ -48,7 +48,7 @@ describe('iPhone push and share', () => {
     expect(verifyEs256(publicKey, `${header}.${body}`, signature)).toBe(true)
     const token = 'ab'.repeat(32)
     const device = parseApnsRegister({ token, launchIds: ['flight'], kidsMode: true }, false)
-    expect(device.ok && device.value.paused).toBe(true)
+    expect(device.ok && device.value.paused).toBe(false)
     expect(device.ok && device.value.token).toBe(token)
     const payload = apnsPayload({ title: 'One hour', body: 'About an hour to go.', url: '/launches/flight/day' })
     expect(payload).toContain('One hour')
