@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useClub } from '@/components/club-provider'
 import { useNow } from '@/components/use-now'
 import { skyAt } from '@/lib/weather'
-import { compass8, heightPhrase } from '@/lib/geo'
+import { compass8 } from '@/lib/geo'
 import { leadPass } from '@/lib/planner'
 import { isVisibleTrain } from '@/lib/trains'
 import { watchingPlace } from '@/lib/places'
@@ -30,7 +30,7 @@ export function Tonight() {
   const heroNote = skyHeroNote({ hasPlace: Boolean(place), hasLead: Boolean(who && direction && clock), skyState })
   return (
     <section className={`tonight wrap light-${tone}`} aria-busy={skyState === 'loading' || skyState === 'idle'}>
-      <p className="kicker">{place ? town : 'Your sky'}</p>
+      {place ? <p className="kicker">{town}</p> : null}
       <h1>Tonight</h1>
       {place ? <p className="meta">Watching from {place.label}</p> : <LocationPrompt />}
       {who && direction && clock ? (
@@ -42,8 +42,8 @@ export function Tonight() {
         <>
           <p className="lede when-kid">
             {lead?.kind === 'iss'
-              ? `It looks like a bright star that glides and does not blink. Highest point: ${heightPhrase(lead.maxElevation)}.`
-              : 'Starlink satellites are faint steady dots. The station is the one that looks obvious. This is the best of a dim sample.'}{' '}
+              ? 'It looks like a bright star that glides and does not blink.'
+              : 'Starlink is a faint dot. The station is the bright one.'}{' '}
             {judgement?.label}
           </p>
           <p className="lede when-adult">
@@ -51,14 +51,13 @@ export function Tonight() {
           </p>
         </>
       ) : heroNote === 'error' ? (
-        <p className="lede">The orbit feed stumbled. Refresh in a minute. Launch times stay on the launches page.</p>
+        <p className="lede">{"The sky list didn't load. Try again in a minute."}</p>
       ) : heroNote === 'settling' ? (
-        <p className="lede">The sky chart is settling.</p>
+        <p className="lede">Checking the sky.</p>
       ) : null}
       {passes.some(isVisibleTrain) ? (
         <p className="note">
-          A recent Starlink train may be visible. Times are approximate.{' '}
-          <Link href="#trains">See the sky chart</Link>
+          A line of new Starlink satellites may be visible tonight.
         </p>
       ) : null}
       {skyNotice ? <p className="note">{skyNotice}</p> : null}

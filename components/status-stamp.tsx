@@ -14,7 +14,7 @@ export function statusWords(name: string): string {
   if (text.includes('success')) return 'It flew'
   if (text.includes('fail') || text.includes('partial')) return 'Did not fully fly'
   if (text.includes('hold')) return 'Holding on the pad'
-  if (text.includes('tbd') || text.includes('to be determined')) return 'Time still moving'
+  if (text === 'tbc' || text.includes('to be confirmed') || text.includes('tbd') || text.includes('to be determined')) return 'Time still moving'
   return name
 }
 

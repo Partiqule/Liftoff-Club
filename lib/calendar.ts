@@ -39,7 +39,7 @@ function wrapCalendar(
     'CALSCALE:GREGORIAN',
     `METHOD:${method}`,
     `X-WR-CALNAME:${meta?.name ?? 'Liftoff Club'}`,
-    `X-WR-CALDESC:${meta?.description ?? 'Rocket launches from the Liftoff Club board. Times update when a launch slips.'}`,
+    `X-WR-CALDESC:${meta?.description ?? 'Rocket launches from the Liftoff Club board. Times update when a launch moves.'}`,
   ]
   if (subscribe) {
     lines.push('REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H')
@@ -82,7 +82,7 @@ function descriptionFor(launch: Launch, url: string): string {
     launch.provider.name + ' · ' + launch.rocketName,
     launch.precision && /day|month|year/i.test(launch.precision)
       ? 'The clock is only set to the day. It will move.'
-      : 'If the rocket slips, this event moves the next time your calendar refreshes the Liftoff Club feed.',
+      : 'If the launch moves, this event moves the next time your calendar refreshes the Liftoff Club feed.',
     url,
   ]
   return bits.filter(Boolean).join('\n')

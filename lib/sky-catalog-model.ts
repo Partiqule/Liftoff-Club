@@ -336,7 +336,7 @@ export function staleCatalogNotice(fetchedAt: string): string {
 }
 
 export function emptyCatalogNotice(): string {
-  return 'CelesTrak did not answer, and there is no saved orbit file yet. This page will not invent a position.'
+  return "The sky list didn't load. Try again in a minute."
 }
 
 export function formatSavedDay(iso: string): string {

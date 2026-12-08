@@ -109,7 +109,7 @@ export function planForPass(pass: SkyPass, place: string, clock: string): Family
 export function planForLaunch(verdict: SeeVerdict, place: string, clock: string | null): FamilyPlan | null {
   if (verdict.grade === 'too-far' || verdict.grade === 'unknown') return null
   const when = clock
-    ? `Be outside 15 minutes before ${clock}. Launches slip, so keep the broadcast on.`
+    ? `Be outside 15 minutes before ${clock}. Launches can move, so keep the broadcast on.`
     : 'The clock is not firm. Check again the day of, and keep the broadcast on.'
   return {
     when,

@@ -17,6 +17,9 @@ describe('plain sky words', () => {
     expect(statusWords('Go for Launch')).toBe('Ready to fly')
     expect(statusWords('Go')).toBe('Ready to fly')
     expect(statusWords('Launch Successful')).toBe('It flew')
+    expect(statusWords('To Be Determined')).toBe('Time still moving')
+    expect(statusWords('To Be Confirmed')).toBe('Time still moving')
+    expect(statusWords('TBC')).toBe('Time still moving')
   })
 })
 

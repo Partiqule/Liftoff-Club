@@ -10,7 +10,7 @@ export const EARTH_STILL = '/earth/blue-marble-still.jpg'
 export const RADAR_COPY = {
   kicker: 'In orbit now',
   legend: 'Stations, Hubble, bright satellites, and recent Starlink trains.',
-  hint: 'Tap a dot for a name, altitude, speed, and the next orbit.',
+  hint: 'Tap a dot to see what it is.',
   gesture: 'Tap to explore',
   engaged: 'Drag to turn. Pinch to zoom.',
   done: 'Done',
@@ -36,8 +36,6 @@ export const RADAR_COPY = {
   speed: 'Speed',
   orbit: 'The line is the next orbit.',
   close: 'Close',
-  creditBefore: 'Earth image: NASA Blue Marble, public domain. Orbit data from',
-  creditName: 'CelesTrak',
   you: 'You',
   pad: 'Launch pad',
   next: 'Next launch',

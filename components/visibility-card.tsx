@@ -18,10 +18,10 @@ export function VisibilityCard({ launch }: { launch: SeeLaunch }) {
   const sky = launch.net ? skyAt(weather, launch.net) : null
   return (
     <section className="verdict">
-      <p className="kicker">From here</p>
+      <p className="kicker">From your town</p>
       <h2>{verdict.grade === 'likely' ? 'You might see it' : verdict.grade === 'maybe' ? 'Maybe, if the sky helps' : verdict.grade === 'too-far' ? 'Too far to see' : verdict.grade === 'unlikely' ? 'A long shot' : 'Need a town'}</h2>
       <p className="story when-kid">{verdict.summary}</p>
-      <p className="lede when-adult">{verdict.detail}</p>
+      {verdict.detail ? <p className="lede when-adult">{verdict.detail}</p> : null}
       {sky && verdict.grade !== 'too-far' && verdict.grade !== 'unknown' ? (
         <p>
           <span className={`pill pill-${sky.call}`}>{sky.label}</span> {sky.reason}
@@ -45,7 +45,7 @@ export function VisibilityCard({ launch }: { launch: SeeLaunch }) {
       ) : null}
       {!settings.location ? (
         <p>
-          <Link href="/settings#place">Set your town</Link> for a distance and a direction.
+          <Link href="/settings#place">Set your town</Link>
         </p>
       ) : null}
     </section>

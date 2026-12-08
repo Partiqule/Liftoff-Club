@@ -61,7 +61,7 @@ export function countdownParts(targetIso: string | null, nowMs: number): {
   if (since < 3 * 60 * 60 * 1000) {
     return { mode: 'up', digits: formatSpan(since), spoken: `Liftoff was ${spokenSpan(since)} ago.` }
   }
-  return { mode: 'done', digits: 'DONE', spoken: 'This launch has already happened.' }
+  return { mode: 'done', digits: '', spoken: 'This launch has already happened.' }
 }
 
 function formatSpan(ms: number): string {

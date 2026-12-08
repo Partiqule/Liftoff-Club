@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { isTimeZone } from '@/lib/pro/time'
 
 export type PushSubscriptionKeys = {
   endpoint: string
@@ -39,7 +40,7 @@ export function parseSubscribe(body: unknown, kidsMode: boolean): { ok: true; va
     : []
   const quietStart = clock(raw.quietStart, '21:00')
   const quietEnd = clock(raw.quietEnd, '07:00')
-  const timezone = typeof raw.timezone === 'string' && raw.timezone.length < 80 ? raw.timezone : 'America/Denver'
+  const timezone = typeof raw.timezone === 'string' && raw.timezone.length < 80 && isTimeZone(raw.timezone) ? raw.timezone : 'UTC'
   return {
     ok: true,
     value: {

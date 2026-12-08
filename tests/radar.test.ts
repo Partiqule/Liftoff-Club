@@ -295,8 +295,7 @@ describe('flight radar', () => {
     const text = Object.values(RADAR_COPY).join('\n')
     expect(text).not.toMatch(/[—–-]/)
     expect(text.toLowerCase()).not.toContain('walk')
-    expect(text).toContain('CelesTrak')
-    expect(text).toContain('NASA')
+    expect(text).toContain('Tap a dot to see what it is.')
   })
 })
 

@@ -24,7 +24,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
   const { settings, updateSettings } = useClub()
   const zone = useActiveZone()
   const kids = settings.kidsMode
-  const town = settings.location?.label.split(',')[0] || 'Set your location'
+  const town = settings.location?.label.split(',')[0] || 'Set your town'
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -67,7 +67,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
           </button>
           <div id="site-tools" className={menuOpen ? 'top-tools is-open' : 'top-tools'}>
             <Link className="place-chip" href="/settings#place">
-              {settings.location ? `${town} · ${zoneAbbrev(zone)}` : 'Set your location'}
+              {settings.location ? `${town} · ${zoneAbbrev(zone)}` : 'Set your town'}
             </Link>
             <button
               className="switch"
