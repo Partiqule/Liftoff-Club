@@ -1033,6 +1033,40 @@ body:has(.pro-app) { padding-bottom: 0; }
 .sky-dot-visible { fill: var(--ink); }
 .sky-dot-selected { fill: var(--core); }
 .sky-rim { stroke: var(--core); stroke-width: 1.6; }
+.flyover { padding: 1.15rem 0 0.1rem; }
+.flyover .lede { color: var(--ink); font-size: 1.2rem; line-height: 1.4; margin: 0; }
+.flyover .btn { margin-top: 0.15rem; }
+.sighting { padding: 0.2rem 0 0.6rem; }
+.sighting h1 { font-size: clamp(2.3rem, 11vw, 4rem); margin: 0.15rem 0 0.7rem; }
+.sighting-name { display: grid; gap: 0.15rem; margin: 0 0 0.85rem; max-width: 20rem; }
+.sighting-name span {
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+.sighting-name input {
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0 0.35rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-text);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+}
+.sighting-preview {
+  width: min(100%, 20rem);
+  aspect-ratio: 4 / 5;
+  height: auto;
+  display: block;
+  background: transparent;
+}
+.sighting-actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 0.75rem; }
+.sighting-note { margin: 0.2rem 0 0; }
+.sighting .btn:disabled { opacity: 0.4; }
+
 .sky-block { margin-top: 1.6rem; }
 .sky-block h2 { margin: 0 0 0.35rem; }
 .sky-list { list-style: none; margin: 0; padding: 0; }
