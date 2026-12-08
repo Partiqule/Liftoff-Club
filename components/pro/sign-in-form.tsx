@@ -29,7 +29,7 @@ export function SignInForm({ error }: { error?: string }) {
 
   return (
     <form className="pro-access" onSubmit={(event) => void onSubmit(event)}>
-      <p>{FREE_LINE} No password. A link comes to your email.</p>
+      <p>{FREE_LINE} No password. A link comes to your email. The desk does not require it.</p>
       {error === 'link' ? <p className="note">That sign in link is used or expired.</p> : null}
       {error === 'store' ? <p className="note">The sign in store did not answer.</p> : null}
       <label>

@@ -84,11 +84,11 @@ GitHub Actions calls `/api/push/cron` every 10 minutes with an OIDC token. No Gi
 
 ## Pro
 
-`/pro` is a desk for space industry teams: a watchlist, a cited constellation tracker, manifest filters with CSV export, local alert rules, and a one page brief. Free during early access. Saved targets stay in the browser. The family site stays account free.
+`/pro` is a free desk for space industry teams: a watchlist, a cited constellation tracker, manifest filters with CSV export, local alert rules, and a one page brief. Saved targets stay in the browser. The family site stays account free. The desk does not ask for a subscription, and a stored approval note does not hide any page.
 
-Signed out visitors see a preview. A valid early access note is approved on its own and emails a sign in link. The desk opens after that link is opened, which proves the email. Set `PRO_AUTO_APPROVE` to `false` to hold new notes for `/pro/admin` instead. Revoke still closes a desk.
+Sign in is not required to read the desk. The Monday digest still asks for an email, because that address is where the note is sent. Watchlists and alert rules stay in this browser. `/pro/admin` still lists stored sign up notes when `ADMIN_TOKEN` is set. Those notes do not open or close the desk.
 
-Set these on Vercel before sign in works. Do not commit the secret values.
+The sign in and signup routes stay in the app and are not called unless someone uses them. Set these on Vercel only if that dormant mail should still send. Do not commit the secret values.
 
 - `PRO_SESSION_SECRET`, a long random string that signs the session cookie
 - `RESEND_API_KEY` and `RESEND_FROM` on the verified liftoffclub.app sender

@@ -25,5 +25,5 @@ export const PRIVACY = {
 export const SUPPORT = {
   title: 'Support',
   lede: 'Questions about a launch time, a phone alert, or your early access note can come to the same mailbox.',
-  body: `Email ${PRIVACY_EMAIL}. The family site is free and has no account to reset. Pro is free during early access.`,
+  body: `Email ${PRIVACY_EMAIL}. The family site is free and has no account to reset. Pro is free.`,
 } as const

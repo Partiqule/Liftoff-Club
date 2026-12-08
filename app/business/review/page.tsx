@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { ReviewForm } from '@/components/business/review-form'
 import { ReviewSheet } from '@/components/business/review-sheet'
 import { companiesOnBoard } from '@/lib/company-board'
@@ -7,7 +6,6 @@ import { pastFlightsFor } from '@/lib/business/past-flights'
 import { buildReview, deploymentFromCells, exampleReview, launchMatchesCompany, type Quarter } from '@/lib/business/review'
 import { loadProBoard } from '@/lib/pro/load'
 import { constellationRefs } from '@/lib/pro/options'
-import { readViewer } from '@/lib/pro/viewer'
 import { BUSINESS_COPY } from '@/lib/tiers'
 
 export const dynamic = 'force-dynamic'
@@ -22,23 +20,7 @@ export default async function ReviewPage({
 }: {
   searchParams: Promise<{ company?: string; year?: string; quarter?: string; launches?: string }>
 }) {
-  const viewer = await readViewer()
   const query = await searchParams
-  const open = viewer.level === 'full'
-  if (!open) {
-    return (
-      <main id="content" className="wrap page">
-        <p className="kicker">Business</p>
-        <h1>{BUSINESS_COPY.reviewTitle}</h1>
-        <p className="lede">{BUSINESS_COPY.reviewBody}</p>
-        <p className="meta">{BUSINESS_COPY.offer}</p>
-        <p className="note">
-          The full review opens after you sign in. Free during early access. <Link href="/business#access">Request business access</Link> or <Link href="/pro#access">request Pro access</Link>.
-        </p>
-        <ReviewSheet review={exampleReview()} />
-      </main>
-    )
-  }
   const { board, rows, day, now } = await loadProBoard()
   const companies = companiesOnBoard(board.launches)
     .map((company) => ({ slug: company.slug, name: company.name }))

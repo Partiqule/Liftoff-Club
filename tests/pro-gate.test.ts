@@ -17,12 +17,12 @@ import {
 } from '@/lib/pro/access-gate'
 
 describe('pro access gate', () => {
-  it('keeps full desks for approved emails and a preview for everyone else', () => {
+  it('keeps the stored approval label and shows every row to every visitor', () => {
     expect(accessLevel('approved')).toBe('full')
     expect(accessLevel('pending')).toBe('preview')
     expect(accessLevel('revoked')).toBe('preview')
     expect(accessLevel(null)).toBe('preview')
-    expect(previewSlice(['a', 'b', 'c', 'd'], 'preview', 2)).toEqual(['a', 'b'])
+    expect(previewSlice(['a', 'b', 'c', 'd'], 'preview', 2)).toEqual(['a', 'b', 'c', 'd'])
     expect(previewSlice(['a', 'b', 'c'], 'full', 2)).toEqual(['a', 'b', 'c'])
   })
 
@@ -37,13 +37,16 @@ describe('pro access gate', () => {
     expect(token && readFeedToken(token, secret, 2_100_000_000)).toBeNull()
   })
 
-  it('says the desk is free during early access and names no price or payment', () => {
+  it('says the desk is free and names no price or payment', () => {
     const mail = `${signInMail('https://liftoffclub.app/api/pro/sign-in/confirm?token=abc').text}\n${approvalMail('https://liftoffclub.app/in').text}\n${JSON.stringify(PRO_COPY)}\n${SIGN_IN_READY}`
     expect(mail).toContain(FREE_LINE)
     expect(mail).toContain(SIGN_IN_READY)
     expect(commerceFree(mail)).toBe(true)
     expect(mail.toLowerCase()).not.toContain('review your request')
+    expect(mail.toLowerCase()).not.toContain('after approval')
+    expect(mail.toLowerCase()).not.toContain('early access')
     expect(signInMail('https://liftoffclub.app/x').text).toContain('family site does not use an account')
+    expect(signInMail('https://liftoffclub.app/x').text).toContain('open without this link')
   })
 
   it('approves new requests unless the toggle is off, and treats the notify address as an admin', () => {

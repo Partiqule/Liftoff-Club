@@ -51,7 +51,7 @@ export function AdminDesk({ rows }: { rows: AdminRow[] }) {
         </button>
       </form>
       {note ? <p className="note">{note}</p> : null}
-      <p className="meta">{FREE_LINE} Approving sends a sign in link.</p>
+      <p className="meta">{FREE_LINE} These notes are stored. They do not gate the desk.</p>
       <ul className="jobs">
         {rows.map((row) => (
           <li key={`${row.email}-${row.createdAt}`}>
@@ -71,7 +71,7 @@ export function AdminDesk({ rows }: { rows: AdminRow[] }) {
           </li>
         ))}
       </ul>
-      {rows.length === 0 ? <p className="note">No early access notes are stored yet.</p> : null}
+      {rows.length === 0 ? <p className="note">No sign up notes are stored yet.</p> : null}
     </div>
   )
 }

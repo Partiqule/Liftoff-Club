@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 
-export const FREE_LINE = 'Free during early access.'
+export const FREE_LINE = 'Free.'
 export const SESSION_COOKIE = 'pro_session'
 export const ADMIN_COOKIE = 'pro_admin'
 export const SESSION_SECONDS = 60 * 60 * 24 * 30
@@ -19,7 +19,7 @@ export const SIGN_IN_READY = 'Check your email for your sign in link.'
 
 export const WELCOME_COPY = {
   title: "You're in",
-  body: 'The desk is open. Free during early access.',
+  body: 'The desk is open. Free.',
   close: 'Open the desk',
 } as const
 
@@ -29,9 +29,9 @@ export const EXPIRED_COPY = {
   button: 'Email a fresh link',
 } as const
 
-/** Signed in visitors see the desk. Everyone else can request access. */
-export function deskChrome(level: AccessLevel): { requestAccess: boolean; signOut: boolean } {
-  return level === 'full' ? { requestAccess: false, signOut: true } : { requestAccess: true, signOut: false }
+/** The public desk never asks for access. Sign out appears only for a real session. */
+export function deskChrome(signedIn: boolean): { requestAccess: boolean; signOut: boolean } {
+  return { requestAccess: false, signOut: signedIn }
 }
 
 /** A confirm click on a preview host is sent to the live site before the token is used. */
@@ -79,8 +79,10 @@ export function accessLevel(status: AccessStatus | null): AccessLevel {
   return status === 'approved' ? 'full' : 'preview'
 }
 
-export function previewSlice<T>(items: T[], level: AccessLevel, count = 3): T[] {
-  return level === 'full' ? items : items.slice(0, count)
+/** Approval status no longer hides rows. Extra arguments are ignored so older call sites keep compiling. */
+export function previewSlice<T>(items: T[], ...ignored: unknown[]): T[] {
+  void ignored
+  return items
 }
 
 export function normalizeEmail(value: unknown): string | null {
@@ -130,7 +132,7 @@ export function readFeedToken(token: string, secret: string, nowSeconds = Math.f
 export function signInMail(link: string): { subject: string; text: string } {
   return {
     subject: 'Sign in to Liftoff Club Pro',
-    text: [`Sign in to Liftoff Club Pro`, FREE_LINE, '', 'Open this link. It works once and expires in 20 minutes.', link, '', 'Full desks open after approval. The family site does not use an account.'].join('\n'),
+    text: [`Sign in to Liftoff Club Pro`, FREE_LINE, '', 'Open this link. It works once and expires in 20 minutes.', link, '', 'The desk is open without this link. The family site does not use an account.'].join('\n'),
   }
 }
 

@@ -107,7 +107,7 @@ The phone asks `https://liftoffclub.app` to remember its push token. The site se
 16. Data types to match the privacy page:
     - **Device ID**: used for App Functionality (the push token). Not linked to identity. Not used for tracking. Collect it only if alerts are on.
     - **Product Interaction**: used for Analytics (Vercel page counts on the live site). Not linked to identity. Not used for tracking.
-    - **Contact Info, Email Address**: used for App Functionality, only if someone requests Pro early access inside the site. Linked to identity. Not used for tracking.
+    - **Contact Info, Email Address**: used for App Functionality, only if someone joins the Monday digest or an admin uses the dormant sign in. Linked to identity. Not used for tracking. The public desk does not require an account, and the app does not include a purchase.
 17. Publish the privacy answers.
 18. Age rating: answer that there are no unrestricted web pages beyond the app's own site, no ads, no user content, and no made up violence. Kids mode is the default. The questionnaire should land at 4+.
 19. Back on the version page, set the build after the upload below finishes processing. Processing often takes 10 to 30 minutes.

@@ -2,14 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { Logo, Wordmark } from '@/components/logo'
-import { AccessForm } from '@/components/pro/access-form'
 import { ArrivalDialog } from '@/components/pro/arrival-dialog'
-import { Modal } from '@/components/pro/modal'
-import { deskChrome, type AccessLevel } from '@/lib/pro/access-gate'
+import { deskChrome } from '@/lib/pro/access-gate'
 import { PRO_COPY } from '@/lib/pro/copy'
-import { track } from '@/lib/track'
 
 const LINKS = [
   { href: '/pro', label: 'Desk' },
@@ -24,15 +21,9 @@ const LINKS = [
   { href: '/pro/digest', label: 'Digest' },
 ]
 
-export function ProShell({ children, level, email }: { children: ReactNode; level: AccessLevel; email: string | null }) {
+export function ProShell({ children, email }: { children: ReactNode; email: string | null }) {
   const pathname = usePathname()
-  const chrome = deskChrome(level)
-  const [accessOpen, setAccessOpen] = useState(false)
-  useEffect(() => {
-    const open = () => setAccessOpen(true)
-    window.addEventListener('liftoff-open-access', open)
-    return () => window.removeEventListener('liftoff-open-access', open)
-  }, [])
+  const chrome = deskChrome(Boolean(email))
   return (
     <div className="pro-app">
       <a className="skip" href="#content">
@@ -64,27 +55,15 @@ export function ProShell({ children, level, email }: { children: ReactNode; leve
                 Sign out
               </button>
             </form>
-          ) : (
-            <button
-              className="pro-cta"
-              type="button"
-              onClick={() => {
-                track('pro_access_clicked')
-                setAccessOpen(true)
-              }}
-            >
-              Request early access
-            </button>
-          )}
+          ) : null}
           <Link className="pro-family" href="/">
             Family site
           </Link>
         </div>
       </header>
       <Suspense fallback={null}>
-        <ArrivalDialog level={level} />
+        <ArrivalDialog />
       </Suspense>
-      {accessOpen ? <AccessDialog onClose={() => setAccessOpen(false)} /> : null}
       {children}
       <footer className="pro-foot">
         <div className="wrap">
@@ -92,21 +71,6 @@ export function ProShell({ children, level, email }: { children: ReactNode; leve
         </div>
       </footer>
     </div>
-  )
-}
-
-function AccessDialog({ onClose }: { onClose: () => void }) {
-  return (
-    <Modal labelledBy="access-title" onClose={onClose}>
-      <h2 id="access-title">{PRO_COPY.accessTitle}</h2>
-      <p>{PRO_COPY.accessBody}</p>
-      <p className="meta">{PRO_COPY.offer}</p>
-      <AccessForm />
-      <p className="note">{PRO_COPY.savedBody}</p>
-      <button className="btn" type="button" onClick={onClose}>
-        Close
-      </button>
-    </Modal>
   )
 }
 

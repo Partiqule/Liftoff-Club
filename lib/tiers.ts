@@ -9,11 +9,11 @@ export const TIER_COPY = {
   familyPoints: ['The public launch board and the night sky.', 'A town and a time zone stay on this device.', 'No account.'],
   proTitle: 'Pro',
   proWho: 'For one person: someone who sells space services, works business development, studies the industry, reports on it, or is looking for work.',
-  proOffer: 'Free during early access.',
+  proOffer: 'Free.',
   proPoints: ['A watchlist, a manifest, and a constellation tracker.', 'Sourced figures you can put in a deck.', 'Alerts when a clock you follow moves.'],
   businessTitle: 'Business',
   businessWho: 'For a team at a small satellite or constellation company.',
-  businessOffer: 'Free during early access.',
+  businessOffer: 'Free.',
   businessPoints: [
     'A quarterly launch review you can hand to a customer.',
     'The same sourced public record as Pro, gathered for the team.',
@@ -24,9 +24,9 @@ export const TIER_COPY = {
 export const BUSINESS_COPY = {
   title: 'Liftoff Club Business',
   lede: 'A quarterly review for teams at small satellite and constellation companies. The family site stays free.',
-  offer: 'Free during early access.',
-  accessTitle: 'Request business access',
-  accessBody: 'Leave your name, work email, company, role, and company size. What you track is optional. Free during early access. A valid note emails a sign in link.',
+  offer: 'Free.',
+  accessTitle: 'The review is open',
+  accessBody: 'The quarterly review is free. An account is not required.',
   comingTitle: 'Coming soon',
   coming: [
     'A network buildout board, in orbit versus planned, only where a public source states both.',

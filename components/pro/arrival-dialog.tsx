@@ -2,14 +2,14 @@
 
 import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { EXPIRED_COPY, SIGN_IN_READY, WELCOME_COPY, type AccessLevel } from '@/lib/pro/access-gate'
+import { EXPIRED_COPY, SIGN_IN_READY, WELCOME_COPY } from '@/lib/pro/access-gate'
 import { Modal } from '@/components/pro/modal'
 
-export function ArrivalDialog({ level }: { level: AccessLevel }) {
+export function ArrivalDialog() {
   const params = useSearchParams()
   const flag = params.get('in')
-  const expired = flag === 'expired' || (flag === '1' && level !== 'full')
-  const welcome = flag === '1' && level === 'full'
+  const expired = flag === 'expired'
+  const welcome = flag === '1'
   const [dismissed, setDismissed] = useState<string | null>(null)
   const [email, setEmail] = useState('')
   const [note, setNote] = useState<string | null>(null)

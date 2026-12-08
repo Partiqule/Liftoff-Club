@@ -13,7 +13,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
     <main id="content" className="wrap page">
       <p className="kicker">Pro</p>
       <h1>Sign in</h1>
-      <p className="lede">{FREE_LINE} The family site stays account free.</p>
+      <p className="lede">{FREE_LINE} The desk is open without an account. This page is for an admin email that is already on the list.</p>
       <SignInForm error={query.error} />
     </main>
   )

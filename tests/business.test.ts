@@ -9,7 +9,8 @@ describe('tiers', () => {
   it('keeps family free, names no company, and shows no price', () => {
     const text = `${JSON.stringify(TIER_COPY)} ${JSON.stringify(BUSINESS_COPY)}`
     expect(text).toContain('Free.')
-    expect(text).toContain('Free during early access.')
+    expect(text).not.toContain('early access')
+    expect(text).not.toMatch(/Request business access/)
     expect(text).toContain('For a team at a small satellite or constellation company.')
     expect(text).toContain('Coming soon')
     expect(text).not.toMatch(/Hubble|Starlink|SpaceX/)
