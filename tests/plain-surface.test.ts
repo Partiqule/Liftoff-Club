@@ -21,10 +21,11 @@ describe('status words have no drawn line', () => {
 })
 
 describe('decorative rules are gone', () => {
-  it('keeps input lines and focus rings, and drops row rules and underline accents', () => {
+  it('uses a filled focus tint and drops rules, underlines, and input lines', () => {
     const css = read('app/globals.css')
-    expect(css).toMatch(/:focus-visible \{[^}]*outline:\s*2px solid/)
-    expect(css).toMatch(/input\.field[\s\S]*border-bottom:\s*1px solid/)
+    expect(css).toMatch(/:focus-visible \{[^}]*outline:\s*none/)
+    expect(css).not.toMatch(/border-bottom:\s*1px solid/)
+    expect(css).not.toMatch(/outline:\s*2px solid/)
     expect(css).not.toContain('.btn::after')
     expect(css).not.toContain('.ticket::after')
     expect(css).not.toContain('text-decoration: underline')

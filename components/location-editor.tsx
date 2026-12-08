@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { placeFromBrowser, useClub } from '@/components/club-provider'
 import { ZonePicker } from '@/components/zone-picker'
 import type { Place } from '@/lib/types'
 
-export function LocationEditor({ heading = true }: { heading?: boolean }) {
+export function LocationEditor({ heading = true, mode = 'full' }: { heading?: boolean; mode?: 'home' | 'full' }) {
   const { settings, setLocation } = useClub()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -13,13 +13,13 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
   const [busy, setBusy] = useState<'search' | 'device' | null>(null)
   const [latText, setLatText] = useState('')
   const [lonText, setLonText] = useState('')
+  const timer = useRef<number | null>(null)
 
-  async function onSearch(event: FormEvent) {
-    event.preventDefault()
+  async function search(text: string) {
     setBusy('search')
     setError(null)
     try {
-      const response = await fetch(`/api/places?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(12_000) })
+      const response = await fetch(`/api/places?q=${encodeURIComponent(text)}`, { signal: AbortSignal.timeout(12_000) })
       if (!response.ok) throw new Error('places')
       const body = (await response.json()) as { places?: Place[] }
       const found = Array.isArray(body.places) ? body.places : []
@@ -30,6 +30,27 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
     } finally {
       setBusy(null)
     }
+  }
+
+  function onQuery(value: string) {
+    setQuery(value)
+    if (timer.current) window.clearTimeout(timer.current)
+    const text = value.trim()
+    if (text.length < 2) {
+      setResults([])
+      setError(null)
+      return
+    }
+    timer.current = window.setTimeout(() => {
+      void search(text)
+    }, 280)
+  }
+
+  function onSearch(event: FormEvent) {
+    event.preventDefault()
+    const text = query.trim()
+    if (text.length < 2) return
+    void search(text)
   }
 
   async function onDevice() {
@@ -49,7 +70,7 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
   return (
     <div id="place">
       {heading ? <h2>Where you watch from</h2> : null}
-      {settings.location ? (
+      {mode === 'home' ? null : settings.location ? (
         <p className="lede">
           Watching from <strong>{settings.location.label}</strong>.
         </p>
@@ -66,18 +87,40 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
           value={query}
           placeholder="City or ZIP"
           autoComplete="off"
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => onQuery(event.target.value)}
         />
+        {results.length > 0 ? (
+          <ul className="results">
+            {results.map((place) => (
+              <li key={`${place.label}-${place.lat}`}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLocation(place)
+                    setResults([])
+                    setQuery('')
+                  }}
+                >
+                  {place.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className="form-row">
-          <button className="btn" type="button" onClick={() => void onDevice()} disabled={busy !== null}>
+          <button className="btn btn-fill" type="button" onClick={() => void onDevice()} disabled={busy !== null}>
             {busy === 'device' ? 'Finding you…' : 'Use my location'}
-          </button>
-          <button className="btn btn-quiet" type="submit" disabled={busy !== null || query.trim().length === 0}>
-            {busy === 'search' ? 'Looking…' : 'Find it'}
           </button>
         </div>
       </form>
       {error ? <p className="error">{error}</p> : null}
+      {mode === 'home' ? null : (
+      <details className="quiet-more">
+        <summary>Change time zone</summary>
+        <ZonePicker />
+      </details>
+      )}
+      {mode === 'home' ? null : (
       <details className="quiet-more">
         <summary>Or enter coordinates</summary>
         <form
@@ -114,25 +157,7 @@ export function LocationEditor({ heading = true }: { heading?: boolean }) {
         </div>
         </form>
       </details>
-      <ZonePicker />
-      {results.length > 0 ? (
-        <ul className="results">
-          {results.map((place) => (
-            <li key={`${place.label}-${place.lat}`}>
-              <button
-                type="button"
-                onClick={() => {
-                  setLocation(place)
-                  setResults([])
-                  setQuery('')
-                }}
-              >
-                {place.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      )}
     </div>
   )
 }

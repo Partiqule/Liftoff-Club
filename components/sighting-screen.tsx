@@ -64,6 +64,7 @@ export function SightingScreen({
       <label className="sighting-name">
         <span>{FLYOVER_COPY.nameLabel}</span>
         <input
+          className="field"
           value={rawName}
           maxLength={24}
           autoComplete="off"

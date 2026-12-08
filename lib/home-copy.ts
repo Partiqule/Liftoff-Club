@@ -5,6 +5,11 @@ export const HOME_COPY = {
   emptyTitle: 'No launch posted yet',
   see: 'Can we see it from here?',
   placeMissing: 'Place not posted',
+  tonight: 'Tonight',
+  checking: 'Checking the sky.',
+  townKicker: 'Your town',
+  townAsk: 'Where are you watching from?',
+  saw: 'We saw it',
 } as const
 
 export function rocketTitle(launch: Pick<Launch, 'rocketName' | 'name'>): string {

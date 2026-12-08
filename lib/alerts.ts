@@ -1,4 +1,5 @@
 import { flyoverAlert, stationVisible } from '@/lib/flyover'
+import { seeablePass } from '@/lib/planner'
 import { isQuietHour } from '@/lib/quiet'
 import { isVisibleTrain } from '@/lib/trains'
 import type { AlertCandidate, LaunchBrief, Settings, SkyPass } from '@/lib/types'
@@ -99,7 +100,7 @@ export function dueAlerts(input: {
       if (delta < 0 || delta > lead) continue
       const id = `pass:${pass.id}`
       if (input.already.has(id)) continue
-      if (pass.grade === 'poor') continue
+      if (!seeablePass(pass)) continue
       if (notes.visibleOnly && pass.grade === 'fair' && pass.kind === 'starlink') continue
       const visibleStation = pass.kind === 'iss' && stationVisible(pass)
       const words = visibleStation ? flyoverAlert(pass, input.settings.location?.timezone || 'UTC') : null

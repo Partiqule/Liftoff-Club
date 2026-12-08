@@ -1,15 +1,17 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { FlyoverNote } from '@/components/flyover-note'
+import { LocationEditor } from '@/components/location-editor'
 import { NextLaunchCard } from '@/components/next-launch'
 import { SightingScreen } from '@/components/sighting-screen'
 import { useClub } from '@/components/club-provider'
-import { homeFlyover, previewStation, townName } from '@/lib/flyover'
+import { previewStation, townName } from '@/lib/flyover'
+import { homeTonight } from '@/lib/home-tonight'
+import { HOME_COPY } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
 import { pickHomeLaunch } from '@/lib/schedule'
 
-type SightingPreview = 'coming' | 'during' | 'card'
+type SightingPreview = 'coming' | 'during' | 'card' | 'none'
 
 export function HomeLive({ launches }: { launches: HomeCard[] }) {
   const now = useHomeNow()
@@ -17,10 +19,15 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
   const { settings, passes, skyState } = useClub()
   const preview = useDevSighting()
   const place = settings.location
-  const staged = preview ? previewStation(preview === 'card' ? 'after' : preview) : null
-  const flyover = staged
-    ? homeFlyover(place, staged.passes, staged.now, true)
-    : homeFlyover(place, passes, now, skyState === 'ready')
+  const staged = preview === 'coming' || preview === 'during' || preview === 'card' ? previewStation(preview === 'card' ? 'after' : preview) : null
+  const answer = homeTonight({
+    place,
+    passes: staged ? staged.passes : preview === 'none' ? [] : passes,
+    launches: preview === 'none' ? [] : launches,
+    now: staged ? staged.now : now,
+    ready: staged || preview === 'none' ? true : skyState === 'ready',
+  })
+  const flyover = answer.kind === 'station' ? answer.flyover : null
   const [open, setOpen] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -40,7 +47,23 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
 
   return (
     <>
-      <FlyoverNote flyover={flyover} onSaw={() => setOpen(true)} />
+      {answer.kind === 'need-town' ? (
+        <section className="tonight-answer wrap">
+          <p className="kicker">{HOME_COPY.townKicker}</p>
+          <h1 className="tonight-lead">{HOME_COPY.townAsk}</h1>
+          <LocationEditor heading={false} mode="home" />
+        </section>
+      ) : (
+        <section className="tonight-answer wrap" aria-label="Tonight">
+          <p className="kicker">{HOME_COPY.tonight}</p>
+          <h1 className="tonight-lead">{answer.kind === 'checking' ? HOME_COPY.checking : answer.line}</h1>
+          {flyover?.showButton ? (
+            <button className="btn btn-fill" type="button" onClick={() => setOpen(true)}>
+              {HOME_COPY.saw}
+            </button>
+          ) : null}
+        </section>
+      )}
       <NextLaunchCard launch={next} />
     </>
   )
@@ -66,6 +89,6 @@ function useDevSighting(): SightingPreview | null {
 function readDevSighting(): SightingPreview | null {
   if (process.env.NODE_ENV === 'production') return null
   const value = new URLSearchParams(window.location.search).get('sighting')
-  if (value === 'coming' || value === 'during' || value === 'card') return value
+  if (value === 'coming' || value === 'during' || value === 'card' || value === 'none') return value
   return null
 }
