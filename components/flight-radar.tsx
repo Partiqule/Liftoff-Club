@@ -4,22 +4,20 @@ import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { useClub } from '@/components/club-provider'
 import { useActiveZone } from '@/components/use-zone'
-import { homeLegendShowsSatellite, legendKeepsTarget, type HomeLegend } from '@/lib/globe-share'
+import { homeLegendShowsSatellite } from '@/lib/globe-share'
 import {
   EARTH_STILL,
   RADAR_COPY,
   capRadarObjects,
   elementsFromTleBundle,
-  formatAltitudeKm,
-  formatSpeedKms,
   launchPhase,
   observerDot,
   pathCaption,
-  radarKindLabel,
   type RadarFix,
   type RadarLaunch,
   type RadarTarget,
 } from '@/lib/radar'
+import { countryAt, globeIds, globeLine, ISS_NORAD, passClock, plainSatName } from '@/lib/look-up'
 import { watchingPlace } from '@/lib/places'
 import type { SkyElement } from '@/lib/sky-point'
 
@@ -42,9 +40,10 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
   const [live, setLive] = useState(false)
   const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<RadarTarget | null>(null)
-  const [engaged, setEngaged] = useState(false)
   const [picked, setPicked] = useState<RadarFix | null>(null)
-  const [legend, setLegend] = useState<HomeLegend | null>(null)
+  const [shown, setShown] = useState<SkyElement[]>([])
+  const [passes, setPasses] = useState<Record<string, number>>({})
+  const [line, setLine] = useState('Checking what passes over you.')
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 5000)
@@ -93,27 +92,66 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
     })
   }, [])
 
+  useEffect(() => {
+    const station = objects.find((object) => object.noradId === ISS_NORAD) ?? null
+    if (objects.length === 0) return
+    if (!place) {
+      setShown(station ? [station] : [])
+      setLine('Set your town to see what passes over you.')
+      return
+    }
+    let cancel = false
+    setShown(station ? [station] : [])
+    ;(async () => {
+      const { firstAboveHorizon } = await import('@/lib/predict')
+      const { prepareBodies, fixesAt } = await import('@/lib/radar-propagate')
+      const start = new Date()
+      const end = new Date(start.getTime() + 48 * 60 * 60 * 1000)
+      const found: Record<string, number> = {}
+      const pool = capRadarObjects(objects)
+      if (station && !pool.some((object) => object.noradId === station.noradId)) pool.unshift(station)
+      const issRise = station ? firstAboveHorizon(station.line1, station.line2, place, start, end) : null
+      if (issRise != null) found[ISS_NORAD] = issRise
+      const fix = fixesAt(prepareBodies(station ? [station] : []), start)[0]
+      const country = fix ? countryAt(fix.lat, fix.lon) : 'the ocean'
+      if (!cancel) {
+        setShown(station ? [station] : [])
+        setPasses({ ...found })
+        setLine(globeLine({ country, nextAt: issRise, timeZone: zone, others: 0 }))
+      }
+      for (const object of pool) {
+        if (cancel) return
+        if (object.noradId === ISS_NORAD) continue
+        const rise = firstAboveHorizon(object.line1, object.line2, place, start, end, 600_000)
+        if (rise != null) found[object.noradId] = rise
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      }
+      if (cancel) return
+      const ids = new Set(globeIds(objects, Object.keys(found)))
+      const roster = objects.filter((object) => ids.has(object.noradId))
+      setShown(roster)
+      setPasses({ ...found })
+      setLine(
+        globeLine({
+          country,
+          nextAt: found[ISS_NORAD] ?? null,
+          timeZone: zone,
+          others: roster.filter((object) => object.noradId !== ISS_NORAD).length,
+        }),
+      )
+    })()
+    return () => {
+      cancel = true
+    }
+  }, [objects, place?.lat, place?.lon, zone])
+
   const choose = (target: RadarTarget | null) => {
     setSelected(target)
     if (target?.type !== 'sat') setPicked(null)
   }
 
-  const pickLegend = (next: HomeLegend) => {
-    const value = legend === next ? null : next
-    setLegend(value)
-    setSelected((current) => {
-      if (legendKeepsTarget(value, current, (id) => objects.find((item) => item.noradId === id)?.kind ?? null)) return current
-      return null
-    })
-    setPicked((current) => {
-      if (!value || value === 'you') return value ? null : current
-      return current && current.kind === value ? current : null
-    })
-  }
-
   const phase = launch ? launchPhase(launch, now) : 'flown'
   const caption = launch ? pathCaption(launch, phase) : null
-  const showLaunch = Boolean(launch && phase !== 'flown')
 
   return (
     <section className="radar-hero wrap" aria-label={RADAR_COPY.kicker}>
@@ -123,9 +161,9 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
         <img className="radar-still" src={EARTH_STILL} alt={RADAR_COPY.stillAlt} fetchPriority="high" decoding="async" />
         {failed ? null : (
           <RadarScene
-            objects={objects}
+            objects={shown}
             place={place}
-            launch={showLaunch ? launch : null}
+            launch={null}
             timeZone={zone}
             reduced={reduced}
             selected={selected}
@@ -133,52 +171,14 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
             onFix={onFix}
             onLive={() => setLive(true)}
             onFallback={() => setFailed(true)}
-            onEngagedChange={setEngaged}
-            legend={legend}
+            legend={null}
           />
         )}
       </div>
-      {engaged ? <p className="meta radar-gesture">{RADAR_COPY.engaged}</p> : null}
       {failed ? <p className="note">{RADAR_COPY.fallback}</p> : null}
       {live || failed ? null : <p className="note">{RADAR_COPY.drawing}</p>}
       {note ? <p className="note">{note}</p> : null}
-      <ul className="radar-legend" aria-label="Colors on the globe">
-        <li>
-          <button type="button" aria-pressed={legend === 'station'} onClick={() => pickLegend('station')}>
-            <i style={{ background: '#f3d7b0' }} />
-            {RADAR_COPY.legendStations}
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-pressed={legend === 'starlink'} onClick={() => pickLegend('starlink')}>
-            <i style={{ background: '#b7aec8' }} />
-            {RADAR_COPY.legendTrains}
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-pressed={legend === 'bright'} onClick={() => pickLegend('bright')}>
-            <i style={{ background: '#c5d2e2' }} />
-            {RADAR_COPY.legendBright}
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-pressed={legend === 'you'} onClick={() => pickLegend('you')}>
-            <i className="radar-you" />
-            {RADAR_COPY.legendYou}
-          </button>
-        </li>
-      </ul>
-      {legend ? (
-        <button className="btn btn-quiet" type="button" onClick={() => pickLegend(legend)}>
-          {RADAR_COPY.showAll}
-        </button>
-      ) : null}
-      {legend ? <p className="sr-only" aria-live="polite">{legendStatus(legend)}</p> : null}
-      {caption && launch ? (
-        <p className="meta radar-path">
-          {caption}. {RADAR_COPY.path} {launch.padName}.
-        </p>
-      ) : null}
+      <p className="home-line">{line}</p>
       {selected?.type === 'you' ? (
         <div className="radar-card" aria-live="polite">
           <p className="kicker">{RADAR_COPY.legendYou}</p>
@@ -201,26 +201,17 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
         </div>
       ) : picked ? (
         <div className="radar-card" aria-live="polite">
-          <p className="kicker">{radarKindLabel(picked.kind)}</p>
-          <p className="radar-name">{picked.name}</p>
-          <p className="radar-figure">
-            <span>{RADAR_COPY.altitude}</span>
-            {formatAltitudeKm(picked.altKm)}
+          <p className="radar-name">{plainSatName(picked.name, picked.kind)}</p>
+          <p className="meta">
+            {passes[picked.noradId] ? `Next: ${passClock(passes[picked.noradId], zone)}.` : 'Over you now.'}
           </p>
-          <p className="radar-figure">
-            <span>{RADAR_COPY.speed}</span>
-            {formatSpeedKms(picked.speedKms)}
-          </p>
-          <p className="meta">{RADAR_COPY.orbit}</p>
           <button className="btn btn-quiet" type="button" onClick={() => choose(null)}>
             {RADAR_COPY.close}
           </button>
         </div>
-      ) : (
-        <p className="meta">{RADAR_COPY.hint}</p>
-      )}
+      ) : null}
       <ul className="sr-only">
-        {objects.filter((object) => homeLegendShowsSatellite(legend, object.kind)).map((object) => (
+        {shown.filter((object) => homeLegendShowsSatellite(null, object.kind)).map((object) => (
           <li key={object.noradId}>
             <button type="button" onClick={() => choose({ type: 'sat', id: object.noradId })}>
               {object.name}
@@ -232,9 +223,3 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
   )
 }
 
-function legendStatus(legend: HomeLegend): string {
-  if (legend === 'station') return RADAR_COPY.legendShowingStations
-  if (legend === 'starlink') return RADAR_COPY.legendShowingTrains
-  if (legend === 'bright') return RADAR_COPY.legendShowingBright
-  return RADAR_COPY.legendShowingYou
-}

@@ -166,3 +166,56 @@ function toPass(sat: SatInput, samples: Sample[], observer: Observer): SkyPass |
     gradeReason: graded.gradeReason,
   }
 }
+
+/** First moment the satellite is above the horizon. Null when it stays down for the whole window. */
+export function firstAboveHorizon(line1: string, line2: string, observer: Observer, start: Date, end: Date, step = 180_000): number | null {
+  let satrec: SatRec
+  try {
+    satrec = twoline2satrec(line1, line2)
+  } catch {
+    return null
+  }
+  const looker = {
+    longitude: degreesToRadians(observer.lon),
+    latitude: degreesToRadians(observer.lat),
+    height: (observer.heightM ?? 50) / 1000,
+  }
+  let previous = start.getTime()
+  let previousUp = false
+  for (let time = start.getTime(); time <= end.getTime(); time += step) {
+    const elevation = elevationAt(satrec, looker, time)
+    if (elevation == null) continue
+    const up = elevation > 0
+    if (up) {
+      let lo = previousUp ? time : previous
+      let hi = time
+      for (let pass = 0; pass < 6; pass += 1) {
+        const mid = (lo + hi) / 2
+        const midEl = elevationAt(satrec, looker, mid)
+        if (midEl != null && midEl > 0) hi = mid
+        else lo = mid
+      }
+      return hi
+    }
+    previousUp = false
+    previous = time
+  }
+  return null
+}
+
+function elevationAt(
+  satrec: SatRec,
+  looker: { longitude: number; latitude: number; height: number },
+  time: number,
+): number | null {
+  try {
+    const date = new Date(time)
+    const pv = propagate(satrec, date)
+    if (!pv || !isVec(pv.position)) return null
+    const look = ecfToLookAngles(looker, eciToEcf(pv.position, gstime(date)))
+    const elevation = radiansToDegrees(look.elevation)
+    return Number.isFinite(elevation) ? elevation : null
+  } catch {
+    return null
+  }
+}
