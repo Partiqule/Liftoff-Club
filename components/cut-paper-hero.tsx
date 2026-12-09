@@ -16,7 +16,8 @@ export function CutPaperHero({ subject }: { subject: HeroSubject }) {
         priority
         className="poster-img"
       />
-      <Image className="poster-word" src="/brand/wordmark.webp" alt="Liftoff Club" width={1281} height={131} priority />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="poster-word" src="/brand/wordmark.png" alt="Liftoff Club" />
     </div>
   )
 }

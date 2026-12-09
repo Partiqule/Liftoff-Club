@@ -1,9 +1,11 @@
-import Image from 'next/image'
-
 export function Logo() {
   return null
 }
 
 export function Wordmark() {
-  return <Image className="wordmark-art" src="/brand/wordmark.webp" alt="Liftoff Club" width={1281} height={131} />
+  return (
+    // The lettering is a picture, not a font.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="wordmark-art" src="/brand/wordmark.png" alt="Liftoff Club" />
+  )
 }
