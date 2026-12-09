@@ -10,7 +10,7 @@ export function HomeGlobeFallback() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="radar-still"
-          src="/earth/blue-marble-still.jpg"
+          src="/earth/paper-earth-still.png"
           alt="Earth"
           fetchPriority="high"
           decoding="async"

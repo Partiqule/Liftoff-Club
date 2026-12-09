@@ -77,12 +77,13 @@ export function SightingScreen({
         />
       </label>
       <canvas ref={canvasRef} className="sighting-preview" aria-label={FLYOVER_COPY.unnamed} />
+      <p className="family-line">{name ? `The ${name} family saw it!` : 'We saw it!'}</p>
       <div className="sighting-actions">
-        <button className="btn" type="button" disabled={!ready} onClick={() => void onShare()}>
-          {FLYOVER_COPY.share}
-        </button>
-        <button className="btn btn-quiet" type="button" disabled={!ready} onClick={onSave}>
+        <button className="btn btn-fill" type="button" disabled={!ready} onClick={onSave}>
           {FLYOVER_COPY.save}
+        </button>
+        <button className="btn btn-quiet" type="button" disabled={!ready} onClick={() => void onShare()}>
+          {FLYOVER_COPY.share}
         </button>
       </div>
       {note ? <p className="meta sighting-note">{note}</p> : null}

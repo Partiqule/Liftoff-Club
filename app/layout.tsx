@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import Script from 'next/script'
-import { barlow, gloock, inclusive } from './fonts'
+import { luckiest, nunito, titan } from './fonts'
+import { PaperTone } from '@/components/paper-tone'
 import { ClubAnalytics } from '@/components/analytics'
 import { ClubProvider } from '@/components/club-provider'
 import { Footer } from '@/components/footer'
@@ -37,8 +38,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#07060f',
-  colorScheme: 'dark',
+  themeColor: '#1f6f78',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
@@ -50,7 +51,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const briefs = briefsForShell(board.launches).map(toBrief)
   const schedule = iosSchedule(board.launches, siteUrl())
   return (
-    <html lang="en" className={`${gloock.variable} ${inclusive.variable} ${barlow.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${luckiest.variable} ${titan.variable} ${nunito.variable}`} suppressHydrationWarning>
       <body>
         <div className="galaxy" aria-hidden="true">
           <div className="field-nebula" />
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           {`try{var s=JSON.parse(localStorage.getItem('liftoff-club-v1')||'{}');document.documentElement.dataset.voice=s.kidsMode===false?'adult':'kid';document.documentElement.dataset.night=s.nightRed===true?'red':'sky';}catch(e){document.documentElement.dataset.voice='kid';document.documentElement.dataset.night='sky';}`}
         </Script>
         <ClubProvider briefs={briefs}>
+          <PaperTone />
           <NativeBridge />
           <RememberSchedule schedule={schedule} />
           <Header />

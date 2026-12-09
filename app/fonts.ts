@@ -1,55 +1,46 @@
 import localFont from 'next/font/local'
 
-/** Titles. Latin only, preloaded, with a sized fallback so text can paint early. */
-export const gloock = localFont({
-  src: '../node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2',
+/** Bouncy display capitals. Luckiest Guy, by Astigmatic. SIL Open Font License. */
+export const luckiest = localFont({
+  src: '../node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2',
   weight: '400',
   style: 'normal',
   display: 'swap',
-  variable: '--font-gloock',
-  adjustFontFallback: 'Times New Roman',
+  variable: '--font-luckiest',
+  adjustFontFallback: 'Arial',
   preload: true,
-  fallback: ['Iowan Old Style', 'Palatino', 'serif'],
+  fallback: ['Arial Black', 'Arial', 'sans-serif'],
 })
 
-/** Reading text. 400 and 500 are both on the first screen, so they preload. */
-export const inclusive = localFont({
+/** Round display for figures and buttons. Titan One, by Rodrigo Fuenzalida. SIL Open Font License. */
+export const titan = localFont({
+  src: '../node_modules/@fontsource/titan-one/files/titan-one-latin-400-normal.woff2',
+  weight: '400',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-titan',
+  adjustFontFallback: 'Arial',
+  preload: true,
+  fallback: ['Arial Black', 'Arial', 'sans-serif'],
+})
+
+/** Reading text. Nunito, by Vernon Adams. SIL Open Font License. */
+export const nunito = localFont({
   src: [
     {
-      path: '../node_modules/@fontsource/inclusive-sans/files/inclusive-sans-latin-400-normal.woff2',
+      path: '../node_modules/@fontsource/nunito/files/nunito-latin-400-normal.woff2',
       weight: '400',
       style: 'normal',
     },
     {
-      path: '../node_modules/@fontsource/inclusive-sans/files/inclusive-sans-latin-500-normal.woff2',
-      weight: '500',
+      path: '../node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2',
+      weight: '700',
       style: 'normal',
     },
   ],
   display: 'swap',
-  variable: '--font-inclusive',
+  variable: '--font-nunito',
   adjustFontFallback: 'Arial',
   preload: true,
-  fallback: ['Avenir Next', 'Segoe UI', 'sans-serif'],
-})
-
-/** Labels and figures. Loaded with the stylesheet, not ahead of the hero picture. */
-export const barlow = localFont({
-  src: [
-    {
-      path: '../node_modules/@fontsource/barlow/files/barlow-latin-300-normal.woff2',
-      weight: '300',
-      style: 'normal',
-    },
-    {
-      path: '../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-  ],
-  display: 'swap',
-  variable: '--font-barlow',
-  adjustFontFallback: 'Arial',
-  preload: false,
   fallback: ['Avenir Next', 'Segoe UI', 'sans-serif'],
 })

@@ -782,7 +782,7 @@ function paintLabels(
   size: number,
 ): LabelHit[] {
   const font = Math.max(12, size / 34)
-  ctx.font = `${font}px Barlow, sans-serif`
+  ctx.font = `${font}px Nunito, sans-serif`
   const requests = jobs.map((job) => ({ id: job.id, anchor: { x: job.x, y: job.y }, w: ctx.measureText(job.text).width + 6, h: font + 2, prefer: job.prefer }))
   requests.sort((a, b) => b.w - a.w)
   const placed = placeLabels(requests, obstacles, { w: size, h: size }, 8, Math.max(14, font * 0.95))

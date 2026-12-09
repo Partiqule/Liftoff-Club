@@ -37,7 +37,7 @@ export const FLYOVER_COPY = {
   alertTitle: 'The space station flies over your house tonight',
 } as const
 
-const CARD_FONTS = 'Gloock, Inclusive Sans, and Barlow'
+const CARD_FONTS = 'Luckiest Guy, Titan One, and Nunito'
 
 /** Painted on the card. These faces are SIL Open Font License. No third party photograph. */
 export const SIGHTING_CREDIT = `Type: ${CARD_FONTS}. SIL Open Font License.`

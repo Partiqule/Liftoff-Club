@@ -31,137 +31,104 @@ export type CardPaint = {
   }
 }
 
-const VOID = '#07060f'
-const INK = '#f6f3ec'
-const COLD = '#c5d2e2'
-const CORE = '#f3d7b0'
-const QUIET = '#b7aec8'
+const CREAM = '#f3e9d2'
+const NAVY = '#173f4f'
+const TEAL = '#1f6f78'
+const MUSTARD = '#e8b23a'
+const OLIVE = '#6b7c3a'
+const CORAL = '#f0b7a2'
+const BROWN = '#6a442c'
 
-function mulberry32(seed: number): () => number {
-  let value = seed
-  return () => {
-    value |= 0
-    value = (value + 0x6d2b79f5) | 0
-    let next = Math.imul(value ^ (value >>> 15), 1 | value)
-    next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next
-    return ((next ^ (next >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function wrapLines(ctx: CardPaint, text: string, maxWidth: number): string[] {
-  const words = text.split(' ')
-  const lines: string[] = []
-  let line = ''
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word
-    if (line && ctx.measureText(next).width > maxWidth) {
-      lines.push(line)
-      line = word
-    } else {
-      line = next
-    }
-  }
-  if (line) lines.push(line)
-  return lines
-}
-
-function titleLines(ctx: CardPaint, text: string, maxWidth: number, family: string): { size: number; lines: string[] } {
-  for (let size = 92; size >= 54; size -= 2) {
-    ctx.font = `400 ${size}px ${family}, "Iowan Old Style", Palatino, serif`
-    const lines = wrapLines(ctx, text, maxWidth)
-    if (lines.length <= 3) return { size, lines }
-  }
-  ctx.font = `400 54px ${family}, "Iowan Old Style", Palatino, serif`
-  return { size: 54, lines: wrapLines(ctx, text, maxWidth) }
-}
-
-function wash(ctx: CardPaint, x: number, y: number, radius: number, color: string) {
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius)
+function disk(ctx: CardPaint, cx: number, cy: number, radius: number, color: string) {
+  const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius)
   gradient.addColorStop(0, color)
-  gradient.addColorStop(1, 'rgba(7, 6, 15, 0)')
+  gradient.addColorStop(0.98, color)
+  gradient.addColorStop(1, 'rgba(243, 233, 210, 0)')
   ctx.fillStyle = gradient as unknown as string
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
 }
 
+function stitches(ctx: CardPaint, cx: number, cy: number, radius: number, count: number, color: string, width: number) {
+  ctx.strokeStyle = color
+  ctx.lineWidth = width
+  const step = (Math.PI * 2) / count
+  for (let index = 0; index < count; index += 1) {
+    const start = index * step
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius, start, start + step * 0.42)
+    ctx.stroke()
+  }
+}
+
 /**
- * Galaxy field, then the words. No shadow and no rules.
- * The child name is only drawn here. Callers must not send it anywhere.
+ * A round stitched patch. The child name is only drawn here.
+ * Callers must not send it anywhere.
  */
 export function paintSighting(ctx: CardPaint, spec: SightingSpec, fonts: CardFonts): void {
   ctx.canvas.width = CARD_WIDTH
   ctx.canvas.height = CARD_HEIGHT
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'alphabetic'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
   ctx.letterSpacing = '0px'
   ctx.globalAlpha = 1
-  ctx.fillStyle = VOID
+  ctx.fillStyle = CREAM
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
 
-  wash(ctx, 180, 1180, 760, 'rgba(92, 74, 130, 0.5)')
-  wash(ctx, 940, 160, 680, 'rgba(64, 96, 138, 0.4)')
-  wash(ctx, 560, 820, 380, 'rgba(243, 215, 176, 0.08)')
+  const cx = 540
+  const cy = 500
+  const radius = 340
+  disk(ctx, cx, cy, radius + 28, MUSTARD)
+  disk(ctx, cx, cy, radius, TEAL)
+  disk(ctx, cx - 40, cy - 90, 70, MUSTARD)
+  ctx.fillStyle = CREAM
+  ctx.fillRect(cx - 120, cy - 40, 150, 36)
+  ctx.fillStyle = CORAL
+  ctx.fillRect(cx + 40, cy - 70, 120, 28)
+  ctx.fillStyle = OLIVE
+  ctx.fillRect(cx - 180, cy + 40, 360, 70)
+  ctx.fillStyle = CREAM
+  ctx.fillRect(cx - 160, cy + 80, 320, 50)
+  ctx.fillStyle = '#f7f3ea'
+  ctx.fillRect(cx + 70, cy - 150, 16, 70)
+  ctx.fillStyle = NAVY
+  ctx.fillRect(cx + 66, cy - 120, 24, 6)
+  ctx.fillStyle = MUSTARD
+  ctx.fillRect(cx + 60, cy - 84, 36, 22)
+  ctx.fillStyle = BROWN
+  ctx.fillRect(cx - 40, cy + 20, 16, 36)
+  ctx.fillRect(cx + 10, cy + 28, 12, 28)
+  stitches(ctx, cx, cy, radius - 10, 64, CREAM, 6)
+  stitches(ctx, cx, cy, radius + 8, 72, NAVY, 5)
 
-  const random = mulberry32(20261208)
-  for (let index = 0; index < 110; index += 1) {
-    const x = random() * CARD_WIDTH
-    const y = random() * CARD_HEIGHT
-    const size = random() > 0.9 ? 2.4 : 1.3
-    ctx.globalAlpha = 0.28 + random() * 0.6
-    ctx.fillStyle = random() > 0.82 ? CORE : INK
-    ctx.fillRect(x, y, size, size)
-  }
-  ctx.globalAlpha = 1
+  ctx.fillStyle = CREAM
+  ctx.font = `400 42px ${fonts.display}, Arial, sans-serif`
+  const banner = 'WE SAW IT'
+  const date = spec.body[spec.body.length - 1] ?? ''
+  ctx.fillText(banner, cx, cy - radius + 78)
+  ctx.fillText(date, cx, cy + radius - 70)
 
-  ctx.strokeStyle = 'rgba(243, 215, 176, 0.72)'
-  ctx.lineWidth = 3
-  ctx.beginPath()
-  ctx.arc(540, 2090, 2000, Math.PI * 1.35, Math.PI * 1.65)
-  ctx.stroke()
-
-  const pad = 88
-  const maxWidth = CARD_WIDTH - pad * 2
-  ctx.letterSpacing = '0.22em'
-  ctx.fillStyle = QUIET
-  ctx.font = `400 26px ${fonts.label}, "Avenir Next", "Segoe UI", sans-serif`
-  ctx.fillText(spec.kicker.toUpperCase(), pad, 250)
-  ctx.letterSpacing = '0px'
-
-  ctx.fillStyle = INK
-  const title = titleLines(ctx, spec.title, maxWidth, fonts.display)
-  ctx.font = `400 ${title.size}px ${fonts.display}, "Iowan Old Style", Palatino, serif`
-  let y = 360
-  for (const line of title.lines) {
-    ctx.fillText(line, pad, y)
-    y += Math.round(title.size * 1.12)
-  }
-
-  y += 28
-  ctx.font = `400 40px ${fonts.text}, "Avenir Next", "Segoe UI", sans-serif`
+  ctx.fillStyle = NAVY
+  ctx.font = `700 36px ${fonts.text}, Arial, sans-serif`
+  const family = spec.title && spec.title !== 'We saw the space station' ? `The ${spec.title} family saw it!` : 'We saw it!'
+  const below = cy + radius
+  ctx.fillText(family, cx, below + 64)
+  ctx.font = `400 28px ${fonts.text}, Arial, sans-serif`
+  ctx.fillText(spec.title, cx, below + 108)
   spec.body.forEach((line, index) => {
-    const place = spec.body.length === 3 ? index === 1 : index === 0
-    ctx.fillStyle = place ? INK : COLD
-    ctx.fillText(line, pad, y)
-    y += 58
+    ctx.fillText(line, cx, below + 156 + index * 34)
   })
-
-  y += 12
-  ctx.fillStyle = CORE
-  ctx.font = `300 36px ${fonts.label}, "Avenir Next", "Segoe UI", sans-serif`
-  ctx.fillText(spec.time, pad, y)
-
-  ctx.fillStyle = QUIET
-  ctx.font = `300 18px ${fonts.label}, "Avenir Next", "Segoe UI", sans-serif`
-  ctx.fillText(spec.credit, pad, 1236)
-  ctx.font = `400 22px ${fonts.label}, "Avenir Next", "Segoe UI", sans-serif`
-  ctx.fillText(spec.site, pad, 1284)
+  ctx.fillText(spec.time, cx, below + 190 + spec.body.length * 34)
+  ctx.font = `400 22px ${fonts.label}, Arial, sans-serif`
+  ctx.fillText(spec.site, cx, 1260)
+  ctx.fillText(spec.credit, cx, 1300)
 }
 
 export function readCardFonts(): CardFonts {
   const root = getComputedStyle(document.documentElement)
   const read = (name: string, fallback: string) => root.getPropertyValue(name).trim() || fallback
   return {
-    display: read('--font-gloock', 'Palatino'),
-    text: read('--font-inclusive', 'sans-serif'),
-    label: read('--font-barlow', 'sans-serif'),
+    display: read('--font-luckiest', 'Luckiest Guy'),
+    text: read('--font-nunito', 'Nunito'),
+    label: read('--font-titan', 'Titan One'),
   }
 }

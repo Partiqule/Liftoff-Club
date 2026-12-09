@@ -2,10 +2,10 @@ import { approximateInclination, groundTrack, launchAzimuthDeg } from '@/lib/mis
 import { homePhase, type HomePhase } from '@/lib/schedule'
 import type { SkyElement, SkyKind } from '@/lib/sky-point'
 
-/** Equirectangular NASA Blue Marble (Visible Earth land, ocean, ice), public domain. */
-export const EARTH_TEXTURE = '/earth/blue-marble.jpg'
-/** Full disk NASA Blue Marble photograph, public domain. Shown until the globe can draw. */
-export const EARTH_STILL = '/earth/blue-marble-still.jpg'
+/** Equirectangular cut paper Earth drawn from public land outlines. */
+export const EARTH_TEXTURE = '/earth/paper-earth.png'
+/** A paper disk of that same drawing, shown until the globe can paint. */
+export const EARTH_STILL = '/earth/paper-earth-still.png'
 
 export const RADAR_COPY = {
   kicker: 'In orbit now',

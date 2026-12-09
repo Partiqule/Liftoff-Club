@@ -14,6 +14,20 @@ export type HomeTonight =
   | { kind: 'launch'; line: string }
   | { kind: 'none'; line: string }
 
+export function homePoster(answer: HomeTonight): { title: string; face: string | null } {
+  if (answer.kind === 'station') {
+    const face = answer.flyover.look.split('. ')[0] ?? ''
+    return { title: `Tonight, ${answer.flyover.clock}.`, face: face.endsWith('.') ? face : `${face}.` }
+  }
+  if (answer.kind === 'launch') {
+    const time = answer.line.match(/tonight at ([^.]+)\./)
+    const look = answer.line.match(/Look (\w+)\./)
+    return { title: time ? `Tonight, ${time[1]}.` : 'Tonight.', face: look ? `Look ${look[1]}.` : null }
+  }
+  if (answer.kind === 'none' || answer.kind === 'checking') return { title: answer.kind === 'checking' ? 'Checking the sky.' : answer.line, face: null }
+  return { title: 'Where are you watching from?', face: null }
+}
+
 /** A launch the family might see during this town's night. */
 export function visibleLaunchTonight(launches: HomeCard[], place: Place, now: number): HomeCard | null {
   const bounds = nightBounds(now, place.timezone)

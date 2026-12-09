@@ -72,7 +72,7 @@ function painted(spec: ReturnType<typeof sightingSpec>): string[] {
       return { addColorStop() {} }
     },
   }
-  paintSighting(ctx, spec, { display: 'Gloock', text: 'Inclusive Sans', label: 'Barlow' })
+  paintSighting(ctx, spec, { display: 'Luckiest Guy', text: 'Nunito', label: 'Titan One' })
   return texts
 }
 
@@ -184,7 +184,7 @@ describe('we saw it card', () => {
     expect(lines).toContain('Maya')
     expect(lines).toContain('Centennial')
     expect(lines).toContain('liftoffclub.app')
-    expect(lines.some((line) => line.includes('Gloock'))).toBe(true)
+    expect(lines.some((line) => line.includes('Luckiest Guy'))).toBe(true)
     const plain = sightingSpec({ town: 'Centennial, Colorado', iso: '2026-12-09T01:42:00Z', timeZone: 'America/Denver', firstName: '   ' })
     expect(plain.title).toBe(FLYOVER_COPY.unnamed)
     expect(childFirstName('Mary-Jane')).toBe('MaryJane')

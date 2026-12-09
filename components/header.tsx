@@ -1,6 +1,6 @@
 'use client'
 
-import { Logo, Wordmark } from '@/components/logo'
+import { Wordmark } from '@/components/logo'
 import { useClub } from '@/components/club-provider'
 import { zoneAbbrev } from '@/lib/pro/time'
 import { useActiveZone } from '@/components/use-zone'
@@ -43,7 +43,6 @@ function HeaderBar({ pathname }: { pathname: string }) {
       <header className="topbar">
         <div className="wrap topbar-inner">
           <Link className="brand" href="/">
-            <Logo />
             <span className="brand-words">
               <Wordmark />
               <span className="tagline">Look up together</span>
