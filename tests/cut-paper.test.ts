@@ -19,10 +19,10 @@ describe('cut paper contrast and night', () => {
     expect(contrast(CUT.cream, CUT.teal)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('uses night after sunset or a dark station pass', () => {
+  it('uses night after local sunset, not because of the picture', () => {
     expect(paperNight({ sunElevation: 12, stationAfterDark: false })).toBe(false)
     expect(paperNight({ sunElevation: -1, stationAfterDark: false })).toBe(true)
-    expect(paperNight({ sunElevation: 20, stationAfterDark: true })).toBe(true)
+    expect(paperNight({ sunElevation: 20, stationAfterDark: true })).toBe(false)
   })
 
   it('posts tonight as a short line and a direction', () => {
