@@ -16,7 +16,6 @@ export function HomeGlobeFallback() {
           decoding="async"
         />
       </div>
-      <p className="meta radar-gesture">Tap to explore</p>
       <p className="note">Drawing the Earth.</p>
       <p className="note">Checking saved orbits.</p>
       <ul className="radar-legend">
@@ -26,7 +25,7 @@ export function HomeGlobeFallback() {
         </li>
         <li>
           <i style={{ background: '#b7aec8' }} />
-          Starlink trains
+          New satellite trains
         </li>
         <li>
           <i style={{ background: '#c5d2e2' }} />

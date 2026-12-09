@@ -138,7 +138,7 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
           />
         )}
       </div>
-      <p className="meta radar-gesture">{engaged ? RADAR_COPY.engaged : RADAR_COPY.gesture}</p>
+      {engaged ? <p className="meta radar-gesture">{RADAR_COPY.engaged}</p> : null}
       {failed ? <p className="note">{RADAR_COPY.fallback}</p> : null}
       {live || failed ? null : <p className="note">{RADAR_COPY.drawing}</p>}
       {note ? <p className="note">{note}</p> : null}

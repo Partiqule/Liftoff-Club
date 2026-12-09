@@ -21,14 +21,14 @@ function inner(markup) {
 }
 
 function html({ background, width, height, markWidth, stacked, markup }) {
-  const wide = markup.replace('<svg ', `<svg width="${markWidth}" height="${Math.round((markWidth * 78) / 760)}" `)
+  const wide = markup.replace('<svg ', `<svg width="${markWidth}" height="${Math.round((markWidth * 78) / 630)}" `)
   const row = (box, w) => {
     const parts = box.split(' ')
     const vw = Number(parts[2])
     return `<svg viewBox="${box}" width="${w}" height="${Math.round((w * 78) / vw)}" xmlns="http://www.w3.org/2000/svg">${inner(markup)}</svg>`
   }
   const art = stacked
-    ? `<div style="display:flex;flex-direction:column;align-items:center;gap:${Math.max(4, Math.round(width * 0.04))}px;width:${markWidth}px">${row('0 0 430 78', markWidth)}${row('440 0 320 78', Math.round(markWidth * 0.72))}</div>`
+    ? `<div style="display:flex;flex-direction:column;align-items:center;gap:${Math.max(4, Math.round(width * 0.04))}px;width:${markWidth}px">${row('0 0 388 78', markWidth)}${row('388 0 242 78', Math.round(markWidth * 0.7))}</div>`
     : `<div style="width:${markWidth}px;line-height:0">${wide}</div>`
   return `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;width:${width}px;height:${height}px;background:${background};display:flex;align-items:center;justify-content:center">${art}</body></html>`
 }

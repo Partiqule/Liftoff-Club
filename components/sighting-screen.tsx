@@ -77,7 +77,6 @@ export function SightingScreen({
         />
       </label>
       <canvas ref={canvasRef} className="sighting-preview" aria-label={FLYOVER_COPY.unnamed} />
-      <p className="family-line">{name ? `The ${name} family saw it!` : 'We saw it!'}</p>
       <div className="sighting-actions">
         <button className="btn btn-fill" type="button" disabled={!ready} onClick={onSave}>
           {FLYOVER_COPY.save}

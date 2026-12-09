@@ -305,8 +305,7 @@ export function RadarScene(props: Props) {
       const phase = launch ? launchPhase(launch, Date.now()) : 'flown'
       const caption = launch && phase !== 'flown' ? pathCaption(launch, phase) : null
       if (launch && phase !== 'flown') {
-        const width = Math.max(2, size / 280)
-        strokeChain(overlay, launch.track, view, size, '#f3d7b0', width)
+        strokeChain(overlay, launch.track, view, size, '#f3d7b0', 0)
         const pad = projectRadar(launch.padLat, launch.padLon, view, size)
         if (pad) {
           const padR = Math.max(6, size / 80)
@@ -317,10 +316,9 @@ export function RadarScene(props: Props) {
         }
         pushSegments(obstacles, launch.track, view, size)
       }
-      if (track.length > 1) strokeChain(overlay, track, view, size, '#c5d2e2', Math.max(1.6, size / 360))
+      if (track.length > 1) strokeChain(overlay, track, view, size, '#c5d2e2', 0)
       const pattern = propsRef.current.overlay
       if (pattern) {
-        const width = Math.max(2, size / 280)
         if (pattern.traceMs && traceOrigin < 0) traceOrigin = nowMs
         const trace = !propsRef.current.reduced && pattern.traceMs && pattern.traceMs > 0 ? Math.min(1, (nowMs - traceOrigin) / pattern.traceMs) : 1
         const earthR = globeRadiusPx(size, view.distance)
@@ -332,7 +330,7 @@ export function RadarScene(props: Props) {
           const take = trace >= 1 ? chain.points.length : Math.min(chain.points.length, Math.floor(budget) + 1)
           if (take > 1) {
             const shown = chain.points.slice(0, take)
-            strokeChain(overlay, shown, view, size, chain.color, width)
+            strokeChain(overlay, shown, view, size, chain.color, 0)
             pushSegments(obstacles, shown, view, size)
           }
           budget -= span
@@ -349,9 +347,6 @@ export function RadarScene(props: Props) {
             overlay.beginPath()
             overlay.arc(spot.x, spot.y, body, 0, Math.PI * 2)
             overlay.fill()
-            overlay.strokeStyle = '#f6f3ec'
-            overlay.lineWidth = Math.max(1.25, size / 500)
-            overlay.stroke()
             obstacles.push({ kind: 'disc', x: spot.x, y: spot.y, r: body })
             labelJobs.push({ id: mark.id, target: { type: 'orbit', id: mark.id }, text: 'Moon', x: spot.x, y: spot.y, r: body, prefer: 'up' })
             hits.push({ target: { type: 'orbit', id: mark.id }, x: spot.x, y: spot.y, rank: 7 })
@@ -360,11 +355,6 @@ export function RadarScene(props: Props) {
           if (mark.shape === 'diamond') {
             diamond(overlay, spot.x, spot.y, radius, '#f3d7b0')
           } else {
-            overlay.strokeStyle = '#f6f3ec'
-            overlay.lineWidth = Math.max(1.5, size / 420)
-            overlay.beginPath()
-            overlay.arc(spot.x, spot.y, radius, 0, Math.PI * 2)
-            overlay.stroke()
             overlay.fillStyle = '#f3d7b0'
             overlay.beginPath()
             overlay.arc(spot.x, spot.y, Math.max(2, radius * 0.35), 0, Math.PI * 2)
@@ -392,11 +382,9 @@ export function RadarScene(props: Props) {
         overlay.arc(spot.x, spot.y, dot, 0, Math.PI * 2)
         overlay.fill()
         if (highlighted) {
-          overlay.strokeStyle = '#f6f3ec'
-          overlay.lineWidth = Math.max(1.5, size / 420)
           overlay.beginPath()
           overlay.arc(spot.x, spot.y, dot + Math.max(3, size / 160), 0, Math.PI * 2)
-          overlay.stroke()
+          overlay.fill()
         }
         hits.push({ target: { type: 'sat', id: fix.noradId }, x: spot.x, y: spot.y, rank: 2 + RANK[fix.kind] })
       }
@@ -405,14 +393,9 @@ export function RadarScene(props: Props) {
         const spot = projectRadar(you.lat, you.lon, view, size)
         if (spot) {
           const scale = legend === 'you' ? 1.35 : 1
-          overlay.strokeStyle = '#f6f3ec'
-          overlay.lineWidth = Math.max(1.5, size / 400)
+          overlay.fillStyle = '#173f4f'
           overlay.beginPath()
-          overlay.arc(spot.x, spot.y, Math.max(6, size / 70) * scale, 0, Math.PI * 2)
-          overlay.stroke()
-          overlay.fillStyle = '#f6f3ec'
-          overlay.beginPath()
-          overlay.arc(spot.x, spot.y, Math.max(2.2, size / 170) * scale, 0, Math.PI * 2)
+          overlay.arc(spot.x, spot.y, Math.max(5, size / 90) * scale, 0, Math.PI * 2)
           overlay.fill()
           hits.push({ target: { type: 'you' }, x: spot.x, y: spot.y, rank: 4 })
         }
@@ -753,6 +736,7 @@ function strokeChain(
   color: string,
   width: number,
 ) {
+  if (width <= 0) return
   ctx.beginPath()
   ctx.strokeStyle = color
   ctx.lineWidth = width
@@ -800,15 +784,6 @@ function paintLabels(
     const spot = byId.get(job.id)
     const target = targets.get(job.id)
     if (!spot || !target) continue
-    if (spot.leader) {
-      const dx = spot.x - job.x
-      const dy = spot.y - job.y
-      const len = Math.hypot(dx, dy) || 1
-      ctx.beginPath()
-      ctx.moveTo(job.x + (dx / len) * (job.r + 2), job.y + (dy / len) * (job.r + 2))
-      ctx.lineTo(spot.x - (dx / len) * (ctx.measureText(job.text).width / 2 + 2), spot.y)
-      ctx.stroke()
-    }
     ctx.fillText(job.text, spot.x, spot.y)
     hits.push({ target, x: spot.x, y: spot.y, w: widths.get(job.id) ?? font, h: heights.get(job.id) ?? font })
   }

@@ -22,6 +22,7 @@ export function Footer() {
           {' · '}
           <Link href="/pro" prefetch={false}>For space teams</Link>
         </p>
+        <p>Type: Luckiest Guy, Titan One, and Nunito. SIL Open Font License.</p>
         <p>{PRO_COPY.footerLine}</p>
       </div>
     </footer>

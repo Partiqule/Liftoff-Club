@@ -97,30 +97,92 @@ export function paintSighting(ctx: CardPaint, spec: SightingSpec, fonts: CardFon
   ctx.fillStyle = BROWN
   ctx.fillRect(cx - 40, cy + 20, 16, 36)
   ctx.fillRect(cx + 10, cy + 28, 12, 28)
+  paintPaperScene(ctx, cx, cy)
   stitches(ctx, cx, cy, radius - 10, 64, CREAM, 6)
   stitches(ctx, cx, cy, radius + 8, 72, NAVY, 5)
 
+  const named = spec.title && spec.title !== 'We saw the space station'
+  const onPatch = named ? `${spec.title} saw the space station` : 'We saw the space station'
+  const date = spec.body.find((line) => /\d{4}/.test(line)) ?? ''
+  const town = spec.body.find((line) => line !== 'saw the space station' && line !== date) ?? ''
+  const under = [date, spec.time, town].filter(Boolean).join(', ')
+
   ctx.fillStyle = CREAM
   ctx.font = `400 42px ${fonts.display}, Arial, sans-serif`
-  const banner = 'WE SAW IT'
-  const date = spec.body[spec.body.length - 1] ?? ''
-  ctx.fillText(banner, cx, cy - radius + 78)
-  ctx.fillText(date, cx, cy + radius - 70)
+  ctx.fillText('WE SAW IT', cx, cy - radius + 78)
+  ctx.font = `400 20px ${fonts.display}, Arial, sans-serif`
+  ctx.fillText(onPatch, cx, cy + radius - 58)
 
   ctx.fillStyle = NAVY
   ctx.font = `700 36px ${fonts.text}, Arial, sans-serif`
-  const family = spec.title && spec.title !== 'We saw the space station' ? `The ${spec.title} family saw it!` : 'We saw it!'
-  const below = cy + radius
-  ctx.fillText(family, cx, below + 64)
-  ctx.font = `400 28px ${fonts.text}, Arial, sans-serif`
-  ctx.fillText(spec.title, cx, below + 108)
-  spec.body.forEach((line, index) => {
-    ctx.fillText(line, cx, below + 156 + index * 34)
-  })
-  ctx.fillText(spec.time, cx, below + 190 + spec.body.length * 34)
-  ctx.font = `400 22px ${fonts.label}, Arial, sans-serif`
-  ctx.fillText(spec.site, cx, 1260)
-  ctx.fillText(spec.credit, cx, 1300)
+  ctx.fillText(under, cx, cy + radius + 78)
+}
+
+type RichPaint = CardPaint & {
+  ellipse(x: number, y: number, rx: number, ry: number, rotation: number, start: number, end: number): void
+  fill(): void
+  moveTo(x: number, y: number): void
+  lineTo(x: number, y: number): void
+  closePath(): void
+}
+
+function paintPaperScene(ctx: CardPaint, cx: number, cy: number): void {
+  const pen = ctx as Partial<RichPaint>
+  if (!pen.ellipse || !pen.fill || !pen.beginPath || !pen.moveTo || !pen.lineTo || !pen.closePath) return
+  const draw = pen as RichPaint
+  draw.fillStyle = '#7d8b4a'
+  draw.beginPath()
+  draw.ellipse(cx - 70, cy + 36, 150, 54, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = '#3e8f86'
+  draw.beginPath()
+  draw.ellipse(cx + 80, cy + 58, 160, 48, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = CREAM
+  draw.beginPath()
+  draw.moveTo(cx - 210, cy + 120)
+  draw.lineTo(cx + 210, cy + 120)
+  draw.lineTo(cx + 210, cy + 70)
+  draw.lineTo(cx - 210, cy + 70)
+  draw.closePath()
+  draw.fill()
+  draw.fillStyle = '#f0b09a'
+  draw.beginPath()
+  draw.ellipse(cx - 90, cy - 40, 46, 28, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = '#f6efe2'
+  draw.beginPath()
+  draw.ellipse(cx + 70, cy - 24, 54, 30, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = MUSTARD
+  draw.beginPath()
+  draw.ellipse(cx + 10, cy - 10, 48, 48, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = '#f7f3ea'
+  draw.fillRect(cx + 78, cy - 150, 16, 78)
+  draw.fillStyle = NAVY
+  draw.fillRect(cx + 74, cy - 120, 24, 6)
+  draw.fillRect(cx + 74, cy - 100, 24, 6)
+  draw.fillStyle = MUSTARD
+  draw.beginPath()
+  draw.ellipse(cx + 86, cy - 68, 22, 16, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillStyle = BROWN
+  draw.beginPath()
+  draw.ellipse(cx - 46, cy + 18, 14, 14, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillRect(cx - 58, cy + 28, 26, 42)
+  draw.beginPath()
+  draw.ellipse(cx - 8, cy + 30, 11, 11, 0, 0, Math.PI * 2)
+  draw.fill()
+  draw.fillRect(cx - 16, cy + 38, 18, 32)
+  draw.beginPath()
+  draw.moveTo(cx - 2, cy + 36)
+  draw.lineTo(cx + 24, cy - 8)
+  draw.lineTo(cx + 30, cy - 4)
+  draw.lineTo(cx + 6, cy + 40)
+  draw.closePath()
+  draw.fill()
 }
 
 export function readCardFonts(): CardFonts {

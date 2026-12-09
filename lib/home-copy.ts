@@ -17,17 +17,20 @@ export function rocketTitle(launch: Pick<Launch, 'rocketName' | 'name'>): string
   return rocket || launch.name.trim() || HOME_COPY.kicker
 }
 
+function knownMission(value: string, rocket: string): string | null {
+  const mission = value.trim()
+  if (!mission || mission.toLowerCase() === rocket) return null
+  if (/unknown payload/i.test(mission)) return null
+  return mission
+}
+
 export function missionTitle(launch: Pick<Launch, 'rocketName' | 'name' | 'missionName'>): string | null {
   const rocket = launch.rocketName.trim().toLowerCase()
-  const mission = launch.missionName?.trim() ?? ''
-  if (mission && mission.toLowerCase() !== rocket) return mission
+  const posted = knownMission(launch.missionName ?? '', rocket)
+  if (posted) return posted
   const name = launch.name.trim()
-  if (name.includes('|')) {
-    const rest = name.split('|').slice(1).join('|').trim()
-    if (rest && rest.toLowerCase() !== rocket) return rest
-  }
-  if (name && name.toLowerCase() !== rocket) return name
-  return null
+  if (name.includes('|')) return knownMission(name.split('|').slice(1).join('|'), rocket)
+  return knownMission(name, rocket)
 }
 
 export function placeLine(launch: Pick<Launch, 'padName' | 'padLocation'>): string {

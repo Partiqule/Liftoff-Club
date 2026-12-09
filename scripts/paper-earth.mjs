@@ -83,6 +83,27 @@ function ellipse(cx, cy, rx, ry, color) {
 }
 
 rings.forEach((ring, index) => fill(project(ring), LANDS[index % LANDS.length]))
+raggedCoast()
+
+function raggedCoast() {
+  const copy = buf.slice()
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const i = (y * W + x) * 3
+      const left = i - 3
+      const up = i - W * 3
+      const edge = buf[i] !== buf[left] || buf[i + 1] !== buf[left + 1] || buf[i] !== buf[up]
+      if (!edge) continue
+      const n = (x * 47 + y * 13) % 9
+      if (n > 3) continue
+      const src = n % 2 === 0 ? left : up
+      copy[i] = buf[src]
+      copy[i + 1] = buf[src + 1]
+      copy[i + 2] = buf[src + 2]
+    }
+  }
+  buf.set(copy)
+}
 
 const clouds = [
   [180, 160, 70, 22],
@@ -224,14 +245,17 @@ function still(size, lat0, lon0) {
 }
 
 const grain = new Uint8Array(128 * 128 * 4)
-for (let i = 0; i < 128 * 128; i++) {
-  const n = (i * 17) % 23
-  const on = n === 0 || n === 1
-  const v = n === 0 ? 30 : 70
-  grain[i * 4] = v
-  grain[i * 4 + 1] = v
-  grain[i * 4 + 2] = v
-  grain[i * 4 + 3] = on ? 90 : 0
+for (let y = 0; y < 128; y++) {
+  for (let x = 0; x < 128; x++) {
+    const n = (x * 73 + y * 179 + (x * y) % 31) % 47
+    if (n > 2) continue
+    const i = (y * 128 + x) * 4
+    const v = 40 + ((x * 3 + y) % 40)
+    grain[i] = v
+    grain[i + 1] = v
+    grain[i + 2] = v - 8
+    grain[i + 3] = 28
+  }
 }
 
 const out = join(root, 'public/earth')

@@ -62,7 +62,7 @@ export function Tonight() {
       {skyNotice ? <p className="note">{skyNotice}</p> : null}
       {place ? (
         <div className="hero-actions">
-          <Link className="btn" href="/sky/finder">
+          <Link className="btn btn-fill" href="/sky/finder">
             Point at the sky
           </Link>
         </div>
