@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Liftoff Club',
     short_name: 'Liftoff',
-    description: 'A family companion for rocket launches and visible passes.',
+    description: 'Spot rockets and the space station with your kids.',
     id: '/',
     start_url: '/',
     scope: '/',
