@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Liftoff Club',
     url: '/',
-    images: [{ url: '/brand/share-saturn-v2.png', width: 1200, height: 630, alt: 'Liftoff Club' }],
+    images: [{ url: '/brand/share-saturn-v3.png', width: 1200, height: 630, alt: 'Liftoff Club' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Liftoff Club',
     description: 'Spot rockets and the space station with your kids.',
-    images: ['/brand/share-saturn-v2.png'],
+    images: ['/brand/share-saturn-v3.png'],
   },
 }
 
