@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Footer } from '@/components/footer'
 import { SettingsPanel } from '@/components/settings-panel'
 
 export const metadata: Metadata = {
@@ -8,10 +9,13 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <main id="content" className="wrap page">
-      <h1>For parents</h1>
-      <p className="lede">Set up your town and bedtime. No accounts.</p>
-      <SettingsPanel />
-    </main>
+    <>
+      <main id="content" className="wrap page">
+        <h1>For parents</h1>
+        <p className="lede">Set up your town and bedtime. No accounts.</p>
+        <SettingsPanel />
+      </main>
+      <Footer />
+    </>
   )
 }
