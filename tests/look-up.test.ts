@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { contrast } from '@/lib/cut-paper'
 import { compassCue, countryAt, foundLine, globeIds, globeLine, nothingUpLine, plainSatName } from '@/lib/look-up'
 import { firstAboveHorizon } from '@/lib/predict'
 import { ISS_FALLBACK } from '@/lib/tle-select'
@@ -55,6 +56,8 @@ describe('look up compass', () => {
     expect(foundLine('GXIBA 1', 'bright').title).toBe('There it is! GXIBA 1!')
     expect(foundLine('STARLINK-1234', 'starlink').title).toBe('There it is! A satellite train!')
     expect(foundLine('STARLINK-1234', 'starlink').title.toLowerCase()).not.toContain('starlink')
+    expect(contrast('#173f4f', '#edd5b2')).toBeGreaterThanOrEqual(4.5)
+    expect(contrast('#173f4f', '#e2cba8')).toBeGreaterThanOrEqual(4.5)
   })
 
   it('refuses a pass from a blank orbit', () => {
