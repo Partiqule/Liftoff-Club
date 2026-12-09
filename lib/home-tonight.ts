@@ -1,5 +1,5 @@
 import { nightBounds, tonightStation, plainClock, plainDate, type Flyover } from '@/lib/flyover'
-import { rocketTitle } from '@/lib/home-copy'
+import { HOME_COPY, rocketTitle } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
 import { daylightPass, seeablePass } from '@/lib/planner'
 import { zoneAbbrev } from '@/lib/pro/time'
@@ -13,7 +13,7 @@ export type HomeTonight =
   | { kind: 'need-town' }
   | { kind: 'checking' }
   | { kind: 'station'; flyover: Flyover; line: string }
-  | { kind: 'launch'; line: string }
+  | { kind: 'launch'; line: string; launch: HomeCard }
   | { kind: 'none'; line: string; next: string | null; bright: boolean }
 
 export type HeroSubject = 'rocket' | 'station' | 'stars'
@@ -38,6 +38,19 @@ export function homePoster(answer: HomeTonight): { title: string; face: string |
   if (answer.kind === 'checking') return { title: 'Checking the sky.', face: null }
   if (answer.kind === 'none') return { title: answer.line, face: answer.next }
   return { title: 'Where are you watching from?', face: null }
+}
+
+/** Home shows one line and one button. Sky keeps the longer no-pass answer. */
+export function homeFace(answer: HomeTonight): { line: string; button: 'see' | 'sky' } {
+  if (answer.kind === 'station') {
+    const raw = answer.flyover.look.split('. ')[0]?.trim() ?? ''
+    const face = raw ? (raw.endsWith('.') ? raw : `${raw}.`) : ''
+    return { line: face ? `Tonight, ${answer.flyover.clock}. ${face}` : `Tonight, ${answer.flyover.clock}.`, button: 'see' }
+  }
+  if (answer.kind === 'launch') return { line: answer.line, button: 'see' }
+  if (answer.kind === 'checking') return { line: 'Checking the sky.', button: 'sky' }
+  if (answer.kind === 'need-town') return { line: HOME_COPY.townAsk, button: 'sky' }
+  return { line: HOME_COPY.invite, button: 'sky' }
 }
 
 /** A launch the family might see during this town's night. */
@@ -110,7 +123,7 @@ export function homeTonight(input: {
   const flyover = tonightStation(input.passes, input.now, input.place.timezone)
   if (flyover) return { kind: 'station', flyover, line: flyover.line }
   const launch = visibleLaunchTonight(input.launches, input.place, input.now)
-  if (launch) return { kind: 'launch', line: launchTonightLine(launch, input.place) }
+  if (launch) return { kind: 'launch', line: launchTonightLine(launch, input.place), launch }
   const bright = input.passes.some((pass) => pass.kind === 'iss' && daylightPass(pass))
   const next = nextGoodPass(input.passes, input.now, input.place.timezone)
   if (next) return { kind: 'none', line: NO_GOOD_PASS, next: `Next one: ${next}.`, bright }

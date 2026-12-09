@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { LocalTime } from '@/components/local-time'
 import { StatusStamp } from '@/components/status-stamp'
 import { flightKind } from '@/lib/flight-kind'
+import { placeLine } from '@/lib/home-copy'
 
 type StripLaunch = {
   id: string
@@ -32,7 +33,7 @@ export function FlightStrip({
   launch: StripLaunch
   featured?: boolean
 }) {
-  const where = launch.padLocation ?? launch.padName
+  const where = placeLine(launch)
   return (
     <article className={featured ? 'featured light-strong' : 'light-mid'}>
       <Link className="strip-link" href={`/launches/${launch.id}`}>
