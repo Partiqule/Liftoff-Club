@@ -2,12 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useClub } from '@/components/club-provider'
-import { tonightStation } from '@/lib/flyover'
 import { paperNight } from '@/lib/cut-paper'
 import { sunPosition } from '@/lib/solar'
 
 export function usePaperNight(): boolean {
-  const { settings, passes } = useClub()
+  const { settings } = useClub()
   const override = useDevPaper()
   const now = usePaperClock()
   const place = settings.location
@@ -15,8 +14,7 @@ export function usePaperNight(): boolean {
   if (override === 'day') return false
   if (!place || now === 0) return false
   const sun = sunPosition(place.lat, place.lon, new Date(now))
-  const station = tonightStation(passes, now, place.timezone)
-  return paperNight({ sunElevation: sun.elevation, stationAfterDark: Boolean(station) })
+  return paperNight({ sunElevation: sun.elevation })
 }
 
 function usePaperClock(): number {

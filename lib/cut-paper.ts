@@ -22,8 +22,7 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** Night hero after local sunset, or when tonight is a station pass in the dark. */
-export function paperNight(input: { sunElevation: number | null; stationAfterDark: boolean }): boolean {
-  if (input.stationAfterDark) return true
+/** Night page after local sunset in the saved town. The picture does not choose the theme. */
+export function paperNight(input: { sunElevation: number | null; stationAfterDark?: boolean }): boolean {
   return input.sunElevation != null && input.sunElevation < 0
 }

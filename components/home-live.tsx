@@ -1,22 +1,21 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import Link from 'next/link'
 import { CutPaperHero } from '@/components/cut-paper-hero'
 import { LocationEditor } from '@/components/location-editor'
-import { NextLaunchCard } from '@/components/next-launch'
 import { SightingScreen } from '@/components/sighting-screen'
+import { VisibilityCard } from '@/components/visibility-card'
 import { useClub } from '@/components/club-provider'
 import { previewStation, townName } from '@/lib/flyover'
-import { heroSubject, homePoster, homeTonight, type HeroSubject } from '@/lib/home-tonight'
+import { heroSubject, homeFace, homeTonight, type HeroSubject } from '@/lib/home-tonight'
 import { HOME_COPY } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
-import { pickHomeLaunch } from '@/lib/schedule'
 
 type SightingPreview = 'coming' | 'during' | 'card' | 'none'
 
 export function HomeLive({ launches }: { launches: HomeCard[] }) {
   const now = useHomeNow()
-  const next = pickHomeLaunch(launches, now)
   const { settings, passes, skyState } = useClub()
   const preview = useDevSighting()
   const artOverride = useDevArt()
@@ -30,22 +29,18 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
     ready: staged || preview === 'none' ? true : skyState === 'ready',
   })
   const flyover = answer.kind === 'station' ? answer.flyover : null
-  const poster = homePoster(answer)
-  const [open, setOpen] = useState(false)
+  const face = homeFace(answer)
   const [seeOpen, setSeeOpen] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
-  if (!dismissed && place && flyover && (open || preview === 'card')) {
+  if (!dismissed && place && flyover && preview === 'card') {
     return (
-        <SightingScreen
+      <SightingScreen
         town={townName(place.label)}
         iso={flyover.pass.start}
         timeZone={place.timezone}
         subject={heroSubject(answer)}
-        onBack={() => {
-          setOpen(false)
-          setDismissed(true)
-        }}
+        onBack={() => setDismissed(true)}
       />
     )
   }
@@ -60,19 +55,28 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
         </section>
       ) : (
         <section className="tonight-answer wrap" aria-label="Tonight">
-          <h1 className="tonight-lead">{poster.title}</h1>
-          {poster.face ? <p className="face-line">{poster.face}</p> : null}
-          <button className="btn btn-fill" type="button" aria-expanded={seeOpen} aria-controls="from-here" onClick={() => setSeeOpen((value) => !value)}>
-            {HOME_COPY.see}
-          </button>
-          {flyover?.showButton ? (
-            <button className="btn btn-quiet" type="button" onClick={() => setOpen(true)}>
-              {HOME_COPY.saw}
+          <p className="home-line">{face.line}</p>
+          {face.button === 'sky' ? (
+            <Link className="btn btn-fill" href="/sky">
+              {HOME_COPY.upTonight}
+            </Link>
+          ) : (
+            <button className="btn btn-fill" type="button" aria-expanded={seeOpen} aria-controls="from-here" onClick={() => setSeeOpen((value) => !value)}>
+              {HOME_COPY.see}
             </button>
+          )}
+          {seeOpen && answer.kind === 'station' ? (
+            <p className="note" id="from-here">
+              {answer.flyover.look}
+            </p>
+          ) : null}
+          {seeOpen && answer.kind === 'launch' ? (
+            <div id="from-here">
+              <VisibilityCard launch={{ ...answer.launch, windowEnd: null }} />
+            </div>
           ) : null}
         </section>
       )}
-      <NextLaunchCard launch={next} open={seeOpen} />
     </>
   )
 }

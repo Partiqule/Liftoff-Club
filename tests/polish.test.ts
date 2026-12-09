@@ -8,15 +8,21 @@ function read(path: string): string {
 }
 
 describe('place line', () => {
-  it('drops a repeated pad when the town line already starts with that site', () => {
+  it('names the town or site without the pad complex', () => {
     expect(
       placeLine({
         padName: 'Rocket Lab Launch Complex 1B',
         padLocation: 'Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand',
       }),
-    ).toBe('Rocket Lab Launch Complex 1B, Mahia Peninsula, New Zealand')
-    expect(placeLine({ padName: 'SLC-40', padLocation: 'Cape Canaveral, FL, USA' })).toBe('SLC-40, Cape Canaveral, FL, USA')
-    expect(placeLine({ padName: 'SLC-40', padLocation: 'SLC-40, Cape Canaveral, FL, USA' })).toBe('SLC-40, Cape Canaveral, FL, USA')
+    ).toBe('Mahia Peninsula, New Zealand')
+    expect(placeLine({ padName: 'SLC-40', padLocation: 'Cape Canaveral, FL, USA' })).toBe('Cape Canaveral, USA')
+    expect(placeLine({ padName: 'SLC-40', padLocation: 'SLC-40, Cape Canaveral, FL, USA' })).toBe('Cape Canaveral, USA')
+    expect(
+      placeLine({
+        padName: 'Launch Area 4',
+        padLocation: "Jiuquan Satellite Launch Center, People's Republic of China",
+      }),
+    ).toBe('Jiuquan, China')
   })
 })
 
@@ -67,6 +73,10 @@ describe('parent phone polish', () => {
     expect(css).toMatch(/\.term \{[^}]*padding:\s*0/)
     expect(css).toMatch(/\.top-nav a \{[^}]*min-height:\s*44px/)
     expect(css).toMatch(/\.top-nav a \{[^}]*min-width:\s*44px/)
+    expect(css).toMatch(/\.tabbar \{[^}]*background:\s*var\(--paper\)/)
+    expect(css).not.toMatch(/tabbar[^{]*\{[^}]*background:\s*transparent/)
+    expect(css).toMatch(/\.poster-word \{[^}]*object-fit:\s*contain/)
+    expect(css).not.toMatch(/\.station-mark::before/)
   })
 
   it('keeps the simple pages in plain sentences', () => {

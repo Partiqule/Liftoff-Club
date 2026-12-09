@@ -4,6 +4,8 @@ export const HOME_COPY = {
   kicker: 'Next launch',
   emptyTitle: 'No launch posted yet',
   see: 'Can we see it from here?',
+  invite: 'Spot rockets and the space station with your kids.',
+  upTonight: "What's up tonight?",
   placeMissing: 'Place not posted',
   tonight: 'Tonight',
   checking: 'Checking the sky.',
@@ -33,19 +35,49 @@ export function missionTitle(launch: Pick<Launch, 'rocketName' | 'name' | 'missi
   return knownMission(name, rocket)
 }
 
+const SITE_PHRASES = [
+  /satellite launch centers?/gi,
+  /space launch sites?/gi,
+  /space launch centers?/gi,
+  /launch complex\s*\d*\w*/gi,
+  /launch areas?\s*[\d/\w-]*/gi,
+  /space centres?/gi,
+  /space centers?/gi,
+  /cosmodromes?/gi,
+  /spaceports?/gi,
+  /\bsfs\b/gi,
+  /\bsfb\b/gi,
+  /\bslc[-\s]?\d+\w*/gi,
+  /\brocket lab\b/gi,
+  /\bspacex\b/gi,
+]
+
+function shortCountry(value: string): string {
+  const name = value.trim()
+  if (/people'?s republic of china/i.test(name)) return 'China'
+  if (/republic of kazakhstan/i.test(name)) return 'Kazakhstan'
+  if (/^usa$|united states/i.test(name)) return 'USA'
+  return name
+}
+
+function siteWords(segment: string): string {
+  let text = segment.replace(/\([^)]*\)/g, ' ')
+  for (const phrase of SITE_PHRASES) text = text.replace(phrase, ' ')
+  return text.replace(/\s+/g, ' ').trim()
+}
+
+/** Town or site, then the country. The pad complex name stays off this line. */
 export function placeLine(launch: Pick<Launch, 'padName' | 'padLocation'>): string {
-  const pad = launch.padName.trim()
   const where = launch.padLocation?.trim() ?? ''
-  if (!pad) return where || HOME_COPY.placeMissing
-  if (!where) return pad
-  const padKey = pad.toLowerCase()
-  const whereKey = where.toLowerCase()
-  if (whereKey.includes(padKey)) return where
+  if (!where) return launch.padName.trim() || HOME_COPY.placeMissing
   const parts = where.split(',').map((part) => part.trim()).filter(Boolean)
-  const first = parts[0]?.toLowerCase() ?? ''
-  if (first && (padKey.startsWith(first) || first.startsWith(padKey))) {
-    const rest = parts.slice(1).join(', ')
-    return rest ? `${pad}, ${rest}` : pad
-  }
-  return `${pad}, ${where}`
+  if (parts.length === 1) return siteWords(parts[0]) || parts[0]
+  const country = shortCountry(parts[parts.length - 1] ?? '')
+  const town = parts
+    .slice(0, -1)
+    .map(siteWords)
+    .find((part) => part.length > 2 && !/^[A-Za-z]{2}$/.test(part))
+  if (!town) return country || HOME_COPY.placeMissing
+  if (country.toLowerCase().includes(town.toLowerCase())) return country
+  return `${town}, ${country}`
 }

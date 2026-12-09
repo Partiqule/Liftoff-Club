@@ -26,13 +26,19 @@ describe('simple home', () => {
     }
     expect(rocketTitle(launch)).toBe('Falcon 9')
     expect(missionTitle(launch)).toBe('Starlink Group')
-    expect(placeLine(launch)).toBe('SLC-40, Cape Canaveral, FL, USA')
+    expect(placeLine(launch)).toBe('Cape Canaveral, USA')
+    expect(
+      placeLine({
+        padName: 'Launch Area 91 (SLS-1 / 921)',
+        padLocation: "Jiuquan Satellite Launch Center, People's Republic of China",
+      }),
+    ).toBe('Jiuquan, China')
     expect(missionTitle({ rocketName: 'Falcon 9', name: 'Falcon 9', missionName: null })).toBeNull()
     expect(missionTitle({ rocketName: 'Long March 4B', name: 'Long March 4B | Unknown payload', missionName: 'Unknown payload' })).toBeNull()
     expect(placeLine({ padName: '', padLocation: null })).toBe(HOME_COPY.placeMissing)
   })
 
-  it('keeps the next launch on home and the globe on sky', () => {
+  it('keeps one action on home and the launch list on its tab', () => {
     const page = read('app/page.tsx')
     const home = read('components/home-live.tsx')
     const sky = read('app/sky/page.tsx')
@@ -41,7 +47,11 @@ describe('simple home', () => {
     expect(page).toContain('toHomeCard')
     expect(page).not.toContain('Tonight')
     expect(page).not.toContain('TierCompare')
-    expect(home).toContain('NextLaunchCard')
+    expect(home).toContain('homeFace')
+    expect(home).toContain('href="/sky"')
+    expect(home).not.toContain('NextLaunchCard')
+    expect(home).not.toContain('No good pass')
+    expect(home).not.toContain('too bright')
     expect(home).not.toContain('HomeGlobe')
     expect(sky).toContain('OrbitNow')
     expect(read('components/orbit-now.tsx')).toContain('HomeGlobe')

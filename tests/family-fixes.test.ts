@@ -166,7 +166,7 @@ describe('town zone times', () => {
       now,
       ready: true,
     })
-    expect(none).toEqual({ kind: 'none', line: 'No good pass tonight. The sky is too bright.' })
+    expect(none).toEqual({ kind: 'none', line: 'No good pass this week.', next: null, bright: true })
     expect(homeTonight({ place: null, passes: [], launches: [], now, ready: true }).kind).toBe('need-town')
   })
 })
