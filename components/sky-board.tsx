@@ -11,7 +11,7 @@ import { skyAt } from '@/lib/weather'
 import { isVisibleTrain } from '@/lib/trains'
 
 export function SkyBoard() {
-  const { settings, passes, skyState, skyNotice, weather } = useClub()
+  const { settings, passes, skyState, weather } = useClub()
   const place = watchingPlace(settings.location)
 
   if (!place || skyState === 'error') return null
@@ -23,16 +23,15 @@ export function SkyBoard() {
   return (
     <section className="wrap page">
       <p className="lede">Give your eyes a minute in the dark.</p>
-      {skyNotice ? <p className="banner">{skyNotice}</p> : null}
       <h2>Space station</h2>
       {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={iss} place={place.label} weather={weather} empty="No station pass in the next day or so." />}
-      <h2 id="trains">New Starlink satellites</h2>
-      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={trains} place={place.label} weather={weather} empty="No new Starlink line tonight." />}
-      <h2>Starlink</h2>
+      <h2 id="trains">New satellite trains</h2>
+      {!place ? null : waiting ? <SkySkeleton /> : <PassList passes={trains} place={place.label} weather={weather} empty="No new satellite train tonight." />}
+      <h2>Satellite trains</h2>
       {!place ? null : waiting ? (
         <SkySkeleton />
       ) : (
-        <PassList passes={starlink} place={place.label} weather={weather} empty="No Starlink pass worth watching tonight." />
+        <PassList passes={starlink} place={place.label} weather={weather} empty="No satellite train worth watching tonight." />
       )}
     </section>
   )

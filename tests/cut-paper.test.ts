@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CUT, contrast, paperNight } from '@/lib/cut-paper'
-import { homePoster, homeTonight } from '@/lib/home-tonight'
+import { heroSubject, homePoster, homeTonight } from '@/lib/home-tonight'
 import { sampleStation } from '@/lib/flyover'
 import type { Place } from '@/lib/types'
 
@@ -38,5 +38,45 @@ describe('cut paper contrast and night', () => {
     expect(poster.title).toBe('Tonight, 6:42 PM.')
     expect(poster.face).toBe('Face west.')
     expect(`${poster.title} ${poster.face}`).not.toMatch(/[—–-]/)
+    expect(heroSubject(answer)).toBe('station')
+  })
+
+  it('uses the rocket on a launch night and stars when nothing is up', () => {
+    const now = Date.parse('2026-12-09T01:00:00Z')
+    const launch = homeTonight({
+      place: DENVER,
+      passes: [],
+      launches: [{
+        id: 'electron',
+        name: 'Electron | Local',
+        provider: { name: 'A launch provider' },
+        rocketName: 'Electron',
+        missionName: 'Local',
+        missionType: null,
+        orbitName: null,
+        orbitAbbrev: null,
+        padName: 'Nearby pad',
+        padLocation: 'Centennial',
+        padLat: 39.58,
+        padLon: -104.88,
+        net: '2026-12-09T02:00:00Z',
+        precision: 'Second',
+        statusName: 'Go for Launch',
+        statusAbbrev: 'Go',
+        featured: false,
+      }],
+      now,
+      ready: true,
+    })
+    expect(heroSubject(launch)).toBe('rocket')
+    const later = sampleStation('2026-12-11T01:42:00Z', '2026-12-11T01:48:00Z')
+    const none = homeTonight({ place: DENVER, passes: [later], launches: [], now, ready: true })
+    expect(heroSubject(none)).toBe('stars')
+    const poster = homePoster(none)
+    expect(poster.title.startsWith('No good pass tonight. Next one: ')).toBe(true)
+    expect(poster.title).toContain('MST')
+    expect(poster.face).toBeNull()
+    const sky = homePoster(homeTonight({ place: DENVER, passes: [later], launches: [], now, ready: true }))
+    expect(sky.title).toBe(poster.title)
   })
 })

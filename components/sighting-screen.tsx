@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { FLYOVER_COPY, childFirstName, sightingSpec } from '@/lib/flyover'
+import { FLYOVER_COPY, childFirstName, plainClock, plainDate, sightingSpec, townName } from '@/lib/flyover'
+import { heroArt } from '@/lib/hero-art'
+import type { HeroSubject } from '@/lib/home-tonight'
 import { paintSighting, readCardFonts, type CardPaint } from '@/lib/sighting-card'
 import { browserShareHost, shareSightingImage, sightingFileName, type ShareResult } from '@/lib/sighting-share'
 
@@ -9,11 +11,13 @@ export function SightingScreen({
   town,
   iso,
   timeZone,
+  subject = 'station',
   onBack,
 }: {
   town: string
   iso: string
   timeZone: string
+  subject?: HeroSubject
   onBack: () => void
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -21,6 +25,9 @@ export function SightingScreen({
   const [ready, setReady] = useState(false)
   const [note, setNote] = useState<string | null>(null)
   const name = childFirstName(rawName)
+  const art = heroArt(subject)
+  const place = townName(town)
+  const under = [plainDate(iso, timeZone), plainClock(iso, timeZone), place].filter(Boolean).join(', ')
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -32,13 +39,36 @@ export function SightingScreen({
       if (cancel) return
       const context = canvas.getContext('2d')
       if (!context) return
-      paintSighting(context as unknown as CardPaint, spec, readCardFonts())
-      setReady(true)
+      const paint = () => {
+        paintSighting(context as unknown as CardPaint, spec, readCardFonts())
+        if (cancel) return
+        setReady(true)
+      }
+      const photo = new Image()
+      photo.onload = () => {
+        if (cancel) return
+        paintSighting(context as unknown as CardPaint, spec, readCardFonts())
+        context.save()
+        context.beginPath()
+        context.arc(540, 470, 300, 0, Math.PI * 2)
+        context.clip()
+        const side = 700
+        context.drawImage(photo, 540 - side / 2, 180, side, side * (photo.height / Math.max(1, photo.width)))
+        context.restore()
+        context.fillStyle = '#f3e9d2'
+        context.textAlign = 'center'
+        context.textBaseline = 'middle'
+        context.font = '400 46px Luckiest Guy, sans-serif'
+        context.fillText(name ? `${name} saw the space station` : 'We saw the space station', 540, 700)
+        setReady(true)
+      }
+      photo.onerror = paint
+      photo.src = art.src
     })
     return () => {
       cancel = true
     }
-  }, [town, iso, timeZone, name])
+  }, [town, iso, timeZone, name, art.src])
 
   async function onShare() {
     const file = fileFromCanvas(canvasRef.current)
@@ -60,7 +90,6 @@ export function SightingScreen({
       <button className="btn btn-quiet" type="button" onClick={onBack}>
         {FLYOVER_COPY.back}
       </button>
-      <h1>{FLYOVER_COPY.screenTitle}</h1>
       <label className="sighting-name">
         <span>{FLYOVER_COPY.nameLabel}</span>
         <input
@@ -76,7 +105,13 @@ export function SightingScreen({
           onChange={(event) => setRawName(event.target.value)}
         />
       </label>
-      <canvas ref={canvasRef} className="sighting-preview" aria-label={FLYOVER_COPY.unnamed} />
+      <figure className="patch-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="patch-photo" src={art.src} alt="" />
+        <figcaption className="patch-name">{name ? `${name} saw the space station` : 'We saw the space station'}</figcaption>
+      </figure>
+      <p className="patch-line">{under}</p>
+      <canvas ref={canvasRef} className="sr-only" aria-label={FLYOVER_COPY.unnamed} />
       <div className="sighting-actions">
         <button className="btn btn-fill" type="button" disabled={!ready} onClick={onSave}>
           {FLYOVER_COPY.save}

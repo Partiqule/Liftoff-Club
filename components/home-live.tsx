@@ -4,11 +4,10 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { CutPaperHero } from '@/components/cut-paper-hero'
 import { LocationEditor } from '@/components/location-editor'
 import { NextLaunchCard } from '@/components/next-launch'
-import { usePaperNight } from '@/components/paper-tone'
 import { SightingScreen } from '@/components/sighting-screen'
 import { useClub } from '@/components/club-provider'
 import { previewStation, townName } from '@/lib/flyover'
-import { homePoster, homeTonight } from '@/lib/home-tonight'
+import { heroSubject, homePoster, homeTonight, type HeroSubject } from '@/lib/home-tonight'
 import { HOME_COPY } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
 import { pickHomeLaunch } from '@/lib/schedule'
@@ -20,6 +19,7 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
   const next = pickHomeLaunch(launches, now)
   const { settings, passes, skyState } = useClub()
   const preview = useDevSighting()
+  const artOverride = useDevArt()
   const place = settings.location
   const staged = preview === 'coming' || preview === 'during' || preview === 'card' ? previewStation(preview === 'card' ? 'after' : preview) : null
   const answer = homeTonight({
@@ -30,7 +30,6 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
     ready: staged || preview === 'none' ? true : skyState === 'ready',
   })
   const flyover = answer.kind === 'station' ? answer.flyover : null
-  const night = usePaperNight()
   const poster = homePoster(answer)
   const [open, setOpen] = useState(false)
   const [seeOpen, setSeeOpen] = useState(false)
@@ -38,10 +37,11 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
 
   if (!dismissed && place && flyover && (open || preview === 'card')) {
     return (
-      <SightingScreen
+        <SightingScreen
         town={townName(place.label)}
         iso={flyover.pass.start}
         timeZone={place.timezone}
+        subject={heroSubject(answer)}
         onBack={() => {
           setOpen(false)
           setDismissed(true)
@@ -52,7 +52,7 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
 
   return (
     <>
-      <CutPaperHero night={night} />
+      <CutPaperHero subject={artOverride ?? heroSubject(answer)} />
       {answer.kind === 'need-town' ? (
         <section className="tonight-answer wrap">
           <h1 className="tonight-lead">{HOME_COPY.townAsk}</h1>
@@ -92,6 +92,21 @@ function useDevSighting(): SightingPreview | null {
     readDevSighting,
     () => null,
   )
+}
+
+function useDevArt(): HeroSubject | null {
+  return useSyncExternalStore(
+    () => () => {},
+    readDevArt,
+    () => null,
+  )
+}
+
+function readDevArt(): HeroSubject | null {
+  if (process.env.NODE_ENV === 'production') return null
+  const value = new URLSearchParams(window.location.search).get('art')
+  if (value === 'rocket' || value === 'station' || value === 'stars') return value
+  return null
 }
 
 function readDevSighting(): SightingPreview | null {

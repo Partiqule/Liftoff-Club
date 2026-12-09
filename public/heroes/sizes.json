@@ -1,0 +1,26 @@
+{
+  "wordmark": {
+    "format": "png",
+    "mediaType": "image/png",
+    "width": 1281,
+    "height": 131,
+    "space": "srgb",
+    "channels": 4,
+    "depth": "uchar",
+    "density": 72,
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "hasProfile": false,
+    "hasAlpha": true,
+    "autoOrient": {
+      "width": 1281,
+      "height": 131
+    }
+  },
+  "widths": [
+    390,
+    780,
+    1170
+  ]
+}

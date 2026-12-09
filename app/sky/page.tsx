@@ -18,7 +18,7 @@ export default async function SkyPage() {
   const candidates = homeCandidates(board.launches).map(toHomeCard)
   return (
     <main id="content">
-      <Tonight />
+      <Tonight launches={candidates} />
       <OrbitNow launches={candidates} />
       <SkyBoard />
     </main>

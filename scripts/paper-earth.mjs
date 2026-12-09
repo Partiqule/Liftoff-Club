@@ -105,29 +105,7 @@ function raggedCoast() {
   buf.set(copy)
 }
 
-const clouds = [
-  [180, 160, 70, 22],
-  [260, 150, 46, 16],
-  [420, 190, 80, 24],
-  [560, 140, 54, 18],
-  [700, 210, 64, 20],
-  [820, 170, 40, 14],
-  [300, 280, 50, 16],
-  [640, 300, 72, 18],
-]
-for (const [x, y, rx, ry] of clouds) ellipse(x, y, rx, ry, CREAM)
-
-for (let y = 0; y < H; y++) {
-  for (let x = 0; x < W; x++) {
-    const n = (x * 13 + y * 29) % 11
-    if (n > 1) continue
-    const i = (y * W + x) * 3
-    const bump = n === 0 ? 14 : -10
-    buf[i] = Math.max(0, Math.min(255, buf[i] + bump))
-    buf[i + 1] = Math.max(0, Math.min(255, buf[i + 1] + bump))
-    buf[i + 2] = Math.max(0, Math.min(255, buf[i + 2] + bump))
-  }
-}
+void ellipse
 
 function png32(width, height, rgba) {
   const raw = Buffer.alloc((width * 4 + 1) * height)
