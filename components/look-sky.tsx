@@ -1,6 +1,6 @@
 'use client'
 
-import { compassCue, nothingUpLine, passClock, type CompassPhrase } from '@/lib/look-up'
+import { compassCue, foundLine, nothingUpLine, passClock, type CompassPhrase } from '@/lib/look-up'
 
 export type LookPreview = 'prompt' | 'right' | 'left' | 'keep' | 'little' | 'up' | 'there' | 'none' | null
 
@@ -26,7 +26,7 @@ export function LookSky({
   onStart,
 }: {
   preview: LookPreview
-  overhead: { azimuth: number; elevation: number } | null
+  overhead: { name: string; kind: string; azimuth: number; elevation: number } | null
   nextAt: number | null
   timeZone: string
   heading: number | null
@@ -56,11 +56,13 @@ export function LookSky({
         targetElevation: overhead?.elevation ?? 50,
       })
   if (cue.found) {
+    const named = preview === 'there' || !overhead ? foundLine('ISS', 'station') : foundLine(overhead.name, overhead.kind)
     return (
       <div className="look-found">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/heroes/night-station-1170.webp" alt="" />
-        <p>There it is!</p>
+        <p className="look-title">{named.title}</p>
+        {named.note ? <p className="look-note">{named.note}</p> : null}
       </div>
     )
   }

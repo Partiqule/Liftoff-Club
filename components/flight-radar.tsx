@@ -143,7 +143,7 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
     return () => {
       cancel = true
     }
-  }, [objects, place, zone])
+  }, [objects, place?.lat, place?.lon, zone])
 
   const choose = (target: RadarTarget | null) => {
     setSelected(target)
@@ -152,7 +152,6 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
 
   const phase = launch ? launchPhase(launch, now) : 'flown'
   const caption = launch ? pathCaption(launch, phase) : null
-  const showLaunch = Boolean(launch && phase !== 'flown')
 
   return (
     <section className="radar-hero wrap" aria-label={RADAR_COPY.kicker}>
@@ -164,7 +163,7 @@ export function FlightRadar({ launch }: { launch: RadarLaunch | null }) {
           <RadarScene
             objects={shown}
             place={place}
-            launch={showLaunch ? launch : null}
+            launch={null}
             timeZone={zone}
             reduced={reduced}
             selected={selected}

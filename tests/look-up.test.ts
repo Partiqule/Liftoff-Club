@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compassCue, countryAt, globeIds, globeLine, nothingUpLine, plainSatName } from '@/lib/look-up'
+import { compassCue, countryAt, foundLine, globeIds, globeLine, nothingUpLine, plainSatName } from '@/lib/look-up'
 import { firstAboveHorizon } from '@/lib/predict'
 import { ISS_FALLBACK } from '@/lib/tle-select'
 
@@ -44,6 +44,17 @@ describe('look up compass', () => {
     )
     expect(plainSatName('ISS (ZARYA)', 'station')).toBe('Space station')
     expect(plainSatName('STARLINK-1234', 'starlink')).toBe('Satellite train')
+    expect(foundLine('ISS (ZARYA)', 'station')).toEqual({
+      title: 'There it is! The space station!',
+      note: 'Astronauts live up there right now.',
+    })
+    expect(foundLine('NOAA 20', 'bright')).toEqual({
+      title: 'There it is! A weather satellite!',
+      note: 'It watches the clouds.',
+    })
+    expect(foundLine('GXIBA 1', 'bright').title).toBe('There it is! GXIBA 1!')
+    expect(foundLine('STARLINK-1234', 'starlink').title).toBe('There it is! A satellite train!')
+    expect(foundLine('STARLINK-1234', 'starlink').title.toLowerCase()).not.toContain('starlink')
   })
 
   it('refuses a pass from a blank orbit', () => {

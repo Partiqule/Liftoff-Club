@@ -79,6 +79,25 @@ export function compassCue(input: {
   return { phrase: 'Now look up a little', arrow: 0, found: false }
 }
 
+/** What the full screen says when the phone is aimed. No company names. */
+export function foundLine(name: string, kind: string): { title: string; note: string | null } {
+  if (kind === 'station' || /iss|zarya|space station/i.test(name)) {
+    return { title: 'There it is! The space station!', note: 'Astronauts live up there right now.' }
+  }
+  if (/tiangong|tianhe/i.test(name)) {
+    return { title: 'There it is! Tiangong!', note: 'Astronauts live up there right now.' }
+  }
+  if (kind === 'hubble' || /hubble/i.test(name)) {
+    return { title: 'There it is! Hubble!', note: 'It is a telescope in space.' }
+  }
+  if (/noaa|metop|weather|dmsp|meteor|goes\b|himawari|meteosat/i.test(name)) {
+    return { title: 'There it is! A weather satellite!', note: 'It watches the clouds.' }
+  }
+  if (kind === 'starlink') return { title: 'There it is! A satellite train!', note: null }
+  const plain = plainSatName(name, kind)
+  return { title: `There it is! ${plain}!`, note: null }
+}
+
 export function plainSatName(name: string, kind: string): string {
   if (kind === 'station' || /iss|zarya/i.test(name)) return 'Space station'
   if (/tiangong|tianhe/i.test(name)) return 'Tiangong'

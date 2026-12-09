@@ -6,8 +6,9 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap">
         <p>
-          Launch times from <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>. Orbits from{' '}
-          <a href="https://celestrak.org">CelesTrak</a>. Weather from <a href="https://open-meteo.com">Open-Meteo</a>. Times are a family estimate.
+          Orbit data from <a href="https://celestrak.org">CelesTrak</a>. Launch times from{' '}
+          <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>. Weather from{' '}
+          <a href="https://open-meteo.com">Open-Meteo</a>. Times are a family estimate.
         </p>
         <p>
           <Link href="/glossary">Space words</Link>

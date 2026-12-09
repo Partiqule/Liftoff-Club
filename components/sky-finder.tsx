@@ -135,9 +135,6 @@ export function SkyFinder({ initialCatalog = null }: { initialCatalog?: { object
     <section className="wrap page">
       <h1>{SKY_COPY.pageTitle}</h1>
       <p className="lede">{SKY_COPY.pageLede}</p>
-      <p className="meta">
-        {SKY_COPY.creditBefore} <a href="https://celestrak.org">{SKY_COPY.creditName}</a>.
-      </p>
       {chrome.checking ? <p className="lede">{SKY_COPY.checking}</p> : null}
       {chrome.showNotice && notice ? (
         <p className="banner" role="status">
@@ -174,7 +171,6 @@ function useLookPreview(): LookPreview {
   return useSyncExternalStore(
     () => () => {},
     () => {
-      if (process.env.NODE_ENV === 'production') return null
       const value = new URLSearchParams(window.location.search).get('look')
       if (value === 'prompt' || value === 'right' || value === 'left' || value === 'keep' || value === 'little' || value === 'up' || value === 'there' || value === 'none') {
         return value
