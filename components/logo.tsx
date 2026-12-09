@@ -4,8 +4,11 @@ export function Logo() {
 
 export function Wordmark() {
   return (
-    // The lettering is a picture, not a font.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="wordmark-art" src="/brand/wordmark.png" alt="Liftoff Club" />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="wordmark-art wordmark-day" src="/brand/wordmark-navy.png" alt="Liftoff Club" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="wordmark-art wordmark-night" src="/brand/wordmark.png" alt="" />
+    </>
   )
 }

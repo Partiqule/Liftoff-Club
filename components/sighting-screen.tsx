@@ -108,7 +108,15 @@ export function SightingScreen({
       <figure className="patch-frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="patch-photo" src={art.src} alt="" />
-        <figcaption className="patch-name">{name ? `${name} saw the space station` : 'We saw the space station'}</figcaption>
+        {name ? (
+          <span className="station-mark" aria-hidden="true">
+            <i />
+          </span>
+        ) : null}
+        <figcaption className="patch-name">
+          {name ? <span className="patch-who">{name}</span> : null}
+          <span className="patch-did">{name ? 'saw the space station' : 'We saw the space station'}</span>
+        </figcaption>
       </figure>
       <p className="patch-line">{under}</p>
       <canvas ref={canvasRef} className="sr-only" aria-label={FLYOVER_COPY.unnamed} />

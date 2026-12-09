@@ -60,8 +60,18 @@ export function HomeLive({ launches }: { launches: HomeCard[] }) {
         </section>
       ) : (
         <section className="tonight-answer wrap" aria-label="Tonight">
-          <h1 className="tonight-lead">{poster.title}</h1>
-          {poster.face ? <p className="face-line">{poster.face}</p> : null}
+          {answer.kind === 'none' ? (
+            <>
+              <p className="none-line">{poster.title}</p>
+              {poster.face ? <p className="none-next">{poster.face}</p> : null}
+              {answer.bright ? <p className="note">The sky is too bright.</p> : null}
+            </>
+          ) : (
+            <>
+              <h1 className="tonight-lead">{poster.title}</h1>
+              {poster.face ? <p className="face-line">{poster.face}</p> : null}
+            </>
+          )}
           <button className="btn btn-fill" type="button" aria-expanded={seeOpen} aria-controls="from-here" onClick={() => setSeeOpen((value) => !value)}>
             {HOME_COPY.see}
           </button>

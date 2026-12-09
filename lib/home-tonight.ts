@@ -5,14 +5,16 @@ import { daylightPass, seeablePass } from '@/lib/planner'
 import { zoneAbbrev } from '@/lib/pro/time'
 import type { Place, SkyPass } from '@/lib/types'
 import { seeLaunch } from '@/lib/visibility'
-import { NO_GOOD_PASS, SKY_TOO_BRIGHT } from '@/lib/tonight-voice'
+import { NO_GOOD_PASS } from '@/lib/tonight-voice'
+
+export const NO_PASS_WEEK = 'No good pass this week.'
 
 export type HomeTonight =
   | { kind: 'need-town' }
   | { kind: 'checking' }
   | { kind: 'station'; flyover: Flyover; line: string }
   | { kind: 'launch'; line: string }
-  | { kind: 'none'; line: string }
+  | { kind: 'none'; line: string; next: string | null; bright: boolean }
 
 export type HeroSubject = 'rocket' | 'station' | 'stars'
 
@@ -33,7 +35,8 @@ export function homePoster(answer: HomeTonight): { title: string; face: string |
     const look = answer.line.match(/Look (\w+)\./)
     return { title: time ? `Tonight, ${time[1]}.` : 'Tonight.', face: look ? `Look ${look[1]}.` : null }
   }
-  if (answer.kind === 'none' || answer.kind === 'checking') return { title: answer.kind === 'checking' ? 'Checking the sky.' : answer.line, face: null }
+  if (answer.kind === 'checking') return { title: 'Checking the sky.', face: null }
+  if (answer.kind === 'none') return { title: answer.line, face: answer.next }
   return { title: 'Where are you watching from?', face: null }
 }
 
@@ -110,13 +113,17 @@ export function homeTonight(input: {
   if (launch) return { kind: 'launch', line: launchTonightLine(launch, input.place) }
   const bright = input.passes.some((pass) => pass.kind === 'iss' && daylightPass(pass))
   const next = nextGoodPass(input.passes, input.now, input.place.timezone)
-  if (next) return { kind: 'none', line: `No good pass tonight. Next one: ${next}.` }
-  return { kind: 'none', line: bright ? `${NO_GOOD_PASS} ${SKY_TOO_BRIGHT}` : NO_GOOD_PASS }
+  if (next) return { kind: 'none', line: NO_GOOD_PASS, next: `Next one: ${next}.`, bright }
+  return { kind: 'none', line: NO_PASS_WEEK, next: null, bright }
 }
 
 function nextGoodPass(passes: SkyPass[], now: number, timeZone: string): string | null {
+  const week = now + 7 * 24 * 60 * 60 * 1000
   const upcoming = passes
-    .filter((pass) => pass.kind === 'iss' && seeablePass(pass) && Date.parse(pass.start) > now)
+    .filter((pass) => {
+      const start = Date.parse(pass.start)
+      return pass.kind === 'iss' && seeablePass(pass) && start > now && start <= week
+    })
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0]
   if (!upcoming) return null
   const when = new Date(upcoming.start)

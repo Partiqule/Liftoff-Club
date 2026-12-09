@@ -25,6 +25,7 @@ export function Tonight({ launches = [] }: { launches?: HomeCard[] }) {
     skyState: preview ? 'ready' : skyState,
   })
   const line = poster ? [poster.title, poster.face].filter(Boolean).join(' ') : ''
+  const bright = answer?.kind === 'none' && answer.bright
   return (
     <section className="tonight wrap" aria-busy={!preview && (skyState === 'loading' || skyState === 'idle')}>
       {place ? <p className="kicker">{town}</p> : null}
@@ -35,7 +36,11 @@ export function Tonight({ launches = [] }: { launches?: HomeCard[] }) {
       ) : heroNote === 'settling' ? (
         <p className="lede">Checking the sky.</p>
       ) : line ? (
-        <p className="lede">{line}</p>
+        <>
+          <p className={answer?.kind === 'none' ? 'none-line' : 'lede'}>{poster?.title}</p>
+          {poster?.face ? <p className={answer?.kind === 'none' ? 'none-next' : 'lede'}>{poster.face}</p> : null}
+          {bright ? <p className="note">The sky is too bright.</p> : null}
+        </>
       ) : null}
       {place ? (
         <div className="hero-actions">
