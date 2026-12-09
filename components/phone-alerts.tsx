@@ -127,7 +127,7 @@ export function PhoneAlerts() {
   }, [pushEnabled, settings.kidsMode, settings.quietStart, settings.quietEnd, timezone])
 
   async function allow() {
-    if (!pushEnabled || settings.kidsMode || ios) return
+    if (!pushEnabled || ios) return
     if (typeof Notification === 'undefined' || typeof Notification.requestPermission !== 'function') return
     if (!('serviceWorker' in navigator) || !navigator.serviceWorker?.register) return
     const permission = await Notification.requestPermission()
@@ -202,9 +202,7 @@ export function PhoneAlerts() {
       <section>
         <h2>One hour before, and at liftoff</h2>
         {townZone || zoneReady ? <p className="meta">Times in the alert use {zoneName}.</p> : null}
-        {settings.kidsMode ? (
-          <p className="lede">Kids mode is on, so phone alerts stay off. A parent turns kids mode off, then allows alerts.</p>
-        ) : pushReady === 'unknown' ? (
+        {pushReady === 'unknown' ? (
           <p className="lede">Checking whether this copy can send phone alerts.</p>
         ) : !pushEnabled ? (
           <p className="lede">This copy of the site does not have phone alerts turned on yet. The calendar feed still works.</p>
@@ -213,9 +211,9 @@ export function PhoneAlerts() {
         ) : (
           <>
             <p className="lede">
-              A parent can allow alerts for launches they follow. You get a note about one hour before liftoff, at liftoff, and when the public clock moves. Quiet hours still apply.
+              A parent can allow a flyover alert while kids mode stays on. You also get a note about one hour before a launch you follow, at liftoff, and when the public clock moves. Quiet hours still apply.
             </p>
-            <button className="btn" type="button" onClick={() => void allow()}>
+            <button className="btn btn-fill" type="button" onClick={() => void allow()}>
               Allow phone alerts
             </button>
             <p className="meta">{followed.length === 0 ? 'No reminders yet. Open a launch and tap Remind me.' : `${followed.length} reminder${followed.length === 1 ? '' : 's'} on this phone.`}</p>

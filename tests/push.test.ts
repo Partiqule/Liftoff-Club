@@ -143,7 +143,7 @@ describe('phone alert setup', () => {
     await expect(alertCallerAllowed('Bearer secret', true, now)).resolves.toBe(true)
   })
 
-  it('stores a paused subscription while kids mode is on', () => {
+  it('keeps alerts on while kids mode is on', () => {
     const parsed = parseSubscribe(
       {
         subscription: { endpoint: 'https://push.example/1', keys: { p256dh: 'key', auth: 'auth' } },
@@ -153,7 +153,7 @@ describe('phone alert setup', () => {
       true,
     )
     expect(parsed.ok).toBe(true)
-    if (parsed.ok) expect(parsed.value.paused).toBe(true)
+    if (parsed.ok) expect(parsed.value.paused).toBe(false)
   })
 })
 

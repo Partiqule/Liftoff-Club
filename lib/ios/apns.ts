@@ -51,6 +51,7 @@ export function apnsDeviceId(token: string): string {
 }
 
 export function parseApnsRegister(body: unknown, kidsMode: boolean): { ok: true; value: ApnsDevice } | { ok: false; error: string } {
+  void kidsMode
   if (!body || typeof body !== 'object') return { ok: false, error: 'Missing device.' }
   const raw = body as Record<string, unknown>
   const token = deviceToken(raw.token)
@@ -70,7 +71,7 @@ export function parseApnsRegister(body: unknown, kidsMode: boolean): { ok: true;
       quietStart: clock(raw.quietStart, '21:00'),
       quietEnd: clock(raw.quietEnd, '07:00'),
       timezone: typeof raw.timezone === 'string' && raw.timezone.length < 80 && isTimeZone(raw.timezone) ? raw.timezone : 'UTC',
-      paused: kidsMode || raw.kidsMode === true,
+      paused: false,
     },
   }
 }
