@@ -37,18 +37,20 @@ describe('decorative rules are gone', () => {
 })
 
 describe('globe controls stay wired', () => {
-  it('keeps tap lock, Done, Escape, legend filters, and context restore', () => {
+  it('spins by dragging and keeps Escape and context restore', () => {
     const scene = read('components/radar-scene.tsx')
     const radar = read('components/flight-radar.tsx')
     const share = read('lib/globe-share.ts')
     const history = read('app/history/page.tsx')
     const home = read('components/home-globe.tsx')
-    expect(scene).toContain('globe-done')
+    expect(scene).not.toContain('globe-hint')
+    expect(scene).not.toContain('Tap to explore')
+    expect(scene).toContain('enter()')
     expect(scene).toContain("event.key === 'Escape'")
     expect(scene).toContain('onOutside')
     expect(scene).toContain('double-tap')
-    expect(radar).toContain('radar-legend')
-    expect(scene).toContain('RADAR_COPY.done')
+    expect(radar).toContain('globeLine')
+    expect(radar).not.toContain('radar-legend')
     expect(share).toContain('webglcontextlost')
     expect(share).toContain('webglcontextrestored')
     expect(home).toContain('FlightRadar')

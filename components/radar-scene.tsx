@@ -374,16 +374,14 @@ export function RadarScene(props: Props) {
         const spot = projectRadar(fix.lat, fix.lon, view, size)
         if (!spot) continue
         const chosen = selected?.type === 'sat' && fix.noradId === selected.id
-        const highlighted = legend === fix.kind
-        const radius = (fix.kind === 'station' ? 7 : fix.kind === 'hubble' ? 5.5 : 4) * (size / 700) * (chosen ? 1.45 : highlighted ? 1.35 : 1)
-        const dot = Math.max(2.4, radius)
-        overlay.fillStyle = DOT[fix.kind]
-        overlay.beginPath()
-        overlay.arc(spot.x, spot.y, dot, 0, Math.PI * 2)
-        overlay.fill()
-        if (highlighted) {
+        const scale = (size / 700) * (chosen ? 1.35 : 1)
+        if (fix.kind === 'station' && fix.noradId === '25544') {
+          paperStation(overlay, spot.x, spot.y, Math.max(7, 11 * scale))
+        } else {
+          const dot = Math.max(2.2, 3.4 * scale)
+          overlay.fillStyle = '#f7f1e2'
           overlay.beginPath()
-          overlay.arc(spot.x, spot.y, dot + Math.max(3, size / 160), 0, Math.PI * 2)
+          overlay.arc(spot.x, spot.y, dot, 0, Math.PI * 2)
           overlay.fill()
         }
         hits.push({ target: { type: 'sat', id: fix.noradId }, x: spot.x, y: spot.y, rank: 2 + RANK[fix.kind] })
@@ -392,10 +390,14 @@ export function RadarScene(props: Props) {
       if (you && homeLegendShowsYou(legend)) {
         const spot = projectRadar(you.lat, you.lon, view, size)
         if (spot) {
-          const scale = legend === 'you' ? 1.35 : 1
+          const home = Math.max(5, size / 80)
+          overlay.fillStyle = '#f7f1e2'
+          overlay.beginPath()
+          overlay.arc(spot.x, spot.y, home, 0, Math.PI * 2)
+          overlay.fill()
           overlay.fillStyle = '#173f4f'
           overlay.beginPath()
-          overlay.arc(spot.x, spot.y, Math.max(5, size / 90) * scale, 0, Math.PI * 2)
+          overlay.arc(spot.x, spot.y, home * 0.38, 0, Math.PI * 2)
           overlay.fill()
           hits.push({ target: { type: 'you' }, x: spot.x, y: spot.y, rank: 4 })
         }
@@ -558,7 +560,9 @@ export function RadarScene(props: Props) {
       },
       onDown: (action) => {
         window.clearTimeout(tapTimer)
-        if (action.type === 'ignore' || action.type === 'scroll' || action.type === 'pending') return
+        if (action.type === 'ignore' || action.type === 'scroll') return
+        if (action.type === 'pending') enter()
+        else enter()
         stopMotion()
         idle = Date.now()
         if (action.type === 'pinch') applyPinch(action)
@@ -688,15 +692,20 @@ export function RadarScene(props: Props) {
         tabIndex={0}
         aria-label={engagedUi ? RADAR_COPY.engaged : props.ariaLabel ?? RADAR_COPY.liveLabel}
       />
-      {engagedUi ? (
-        <button type="button" className="globe-done" onClick={() => exitRef.current()}>
-          {RADAR_COPY.done}
-        </button>
-      ) : (
-        <p className="globe-hint">{RADAR_COPY.gesture}</p>
-      )}
+      {null}
     </div>
   )
+}
+
+function paperStation(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.fillStyle = '#f7f1e2'
+  ctx.beginPath()
+  ctx.arc(x, y, size, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = '#173f4f'
+  ctx.fillRect(x - size * 1.7, y - size * 0.16, size * 3.4, size * 0.32)
+  ctx.fillStyle = '#f3e9d2'
+  ctx.fillRect(x - size * 0.26, y - size * 0.7, size * 0.52, size * 1.15)
 }
 
 function chainDistance(
