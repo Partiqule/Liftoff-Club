@@ -325,7 +325,7 @@ export function catalogNotice(flags: {
   if (flags.starlink === 'fail') missing.push('recent Starlink')
   const partial = missing.length === 0 ? null : missing.length === 1 ? `${capitalize(missing[0])} did not load. The other orbits are fresh.` : `Some orbit lists did not load (${missing.join(', ')}). The orbits that are here are fresh.`
   if (flags.starlink === 'empty') {
-    const extra = 'No recent Starlink launch group was available.'
+    const extra = 'No recent satellite train was available.'
     return partial ? `${partial} ${extra}` : extra
   }
   return partial

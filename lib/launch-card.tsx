@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
+import { CUT } from '@/lib/cut-paper'
 import { loadShareFonts } from '@/lib/share-fonts'
 import { formatLaunchWhen } from '@/lib/pro/time'
 
@@ -13,14 +14,14 @@ export async function launchCard(launch: {
   precision: string | null
   statusName?: string | null
 }) {
-  const [logo, fonts] = await Promise.all([
-    readFile(path.join(process.cwd(), 'public/brand/logo-512.png')),
+  const [mark, fonts] = await Promise.all([
+    readFile(path.join(process.cwd(), 'public/brand/wordmark-navy.png')),
     loadShareFonts(),
   ])
-  const src = `data:image/png;base64,${logo.toString('base64')}`
+  const src = `data:image/png;base64,${mark.toString('base64')}`
   const loaded = [
-    fonts.gloock ? { name: 'Gloock', data: fonts.gloock, weight: 400 as const, style: 'normal' as const } : null,
-    fonts.inclusive ? { name: 'Inclusive Sans', data: fonts.inclusive, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.luckiest ? { name: 'Luckiest Guy', data: fonts.luckiest, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.nunito ? { name: 'Nunito', data: fonts.nunito, weight: 400 as const, style: 'normal' as const } : null,
   ].filter((font) => font !== null)
   const when = formatLaunchWhen(launch.net, launch.precision, launch.statusName)
   const image = (
@@ -30,17 +31,17 @@ export async function launchCard(launch: {
         height: '100%',
         display: 'flex',
         alignItems: 'center',
-        background: '#07060f',
-        color: '#f6f3ec',
+        background: CUT.cream,
+        color: CUT.navy,
         padding: '72px',
         gap: '48px',
       }}
     >
-      <img src={src} width={220} height={220} alt="" />
-      <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '760px' }}>
-        <div style={{ display: 'flex', fontSize: 28, color: '#c5d2e2' }}>Liftoff Club</div>
-        <div style={{ display: 'flex', fontFamily: 'Gloock', fontSize: 64, lineHeight: 1.05, marginTop: 16 }}>{launch.name}</div>
-        <div style={{ display: 'flex', fontSize: 32, color: '#c5d2e2', marginTop: 18 }}>{launch.rocketName}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '1040px' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} width={420} height={50} alt="Liftoff Club" />
+        <div style={{ display: 'flex', fontFamily: 'Luckiest Guy', fontSize: 56, lineHeight: 1.05, marginTop: 16 }}>{launch.name}</div>
+        <div style={{ display: 'flex', fontFamily: 'Nunito', fontSize: 32, marginTop: 18 }}>{launch.rocketName}</div>
         <div style={{ display: 'flex', fontSize: 32, marginTop: 12 }}>{when}</div>
       </div>
     </div>

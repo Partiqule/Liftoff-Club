@@ -28,6 +28,7 @@ describe('simple home', () => {
     expect(missionTitle(launch)).toBe('Starlink Group')
     expect(placeLine(launch)).toBe('SLC-40, Cape Canaveral, FL, USA')
     expect(missionTitle({ rocketName: 'Falcon 9', name: 'Falcon 9', missionName: null })).toBeNull()
+    expect(missionTitle({ rocketName: 'Long March 4B', name: 'Long March 4B | Unknown payload', missionName: 'Unknown payload' })).toBeNull()
     expect(placeLine({ padName: '', padLocation: null })).toBe(HOME_COPY.placeMissing)
   })
 

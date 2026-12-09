@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
+import { CUT } from '@/lib/cut-paper'
 import { loadShareFonts } from '@/lib/share-fonts'
 
 export const size = { width: 1200, height: 630 }
@@ -8,14 +9,14 @@ export const contentType = 'image/png'
 export const alt = 'Liftoff Club. Look up together.'
 
 export default async function renderShareImage() {
-  const [logo, fonts] = await Promise.all([
-    readFile(path.join(process.cwd(), 'public/brand/logo-512.png')),
+  const [mark, fonts] = await Promise.all([
+    readFile(path.join(process.cwd(), 'public/brand/wordmark-cream.png')),
     loadShareFonts(),
   ])
-  const src = `data:image/png;base64,${logo.toString('base64')}`
+  const src = `data:image/png;base64,${mark.toString('base64')}`
   const loaded = [
-    fonts.gloock ? { name: 'Gloock', data: fonts.gloock, weight: 400 as const, style: 'normal' as const } : null,
-    fonts.inclusive ? { name: 'Inclusive Sans', data: fonts.inclusive, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.luckiest ? { name: 'Luckiest Guy', data: fonts.luckiest, weight: 400 as const, style: 'normal' as const } : null,
+    fonts.nunito ? { name: 'Nunito', data: fonts.nunito, weight: 400 as const, style: 'normal' as const } : null,
   ].filter((font) => font !== null)
   const image = (
     <div
@@ -24,17 +25,17 @@ export default async function renderShareImage() {
         height: '100%',
         display: 'flex',
         alignItems: 'center',
-        background: '#07060f',
-        color: '#f6f3ec',
+        background: CUT.teal,
+        color: CUT.cream,
         padding: '72px',
         gap: '56px',
       }}
     >
-      <img src={src} width={440} height={440} alt="" />
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', fontFamily: 'Inclusive Sans', fontSize: 32, color: '#c5d2e2' }}>Look up together</div>
-        <div style={{ display: 'flex', fontFamily: 'Gloock', fontSize: 84, lineHeight: 1, marginTop: 12 }}>Liftoff Club</div>
-        <div style={{ display: 'flex', fontFamily: 'Inclusive Sans', fontSize: 28, color: '#c5d2e2', marginTop: 20 }}>Launches and the night sky.</div>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} width={980} height={116} alt="Liftoff Club" />
+        <div style={{ display: 'flex', fontFamily: 'Nunito', fontSize: 36, color: CUT.cream, marginTop: 28 }}>Look up together</div>
+        <div style={{ display: 'flex', fontFamily: 'Nunito', fontSize: 28, color: CUT.cream, marginTop: 12 }}>Launches and the night sky.</div>
       </div>
     </div>
   )

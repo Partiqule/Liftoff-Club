@@ -7,7 +7,7 @@ export function Footer() {
       <div className="wrap">
         <p>
           Launch times from <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>. Orbits from{' '}
-          <a href="https://celestrak.org">CelesTrak</a>. Weather from <a href="https://open-meteo.com">Open-Meteo</a>. Earth picture: NASA Blue Marble, public domain. Times are a family estimate.
+          <a href="https://celestrak.org">CelesTrak</a>. Weather from <a href="https://open-meteo.com">Open-Meteo</a>. Times are a family estimate.
         </p>
         <p>
           <Link href="/glossary">Space words</Link>
@@ -22,6 +22,7 @@ export function Footer() {
           {' · '}
           <Link href="/pro" prefetch={false}>For space teams</Link>
         </p>
+        <p>Type: Luckiest Guy, Titan One, and Nunito. SIL Open Font License.</p>
         <p>{PRO_COPY.footerLine}</p>
       </div>
     </footer>

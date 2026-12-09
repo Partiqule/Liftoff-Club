@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import { Countdown } from '@/components/countdown'
 import { LocationPrompt } from '@/components/location-prompt'
@@ -12,10 +11,9 @@ import { HOME_COPY, missionTitle, placeLine, rocketTitle } from '@/lib/home-copy
 import type { HomeCard } from '@/lib/home-card'
 import { formatLaunchWhen } from '@/lib/pro/time'
 
-export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
+export function NextLaunchCard({ launch, open = false }: { launch: HomeCard | null; open?: boolean }) {
   const { settings } = useClub()
   const zoned = useZonedText()
-  const [open, setOpen] = useState(false)
 
   if (!launch) {
     return (
@@ -46,17 +44,6 @@ export function NextLaunchCard({ launch }: { launch: HomeCard | null }) {
         )}
       </p>
       <Countdown net={launch.net} size="lg" />
-      <p className="next-see">
-        <button
-          className="btn btn-fill"
-          type="button"
-          aria-expanded={open}
-          aria-controls="from-here"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {HOME_COPY.see}
-        </button>
-      </p>
       {open ? (
         <div id="from-here">
           {settings.location ? <VisibilityCard launch={{ ...launch, windowEnd: null }} /> : <LocationPrompt />}

@@ -55,8 +55,8 @@ async function loadTles(): Promise<TleBundle> {
       source: 'live',
       notice:
         starlink.length === 0
-          ? 'No recent Starlink launch group was available. Station times are still here. Pass times are approximate.'
-          : 'Starlink passes use satellites from recent launches only. Times are approximate.',
+          ? 'No recent satellite train was available. Station times are still here. Pass times are approximate.'
+          : 'Satellite trains use recent launches only. Times are approximate.',
     }
     await writeCache(bundle)
     memory = { expires: Date.now() + FRESH_MS, bundle }

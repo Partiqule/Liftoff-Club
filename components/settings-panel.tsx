@@ -102,7 +102,7 @@ export function SettingsPanel() {
             checked={notes.includeSky}
             onChange={(event) => updateSettings({ ...settings, notifications: { ...notes, includeSky: event.target.checked } })}
           />
-          <span>Include space station and Starlink passes</span>
+          <span>Include space station and satellite trains</span>
         </label>
       </section>
 

@@ -2,14 +2,14 @@ import { approximateInclination, groundTrack, launchAzimuthDeg } from '@/lib/mis
 import { homePhase, type HomePhase } from '@/lib/schedule'
 import type { SkyElement, SkyKind } from '@/lib/sky-point'
 
-/** Equirectangular NASA Blue Marble (Visible Earth land, ocean, ice), public domain. */
-export const EARTH_TEXTURE = '/earth/blue-marble.jpg'
-/** Full disk NASA Blue Marble photograph, public domain. Shown until the globe can draw. */
-export const EARTH_STILL = '/earth/blue-marble-still.jpg'
+/** Equirectangular cut paper Earth drawn from public land outlines. */
+export const EARTH_TEXTURE = '/earth/paper-earth.png'
+/** A paper disk of that same drawing, shown until the globe can paint. */
+export const EARTH_STILL = '/earth/paper-earth-still.png'
 
 export const RADAR_COPY = {
   kicker: 'In orbit now',
-  legend: 'Stations, Hubble, bright satellites, and recent Starlink trains.',
+  legend: 'Stations, bright satellites, and new satellite trains.',
   hint: 'Tap a dot to see what it is.',
   gesture: 'Tap to explore',
   engaged: 'Drag to turn. Pinch to zoom.',
@@ -18,12 +18,12 @@ export const RADAR_COPY = {
   liveLabel: 'Earth. Tap to explore. Drag to turn and pinch to zoom.',
   drawing: 'Drawing the Earth.',
   legendStations: 'Stations',
-  legendTrains: 'Starlink trains',
+  legendTrains: 'New satellite trains',
   legendBright: 'Bright satellites',
   legendYou: 'You',
   showAll: 'Show all',
   legendShowingStations: 'Showing stations',
-  legendShowingTrains: 'Showing Starlink trains',
+  legendShowingTrains: 'Showing new satellite trains',
   legendShowingBright: 'Showing bright satellites',
   legendShowingYou: 'Showing you',
   youNote: 'Your town on the Earth.',
@@ -34,7 +34,7 @@ export const RADAR_COPY = {
   loadError: 'Saved orbits did not load. The Earth is still here.',
   altitude: 'Altitude',
   speed: 'Speed',
-  orbit: 'The line is the next orbit.',
+  orbit: 'That dot is the next pass.',
   close: 'Close',
   you: 'You',
   pad: 'Launch pad',

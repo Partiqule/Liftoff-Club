@@ -20,6 +20,11 @@ type StripLaunch = {
   statusName: string
 }
 
+function publicName(name: string): string {
+  const cleaned = name.replace(/\s*\|\s*unknown payload/gi, '').replace(/unknown payload/gi, '').trim()
+  return cleaned || name
+}
+
 export function FlightStrip({
   launch,
   featured = false,
@@ -34,7 +39,7 @@ export function FlightStrip({
         <div className="strip-copy">
           <StatusStamp abbrev={launch.statusAbbrev} name={launch.statusName} />
           {flightKind(launch) ? <p className="kicker">{flightKind(launch)}</p> : null}
-          <h3 className="strip-name">{launch.name}</h3>
+          <h3 className="strip-name">{publicName(launch.name)}</h3>
           <p className="strip-meta">
             {launch.provider.name} · {launch.rocketName}
             <br />

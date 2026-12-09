@@ -1,7 +1,7 @@
-import { nightBounds, tonightStation, plainClock, type Flyover } from '@/lib/flyover'
+import { nightBounds, tonightStation, plainClock, plainDate, type Flyover } from '@/lib/flyover'
 import { rocketTitle } from '@/lib/home-copy'
 import type { HomeCard } from '@/lib/home-card'
-import { daylightPass } from '@/lib/planner'
+import { daylightPass, seeablePass } from '@/lib/planner'
 import { zoneAbbrev } from '@/lib/pro/time'
 import type { Place, SkyPass } from '@/lib/types'
 import { seeLaunch } from '@/lib/visibility'
@@ -13,6 +13,29 @@ export type HomeTonight =
   | { kind: 'station'; flyover: Flyover; line: string }
   | { kind: 'launch'; line: string }
   | { kind: 'none'; line: string }
+
+export type HeroSubject = 'rocket' | 'station' | 'stars'
+
+/** The picture and the sentence are the same subject. */
+export function heroSubject(answer: HomeTonight): HeroSubject {
+  if (answer.kind === 'launch') return 'rocket'
+  if (answer.kind === 'station') return 'station'
+  return 'stars'
+}
+
+export function homePoster(answer: HomeTonight): { title: string; face: string | null } {
+  if (answer.kind === 'station') {
+    const face = answer.flyover.look.split('. ')[0] ?? ''
+    return { title: `Tonight, ${answer.flyover.clock}.`, face: face.endsWith('.') ? face : `${face}.` }
+  }
+  if (answer.kind === 'launch') {
+    const time = answer.line.match(/tonight at ([^.]+)\./)
+    const look = answer.line.match(/Look (\w+)\./)
+    return { title: time ? `Tonight, ${time[1]}.` : 'Tonight.', face: look ? `Look ${look[1]}.` : null }
+  }
+  if (answer.kind === 'none' || answer.kind === 'checking') return { title: answer.kind === 'checking' ? 'Checking the sky.' : answer.line, face: null }
+  return { title: 'Where are you watching from?', face: null }
+}
 
 /** A launch the family might see during this town's night. */
 export function visibleLaunchTonight(launches: HomeCard[], place: Place, now: number): HomeCard | null {
@@ -86,5 +109,24 @@ export function homeTonight(input: {
   const launch = visibleLaunchTonight(input.launches, input.place, input.now)
   if (launch) return { kind: 'launch', line: launchTonightLine(launch, input.place) }
   const bright = input.passes.some((pass) => pass.kind === 'iss' && daylightPass(pass))
+  const next = nextGoodPass(input.passes, input.now, input.place.timezone)
+  if (next) return { kind: 'none', line: `No good pass tonight. Next one: ${next}.` }
   return { kind: 'none', line: bright ? `${NO_GOOD_PASS} ${SKY_TOO_BRIGHT}` : NO_GOOD_PASS }
+}
+
+function nextGoodPass(passes: SkyPass[], now: number, timeZone: string): string | null {
+  const upcoming = passes
+    .filter((pass) => pass.kind === 'iss' && seeablePass(pass) && Date.parse(pass.start) > now)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0]
+  if (!upcoming) return null
+  const when = new Date(upcoming.start)
+  let weekday = ''
+  try {
+    weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long' }).format(when)
+  } catch {
+    weekday = plainDate(upcoming.start, timeZone)
+  }
+  const abbrev = zoneAbbrev(timeZone, when)
+  const zone = abbrev && abbrev !== 'UTC' ? ` ${abbrev}` : ''
+  return `${weekday}, ${plainClock(upcoming.start, timeZone)}${zone}`
 }

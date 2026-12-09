@@ -7,10 +7,10 @@ function read(path: string): string {
 }
 
 describe('source credits', () => {
-  it('keeps CelesTrak and the NASA Blue Marble credit in the family footer', () => {
+  it('keeps the CelesTrak credit in the family footer', () => {
     const footer = read('components/footer.tsx')
     expect(footer).toContain('CelesTrak')
-    expect(footer).toContain('NASA Blue Marble')
+    expect(footer).not.toContain('NASA Blue Marble')
     expect(footer.toLowerCase()).not.toContain('walk')
     expect(read('lib/sky-point.ts')).toContain('CelesTrak')
     expect(read('components/home-globe-fallback.tsx')).not.toContain('NASA Blue Marble')

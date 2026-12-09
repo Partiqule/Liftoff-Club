@@ -440,7 +440,7 @@ function startListening(
 function kindLabel(kind: SkyKind): string {
   if (kind === 'station') return 'Station'
   if (kind === 'hubble') return 'Hubble'
-  if (kind === 'starlink') return 'Starlink'
+  if (kind === 'starlink') return 'Satellite train'
   return 'Bright satellite'
 }
 
