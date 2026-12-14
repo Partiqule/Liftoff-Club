@@ -1358,3 +1358,73 @@ h1.tonight-lead {
   align-items: center;
   min-height: 44px;
 }
+
+.predict-section { margin: 0 0 1.6rem; color: #173f4f; }
+.predict-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.predict-section h2 { margin: 0; color: #173f4f; }
+.predict-kid,
+.predict-more,
+.predict-votes button {
+  min-height: 44px;
+  padding: 0.35rem 0.2rem;
+  background: transparent;
+  color: #173f4f;
+  font-family: var(--font-text);
+  font-weight: 700;
+}
+.predict-kid[aria-pressed="true"],
+.predict-votes button[aria-pressed="true"] {
+  background: var(--mustard);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+.predict-list { display: grid; gap: 0.9rem; margin-top: 0.8rem; }
+.predict-card {
+  padding: 1.05rem 1.1rem 1.15rem;
+  background: #f3e9d2;
+  color: #173f4f;
+}
+.predict-text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #173f4f;
+}
+.predict-sure {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-titan), "Arial Black", sans-serif;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: #173f4f;
+}
+.predict-simple,
+.predict-grade,
+.predict-guess,
+.predict-right,
+.predict-detail p,
+.predict-cal p {
+  margin: 0.45rem 0 0;
+  color: #173f4f;
+  font-family: var(--font-text);
+}
+.predict-grade span { font-weight: 700; }
+.predict-grade span + span { font-weight: 400; margin-left: 0.45rem; }
+.predict-right { font-weight: 700; }
+.predict-votes { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.predict-kicker { font-weight: 700; }
+.predict-rate {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-titan), "Arial Black", sans-serif;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1;
+  color: #173f4f;
+}
+.predict-card h3 { margin: 0; color: #173f4f; }
+.predict-card h3 a { color: #173f4f; }

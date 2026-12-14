@@ -11,9 +11,12 @@ import { LaunchRemind } from '@/components/launch-remind'
 import { ShareLaunch } from '@/components/share-launch'
 import { StatusStamp } from '@/components/status-stamp'
 import { VisibilityCard } from '@/components/visibility-card'
+import { LaunchReviewCard } from '@/components/launch-review'
+import { PredictionsSection } from '@/components/predictions-section'
 import { WatchCard } from '@/components/watch-card'
 import { explainLaunch } from '@/lib/explain'
 import { previewForLaunch, readPreviewFile } from '@/lib/launch-preview'
+import { predictionForLaunch } from '@/lib/prediction-feed'
 import { getLaunch, getLaunches, launchesToPrerender } from '@/lib/launches'
 import { publishedReason } from '@/lib/slip'
 import { spotsForLaunch } from '@/lib/viewing-spots'
@@ -42,12 +45,14 @@ export default async function LaunchPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ watch?: string }>
+  searchParams: Promise<{ watch?: string; predict?: string }>
 }) {
   const { id } = await params
   const query = await searchParams
   const launch = await getLaunch(id)
   if (!launch) notFound()
+  const sample = query.predict === 'graded' || query.predict === 'before' ? query.predict : null
+  const prediction = await predictionForLaunch(launch, sample)
   const preview =
     query.watch === 'fixture'
       ? await readPreviewFile(path.join(process.cwd(), 'tests', 'fixtures', 'watch-preview.json'))
@@ -87,6 +92,8 @@ export default async function LaunchPage({
       <div className="detail-grid">
         <article>
           {preview ? <WatchCard preview={preview} /> : null}
+          {prediction?.review && prediction.predictions.some((item) => item.grade) ? <LaunchReviewCard review={prediction.review} /> : null}
+          {prediction ? <PredictionsSection record={prediction} /> : null}
           <p className="kicker">What this is</p>
           <p className="story when-kid">
             <GlossaryText text={story.kid} />

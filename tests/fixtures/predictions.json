@@ -1,0 +1,153 @@
+[
+  {
+    "schemaVersion": 1,
+    "name": "Paper rocket sample",
+    "vehicle": "Paper rocket",
+    "payload": "Weather satellites",
+    "site": "The coast",
+    "windowMT": "2099-01-01 5:36 PM MT",
+    "status": "upcoming",
+    "predictions": [
+      {
+        "text": "The climb will be bright and steady.",
+        "confidence": 80,
+        "basis": {
+          "simple": "The sky looks open at launch time.",
+          "detailed": "Clouds stay thin and the wind stays gentle through the climb."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null,
+        "category": "ascent",
+        "keyNumbers": [{ "label": "Height", "value": "100", "unit": "km" }],
+        "whatWouldChangeOurMind": {
+          "simple": "Thick clouds would change the call.",
+          "detailed": "A low cloud deck or a strong cross wind would make the climb less sure."
+        }
+      },
+      {
+        "text": "You will see the flame for more than a minute.",
+        "confidence": 70,
+        "basis": {
+          "simple": "The path goes up a long way before the engines stop.",
+          "detailed": "The first burn lasts long enough to stay in view from the coast."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null
+      },
+      {
+        "text": "The landing will be on a ship.",
+        "confidence": 55,
+        "basis": {
+          "simple": "The ship is waiting in calm water.",
+          "detailed": "The booster aims for the ship when the sea stays calm."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Evening paper rocket",
+    "vehicle": "Paper rocket",
+    "payload": "A small satellite",
+    "site": "The coast",
+    "windowMT": "2098-06-02 7:00 PM MT",
+    "status": "flown",
+    "predictions": [
+      {
+        "text": "The climb will be bright and steady.",
+        "confidence": 80,
+        "basis": {
+          "simple": "The sky looks open at launch time.",
+          "detailed": "Clouds stay thin and the wind stays gentle through the climb."
+        },
+        "outcome": "The climb was bright and steady.",
+        "grade": "hit",
+        "note": {
+          "simple": "It matched the call.",
+          "detailed": "The path stayed bright from liftoff until the engines stopped."
+        }
+      },
+      {
+        "text": "You will see the flame for more than a minute.",
+        "confidence": 80,
+        "basis": {
+          "simple": "The path goes up a long way before the engines stop.",
+          "detailed": "The first burn lasts long enough to stay in view from the coast."
+        },
+        "outcome": "The flame faded sooner than we said.",
+        "grade": "miss",
+        "note": {
+          "simple": "It left view early.",
+          "detailed": "The first burn ended sooner, so the flame was gone before a full minute."
+        }
+      },
+      {
+        "text": "The landing will be on a ship.",
+        "confidence": 60,
+        "basis": {
+          "simple": "The ship is waiting in calm water.",
+          "detailed": "The booster aims for the ship when the sea stays calm."
+        },
+        "outcome": "The booster landed, but not on the ship.",
+        "grade": "partial",
+        "note": {
+          "simple": "The landing happened. The place was different.",
+          "detailed": "The booster came back, but it used the ground pad instead of the ship."
+        },
+        "category": "landing"
+      },
+      {
+        "text": "The clock will stay on time.",
+        "confidence": 90,
+        "basis": {
+          "simple": "The countdown has been steady.",
+          "detailed": "No hold is posted and the window is still the one on the clock."
+        },
+        "outcome": "Liftoff was inside the window.",
+        "grade": "hit",
+        "note": {
+          "simple": "The clock held.",
+          "detailed": "Liftoff stayed inside the posted window."
+        }
+      },
+      {
+        "text": "The booster will fly again soon.",
+        "confidence": 50,
+        "category": "reentry",
+        "basis": {
+          "simple": "A used booster often flies again.",
+          "detailed": "Reuse depends on a clean return and a public plan for the next flight."
+        },
+        "outcome": null,
+        "grade": "incomplete",
+        "note": {
+          "simple": "No public note said whether it would fly again.",
+          "detailed": "The flight report never published a reuse plan, so this call stays unchecked."
+        }
+      }
+    ],
+    "review": {
+      "summary": {
+        "simple": "The rocket climbed well. The landing place was a surprise.",
+        "detailed": "The bright climb matched the call. The flame faded early. The booster came back to the ground instead of the ship."
+      },
+      "timeline": [
+        { "time": "Liftoff", "text": "The climb was bright and steady." },
+        { "time": "1 min later", "text": "The flame faded sooner than we said." },
+        { "time": "Landing", "text": "The booster came back to the ground." }
+      ],
+      "highlights": ["The clock held.", "The climb stayed bright."],
+      "surprises": ["The flame left view early.", "The landing place was the ground, not the ship."],
+      "telemetryCheck": {
+        "simple": "The public numbers match the story.",
+        "detailed": "Speed and height from the public feed agree with the bright climb and the early end of the burn."
+      },
+      "sources": ["https://example.com/launch-notes"]
+    }
+  }
+]

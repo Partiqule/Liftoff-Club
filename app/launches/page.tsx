@@ -44,6 +44,9 @@ export default async function LaunchesPage({
     <main id="content" className="wrap page">
       <h1>Launches</h1>
       <p className="lede">{ahead.length > 0 ? launchesIntro(ahead.length) : 'Launches coming up.'}</p>
+      <p className="note">
+        <Link href="/track-record">Track record</Link>
+      </p>
       {board.stale ? <p className="note">These times were saved earlier.</p> : null}
       <nav className="filters" aria-label="Filter launches">
         <Link href="/launches" aria-current={!who && !when ? 'page' : undefined}>
