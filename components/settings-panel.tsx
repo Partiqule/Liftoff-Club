@@ -44,7 +44,7 @@ export function SettingsPanel() {
 
       <section>
         <h2>Kids mode</h2>
-        <p className="lede">Plain words for kids. Turn it off for more detail.</p>
+        <p className="lede">Plain words for kids, including the prediction questions. Turn it off for more detail.</p>
         <button
           className="switch"
           type="button"

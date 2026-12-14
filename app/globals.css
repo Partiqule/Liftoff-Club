@@ -1400,12 +1400,61 @@ h1.tonight-lead {
   color: #173f4f;
 }
 .predict-sure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
   margin: 0.35rem 0 0;
   font-family: var(--font-titan), "Arial Black", sans-serif;
-  font-size: 1.8rem;
-  line-height: 1.1;
+  font-size: 2.4rem;
+  line-height: 1;
   color: #173f4f;
 }
+.predict-sure-word {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.predict-line { margin: 0; color: #173f4f; font-family: var(--font-text); }
+.predict-rules {
+  margin: 1.4rem 0 0;
+  color: #173f4f;
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+}
+.kid-deck { color: #173f4f; min-height: 70vh; }
+.kid-count { margin: 0; font-family: var(--font-text); font-weight: 700; }
+.kid-question {
+  margin: 0.6rem 0 1rem;
+  color: #173f4f;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.kid-choice { display: grid; gap: 0.4rem; }
+.kid-yes,
+.kid-no {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  box-shadow: none;
+  color: #173f4f;
+  font-family: var(--font-titan), "Arial Black", sans-serif;
+  font-size: 1.7rem;
+}
+.kid-yes { background: var(--action); border-radius: 999px; }
+.kid-no { background: transparent; }
+.kid-result {
+  margin: 0 0 0.6rem;
+  color: #173f4f;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.kid-swipe { margin: 1rem 0 0; color: #173f4f; font-size: 0.95rem; }
 .predict-simple,
 .predict-grade,
 .predict-guess,

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { listStoredPredictions } from '@/lib/prediction-store'
-import { parsePredictionLaunch, predictionMatchesLaunch, storePrediction, type StoredPrediction } from '@/lib/prediction-model'
+import { isScoredGrade, parsePredictionLaunch, predictionMatchesLaunch, scoreCount, storePrediction, type StoredPrediction } from '@/lib/prediction-model'
 
 export async function readPredictionFixture(): Promise<StoredPrediction[]> {
   try {
@@ -17,6 +17,32 @@ export async function readPredictionFixture(): Promise<StoredPrediction[]> {
   } catch {
     return []
   }
+}
+
+/** Extra past flights so the calibration block can be shown. Same claims, not a second story. */
+export function ensureCalibrationSample(rows: StoredPrediction[]): StoredPrediction[] {
+  const source = rows.find((row) => row.predictions.some((item) => isScoredGrade(item.grade)))
+  if (!source) return rows
+  const scored = source.predictions.filter((item) => isScoredGrade(item.grade))
+  const extras = [
+    { name: 'Morning paper rocket', windowMT: '2026-11-18 6:10 AM MT' },
+    { name: 'Dawn paper rocket', windowMT: '2026-11-04 6:10 AM MT' },
+  ].map((extra) =>
+    storePrediction({
+      schemaVersion: source.schemaVersion,
+      name: extra.name,
+      vehicle: source.vehicle,
+      payload: source.payload,
+      site: source.site,
+      windowMT: extra.windowMT,
+      status: source.status,
+      predictions: scored,
+      review: source.review,
+    }),
+  )
+  const next = [...rows, ...extras]
+  const graded = scoreCount(next.flatMap((row) => row.predictions.map((item) => item.grade))).graded
+  return graded >= 10 ? next : rows
 }
 
 export async function predictionForLaunch(

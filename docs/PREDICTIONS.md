@@ -55,6 +55,7 @@ Optional keys, sent only when you have them:
 - `category`: one of `ascent`, `staging`, `landing`, `orbit`, `weather`, `reentry`, `payload`
 - `keyNumbers`: a list of `{ "label", "value", "unit" }`
 - `whatWouldChangeOurMind`: `{ "simple", "detailed" }`
+- `kid`: `{ "question", "why", "watchFor" }`. The question is yes or no. If `kid` is missing, the site uses the claim as the question.
 - `review`: the morning after writeup, with `summary`, `timeline`, `highlights`, `surprises`, `telemetryCheck`, and `sources`
 
 Any other key is rejected. Text is stored and shown as plain text.
@@ -69,16 +70,21 @@ curl -sS -X POST https://liftoffclub.app/api/predictions \
     "vehicle": "Paper rocket",
     "payload": "Weather satellites",
     "site": "The coast",
-    "windowMT": "2099-01-01 5:36 PM MT",
+    "windowMT": "2026-12-17 5:36 PM MT",
     "status": "upcoming",
     "predictions": [
       {
-        "text": "The climb will be bright and steady.",
-        "confidence": 80,
-        "category": "ascent",
+        "text": "The tower catches the booster on the first try.",
+        "confidence": 70,
+        "category": "landing",
         "basis": {
-          "simple": "The sky looks open at launch time.",
-          "detailed": "Clouds stay thin and the wind stays gentle through the climb."
+          "simple": "The booster has to cancel its whole fall with a landing burn, firing its engines downward until it hovers between the tower arms at almost zero speed.",
+          "detailed": "The landing burn has to kill the downward speed before the arms can close."
+        },
+        "kid": {
+          "question": "Will the tower catch the rocket?",
+          "why": "The booster has to slow all the way down and hover between the arms.",
+          "watchFor": "A bright flame pointing down, then a hover by the tower."
         },
         "keyNumbers": [{ "label": "Height", "value": "100", "unit": "km" }],
         "whatWouldChangeOurMind": {

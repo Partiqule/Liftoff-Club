@@ -92,7 +92,9 @@ export default async function LaunchPage({
       <div className="detail-grid">
         <article>
           {preview ? <WatchCard preview={preview} /> : null}
-          {prediction?.review && prediction.predictions.some((item) => item.grade) ? <LaunchReviewCard review={prediction.review} /> : null}
+          {prediction && prediction.predictions.some((item) => item.grade) ? (
+            <LaunchReviewCard review={prediction.review} predictions={prediction.predictions} />
+          ) : null}
           {prediction ? <PredictionsSection record={prediction} /> : null}
           <p className="kicker">What this is</p>
           <p className="story when-kid">

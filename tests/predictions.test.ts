@@ -6,12 +6,18 @@ import {
   PREDICTION_CATEGORIES,
   PREDICT_COPY,
   SCHEMA_VERSION,
-  calibrationLine,
   calibrationRows,
+  cameTrueLine,
   gradePoints,
   guessWasRight,
   hitRate,
+  kidQuestion,
+  kidResultLine,
+  outOfTen,
   parsePredictionLaunch,
+  partlyRightLine,
+  scienceBotLine,
+  showCalibration,
   storePrediction,
   type PredictionLaunch,
   type StoredPrediction,
@@ -126,7 +132,11 @@ describe('prediction schema', () => {
     expect(parsePredictionLaunch(launch({ review: { summary: { simple: 'Hi', detailed: 'Hello' } } }))).toBeNull()
     const fixture = JSON.parse(read('tests/fixtures/predictions.json')) as unknown[]
     expect(fixture.map((row) => parsePredictionLaunch(row)?.name)).toEqual(['Paper rocket sample', 'Evening paper rocket'])
-    expect(parsePredictionLaunch(fixture[1])?.review?.summary.simple).toMatch(/climbed well/)
+    expect(parsePredictionLaunch(fixture[1])?.review?.summary.simple).toMatch(/stages split on time/)
+    expect(parsePredictionLaunch(fixture[0])?.predictions[0]?.kid?.question).toBe('Will the tower catch the rocket?')
+    expect(parsePredictionLaunch(fixture[0])?.windowMT).not.toMatch(/209[89]/)
+    expect(parsePredictionLaunch(launch({ predictions: [item({ kid: { question: 'Will it fly?', why: 'The sky is clear.', watchFor: 'A bright flame.', extra: true } }), item(), item()] }))).toBeNull()
+    expect(kidQuestion({ ...item(), kid: undefined } as never)).toBe('The climb will be bright and steady.')
   })
 })
 
@@ -148,12 +158,24 @@ describe('prediction grading', () => {
     ])
     expect(rows.find((row) => row.bucket === 80)).toEqual({ bucket: 80, graded: 2, points: 1 })
     expect(rows.some((row) => row.bucket === 90)).toBe(false)
-    expect(calibrationLine({ bucket: 80, graded: 2, points: 1 })).toBe('When we were 80% sure, 1 of 2 came true.')
+    expect(PREDICT_COPY.calibrationLine).toBe('When we say 80%, it should come true about 8 times out of 10.')
     expect(guessWasRight('hit', 'yes')).toBe(true)
     expect(guessWasRight('miss', 'no')).toBe(true)
     expect(guessWasRight('partial', 'yes')).toBe(false)
     expect(guessWasRight('hit', null)).toBe(false)
     expect(guessWasRight('incomplete', 'yes')).toBe(false)
+    expect(outOfTen(70)).toBe(7)
+    expect(outOfTen(85)).toBe(9)
+    expect(scienceBotLine(70)).toBe('Our science bot says 7 out of 10 yes.')
+    expect(scienceBotLine(70)).not.toMatch(/%/)
+    expect(kidResultLine('hit', 'yes')).toBe('You said yes. It happened!')
+    expect(kidResultLine('miss', 'no')).toBe('You said no. Good call, it missed.')
+    expect(cameTrueLine(3, 4)).toBe('3 of 4 came true.')
+    expect(cameTrueLine(5, 8)).toBe('5 of 8 came true.')
+    expect(partlyRightLine(1)).toBe('plus 1 partly right')
+    expect(partlyRightLine(0)).toBeNull()
+    expect(showCalibration(9)).toBe(false)
+    expect(showCalibration(10)).toBe(true)
     const checked = parsePredictionLaunch(
       launch({
         predictions: [

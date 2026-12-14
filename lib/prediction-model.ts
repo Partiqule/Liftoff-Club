@@ -11,6 +11,8 @@ export type PredictionNote = { simple: string; detailed: string }
 
 export type KeyNumber = { label: string; value: string; unit: string }
 
+export type KidPrediction = { question: string; why: string; watchFor: string }
+
 export type PredictionItem = {
   text: string
   confidence: number
@@ -21,6 +23,7 @@ export type PredictionItem = {
   category?: PredictionCategory
   keyNumbers?: KeyNumber[]
   whatWouldChangeOurMind?: PredictionBasis
+  kid?: KidPrediction
 }
 
 export type LaunchReview = {
@@ -52,31 +55,32 @@ export type StoredPrediction = PredictionLaunch & {
 
 export const PREDICT_COPY = {
   title: 'Predictions',
-  kid: 'Kid version',
   more: 'More detail',
-  yes: 'I think yes',
-  no: 'I think no',
-  right: 'You guessed right!',
-  saidYes: 'You said yes',
-  saidNo: 'You said no',
+  yes: 'Yes',
+  no: 'No',
+  sure: 'sure',
   hit: 'Hit',
   partial: 'Partial',
   miss: 'Miss',
   notEnough: 'Not enough data',
-  unchecked: 'Predictions we could not check are not counted.',
+  rules: 'Partly right counts as half. Predictions we could not check are not counted.',
   track: 'Track record',
-  half: 'A partial counts as half a hit.',
   none: 'No graded predictions yet.',
   past: 'Past launches',
   review: 'Launch review',
   changeMind: 'What would change our mind',
   numbers: 'Key numbers',
+  watchFor: 'Watch for:',
+  calibration: 'Calibration',
+  calibrationLine: 'When we say 80%, it should come true about 8 times out of 10.',
+  swipe: 'Swipe for the next question',
 } as const
 
 const LAUNCH_REQUIRED = ['schemaVersion', 'name', 'vehicle', 'payload', 'site', 'windowMT', 'status', 'predictions'] as const
 const LAUNCH_OPTIONAL = ['review'] as const
 const ITEM_REQUIRED = ['text', 'confidence', 'basis', 'outcome', 'grade', 'note'] as const
-const ITEM_OPTIONAL = ['category', 'keyNumbers', 'whatWouldChangeOurMind'] as const
+const ITEM_OPTIONAL = ['category', 'keyNumbers', 'whatWouldChangeOurMind', 'kid'] as const
+const KID_KEYS = ['question', 'why', 'watchFor'] as const
 const PAIR_KEYS = ['simple', 'detailed'] as const
 const REVIEW_KEYS = ['summary', 'timeline', 'highlights', 'surprises', 'telemetryCheck', 'sources'] as const
 const BEAT_KEYS = ['time', 'text'] as const
@@ -85,8 +89,53 @@ const MAX_SHORT = 280
 const MAX_LONG = 1200
 const DATE_IN_WINDOW = /\d{4}-\d{2}-\d{2}/
 
-export function sureLine(confidence: number): string {
-  return `${Math.round(confidence)}% sure`
+export const CALIBRATION_MIN = 10
+
+export function outOfTen(confidence: number): number {
+  return Math.min(10, Math.max(0, Math.round(confidence / 10)))
+}
+
+export function scienceBotLine(confidence: number): string {
+  return `Our science bot says ${outOfTen(confidence)} out of 10 yes.`
+}
+
+export function kidQuestion(item: PredictionItem): string {
+  return item.kid?.question ?? item.text
+}
+
+export function kidResultLine(grade: PredictionGrade | null, guess: KidGuess | null): string | null {
+  if (!guess || !grade) return null
+  if (grade === 'hit' && guess === 'yes') return 'You said yes. It happened!'
+  if (grade === 'hit') return 'You said no. It happened!'
+  if (grade === 'miss' && guess === 'no') return 'You said no. Good call, it missed.'
+  if (grade === 'miss') return 'You said yes. It missed.'
+  if (grade === 'partial' && guess === 'yes') return 'You said yes. It partly happened.'
+  if (grade === 'partial') return 'You said no. It partly happened.'
+  if (grade === 'incomplete') return 'Not enough data to check this one.'
+  return null
+}
+
+export type ScoreCount = { hits: number; partials: number; misses: number; incomplete: number; graded: number }
+
+export function scoreCount(grades: Array<PredictionGrade | null>): ScoreCount {
+  const hits = grades.filter((grade) => grade === 'hit').length
+  const partials = grades.filter((grade) => grade === 'partial').length
+  const misses = grades.filter((grade) => grade === 'miss').length
+  const incomplete = grades.filter((grade) => grade === 'incomplete').length
+  return { hits, partials, misses, incomplete, graded: hits + partials + misses }
+}
+
+export function cameTrueLine(hits: number, graded: number): string {
+  return `${hits} of ${graded} came true.`
+}
+
+export function partlyRightLine(partials: number): string | null {
+  if (partials < 1) return null
+  return partials === 1 ? 'plus 1 partly right' : `plus ${partials} partly right`
+}
+
+export function showCalibration(graded: number): boolean {
+  return graded >= CALIBRATION_MIN
 }
 
 export type ScoredGrade = Exclude<PredictionGrade, 'incomplete'>
@@ -354,6 +403,15 @@ function parseItem(value: unknown): PredictionItem | null {
     const mind = pair(row.whatWouldChangeOurMind)
     if (!mind) return null
     item.whatWouldChangeOurMind = mind
+  }
+  if ('kid' in row) {
+    const kidRow = plainObject(row.kid)
+    if (!kidRow || !exactKeys(kidRow, KID_KEYS)) return null
+    const question = shortText(kidRow.question)
+    const why = shortText(kidRow.why, MAX_LONG)
+    const watchFor = shortText(kidRow.watchFor)
+    if (!question || !why || !watchFor) return null
+    item.kid = { question, why, watchFor }
   }
   return item
 }
