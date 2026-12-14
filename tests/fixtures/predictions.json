@@ -1,0 +1,193 @@
+[
+  {
+    "schemaVersion": 1,
+    "name": "Paper rocket sample",
+    "vehicle": "Paper rocket",
+    "payload": "A test satellite",
+    "site": "The coast",
+    "windowMT": "2026-12-17 5:36 PM MT",
+    "status": "upcoming",
+    "predictions": [
+      {
+        "text": "The tower catches the booster on the first try.",
+        "confidence": 70,
+        "category": "landing",
+        "basis": {
+          "simple": "The booster has to cancel its whole fall with a landing burn, firing its engines downward until it hovers between the tower arms at almost zero speed.",
+          "detailed": "The landing burn has to kill the downward speed before the arms can close. A hover between the arms is the catch."
+        },
+        "kid": {
+          "question": "Will the tower catch the rocket?",
+          "why": "The booster has to slow all the way down and hover between the arms.",
+          "watchFor": "A bright flame pointing down, then a hover by the tower."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null
+      },
+      {
+        "text": "The stages split about 2 minutes 40 seconds after liftoff.",
+        "confidence": 85,
+        "category": "staging",
+        "basis": {
+          "simple": "Staging happens once the booster has burned most of its fuel, and dropping that empty weight lets the upper stage speed up much faster.",
+          "detailed": "Most of the fuel is gone by then, so the empty booster can drop away and the upper stage can speed up."
+        },
+        "kid": {
+          "question": "Will the two stages split?",
+          "why": "The booster drops its empty weight so the top part can speed up.",
+          "watchFor": "A small flash, then two pieces in the sky."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null
+      },
+      {
+        "text": "The landing burn lights up the sky.",
+        "confidence": 60,
+        "category": "landing",
+        "basis": {
+          "simple": "The engines fire downward so the booster can stop.",
+          "detailed": "That downward flame is the landing burn, and it is bright enough to see if the sky is clear."
+        },
+        "kid": {
+          "question": "Will you see the landing flame?",
+          "why": "The engines fire downward so the booster can stop.",
+          "watchFor": "A new bright flame near the ground."
+        },
+        "outcome": null,
+        "grade": null,
+        "note": null
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Evening paper rocket",
+    "vehicle": "Paper rocket",
+    "payload": "A test satellite",
+    "site": "The coast",
+    "windowMT": "2026-12-02 7:04 PM MT",
+    "status": "flown",
+    "predictions": [
+      {
+        "text": "The stages split about 2 minutes 40 seconds after liftoff.",
+        "confidence": 85,
+        "category": "staging",
+        "basis": {
+          "simple": "Staging happens once the booster has burned most of its fuel, and dropping that empty weight lets the upper stage speed up much faster.",
+          "detailed": "Most of the fuel is gone by then, so the empty booster can drop away and the upper stage can speed up."
+        },
+        "kid": {
+          "question": "Will the two stages split?",
+          "why": "The booster drops its empty weight so the top part can speed up.",
+          "watchFor": "A small flash, then two pieces in the sky."
+        },
+        "outcome": "The stages split at 2:41.",
+        "grade": "hit",
+        "note": {
+          "simple": "The stages split at 2:41.",
+          "detailed": "The split came one second after the 2 minute 40 second call."
+        }
+      },
+      {
+        "text": "The tower catches the booster on the first try.",
+        "confidence": 70,
+        "category": "landing",
+        "basis": {
+          "simple": "The booster has to cancel its whole fall with a landing burn, firing its engines downward until it hovers between the tower arms at almost zero speed.",
+          "detailed": "The landing burn has to kill the downward speed before the arms can close."
+        },
+        "kid": {
+          "question": "Will the tower catch the rocket?",
+          "why": "The booster has to slow all the way down and hover between the arms.",
+          "watchFor": "A bright flame pointing down, then a hover by the tower."
+        },
+        "outcome": "The booster came down beside the tower.",
+        "grade": "miss",
+        "note": {
+          "simple": "The booster came down beside the tower.",
+          "detailed": "The hover missed the arms, so the booster landed beside the tower."
+        }
+      },
+      {
+        "text": "The landing burn lights up the sky.",
+        "confidence": 60,
+        "category": "landing",
+        "basis": {
+          "simple": "The engines fire downward so the booster can stop.",
+          "detailed": "That downward flame is the landing burn, and it is bright enough to see if the sky is clear."
+        },
+        "kid": {
+          "question": "Will you see the landing flame?",
+          "why": "The engines fire downward so the booster can stop.",
+          "watchFor": "A new bright flame near the ground."
+        },
+        "outcome": "The landing flame was bright.",
+        "grade": "hit",
+        "note": {
+          "simple": "The landing flame was bright.",
+          "detailed": "The downward burn was easy to see from the coast."
+        }
+      },
+      {
+        "text": "Liftoff stays inside the window.",
+        "confidence": 90,
+        "category": "ascent",
+        "basis": {
+          "simple": "The countdown has been steady.",
+          "detailed": "No hold is posted, so liftoff should stay inside the window."
+        },
+        "kid": {
+          "question": "Will it lift off on time?",
+          "why": "The countdown has been steady.",
+          "watchFor": "The flame at the posted minute."
+        },
+        "outcome": "Liftoff was at 7:04 PM.",
+        "grade": "hit",
+        "note": {
+          "simple": "Liftoff was at 7:04 PM.",
+          "detailed": "The clock held, and liftoff matched the posted minute."
+        }
+      },
+      {
+        "text": "The booster will fly again soon.",
+        "confidence": 50,
+        "category": "reentry",
+        "basis": {
+          "simple": "A used booster often flies again.",
+          "detailed": "Reuse depends on a clean return and a public plan for the next flight."
+        },
+        "kid": {
+          "question": "Will this booster fly again soon?",
+          "why": "A used booster often flies again.",
+          "watchFor": "A public plan for the next flight."
+        },
+        "outcome": null,
+        "grade": "incomplete",
+        "note": {
+          "simple": "No public note said whether it would fly again.",
+          "detailed": "The flight report never published a reuse plan, so this call stays unchecked."
+        }
+      }
+    ],
+    "review": {
+      "summary": {
+        "simple": "The stages split on time, and the booster came down beside the tower.",
+        "detailed": "The split matched the call. The landing burn was bright. The catch missed the arms."
+      },
+      "timeline": [
+        { "time": "Liftoff", "text": "The flame started at 7:04 PM." },
+        { "time": "2:41", "text": "The stages split." },
+        { "time": "Landing", "text": "The booster came down beside the tower." }
+      ],
+      "highlights": ["The stages split at 2:41."],
+      "surprises": ["The catch missed the arms."],
+      "telemetryCheck": {
+        "simple": "The public times match the story.",
+        "detailed": "The split time and the liftoff minute agree with the public feed."
+      },
+      "sources": ["https://example.com/launch-notes"]
+    }
+  }
+]

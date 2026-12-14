@@ -5,6 +5,7 @@ import { luckiest, nunito, titan } from './fonts'
 import { PaperTone } from '@/components/paper-tone'
 import { ClubAnalytics } from '@/components/analytics'
 import { ClubProvider } from '@/components/club-provider'
+import { AlertSheet } from '@/components/alert-sheet'
 import { Header } from '@/components/header'
 import { NativeBridge } from '@/components/native-bridge'
 import { RememberSchedule } from '@/components/remember-schedule'
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <RememberSchedule schedule={schedule} />
           <Header />
           {children}
+          <AlertSheet />
           <ClubAnalytics />
         </ClubProvider>
       </body>

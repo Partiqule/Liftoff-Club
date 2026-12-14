@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import path from 'node:path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { GlossaryText } from '@/components/glossary-text'
@@ -10,7 +11,12 @@ import { LaunchRemind } from '@/components/launch-remind'
 import { ShareLaunch } from '@/components/share-launch'
 import { StatusStamp } from '@/components/status-stamp'
 import { VisibilityCard } from '@/components/visibility-card'
+import { LaunchReviewCard } from '@/components/launch-review'
+import { PredictionsSection } from '@/components/predictions-section'
+import { WatchCard } from '@/components/watch-card'
 import { explainLaunch } from '@/lib/explain'
+import { previewForLaunch, readPreviewFile } from '@/lib/launch-preview'
+import { predictionForLaunch } from '@/lib/prediction-feed'
 import { getLaunch, getLaunches, launchesToPrerender } from '@/lib/launches'
 import { publishedReason } from '@/lib/slip'
 import { spotsForLaunch } from '@/lib/viewing-spots'
@@ -34,10 +40,23 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 }
 
-export default async function LaunchPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function LaunchPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>
+  searchParams: Promise<{ watch?: string; predict?: string }>
+}) {
   const { id } = await params
+  const query = await searchParams
   const launch = await getLaunch(id)
   if (!launch) notFound()
+  const sample = query.predict === 'graded' || query.predict === 'before' ? query.predict : null
+  const prediction = await predictionForLaunch(launch, sample)
+  const preview =
+    query.watch === 'fixture'
+      ? await readPreviewFile(path.join(process.cwd(), 'tests', 'fixtures', 'watch-preview.json'))
+      : await previewForLaunch(launch)
   const story = await explainLaunch(launch)
   const loose = /day|month|year|quarter|week/i.test(launch.precision ?? '')
   const reason = publishedReason(launch)
@@ -72,6 +91,11 @@ export default async function LaunchPage({ params }: { params: Promise<{ id: str
       </div>
       <div className="detail-grid">
         <article>
+          {preview ? <WatchCard preview={preview} /> : null}
+          {prediction && prediction.predictions.some((item) => item.grade) ? (
+            <LaunchReviewCard review={prediction.review} predictions={prediction.predictions} />
+          ) : null}
+          {prediction ? <PredictionsSection record={prediction} /> : null}
           <p className="kicker">What this is</p>
           <p className="story when-kid">
             <GlossaryText text={story.kid} />

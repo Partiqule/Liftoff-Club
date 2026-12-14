@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FlightStrip } from '@/components/flight-strip'
-import { SourceNote } from '@/components/source-note'
-import { isLocalSite, siteUrl } from '@/lib/site'
+import { siteUrl } from '@/lib/site'
 import { webcalFeedUrl } from '@/lib/calendar'
 import { boardSlice } from '@/lib/board-window'
 import { getLaunches } from '@/lib/launches'
+import { launchesIntro } from '@/lib/launches-intro'
 import { filterLaunches, isStillAhead } from '@/lib/schedule'
 
 export const metadata: Metadata = {
@@ -38,14 +38,16 @@ export default async function LaunchesPage({
   const shown = boardSlice(ahead, offset)
   const filter = { who, when }
   const base = siteUrl()
-  const local = isLocalSite(base)
   const webcal = webcalFeedUrl(base)
   const httpsFeed = `${base}/calendar/feed.ics`
   return (
     <main id="content" className="wrap page">
       <h1>Launches</h1>
-      <p className="lede">Every launch coming up.</p>
-      <SourceNote board={board} />
+      <p className="lede">{ahead.length > 0 ? launchesIntro(ahead.length) : 'Launches coming up.'}</p>
+      <p className="note">
+        <Link href="/track-record">Track record</Link>
+      </p>
+      {board.stale ? <p className="note">These times were saved earlier.</p> : null}
       <nav className="filters" aria-label="Filter launches">
         <Link href="/launches" aria-current={!who && !when ? 'page' : undefined}>
           All
@@ -91,10 +93,9 @@ export default async function LaunchesPage({
           <h2>Calendar</h2>
         </div>
         <p className="lede">Add the launches to your calendar. If a launch moves, the event moves with it.</p>
-        {local ? <p className="note">This copy is running on your computer, so a phone cannot subscribe yet. You can still download any single launch.</p> : null}
         <div className="tickets">
           <a className="ticket" href={httpsFeed}>
-            Download feed
+            Download calendar
           </a>
           <a className="ticket" href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`}>
             Google subscribe
