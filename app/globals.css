@@ -1269,3 +1269,92 @@ h1.tonight-lead {
   font-size: 1.35rem;
   color: var(--ink);
 }
+
+.alert-status {
+  color: #173f4f;
+  font-family: var(--font-text);
+  font-weight: 700;
+}
+.alert-sheet {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.25rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom));
+  background: #f3e9d2;
+  color: #173f4f;
+}
+.alert-sheet h2 {
+  margin: 0 0 0.7rem;
+  color: #173f4f;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5.2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.alert-sheet-steps {
+  margin: 0 0 0.9rem;
+  color: #173f4f;
+  font-family: var(--font-text);
+  font-weight: 700;
+}
+.alert-sheet .btn-fill {
+  width: 100%;
+  min-height: 48px;
+  color: #173f4f;
+}
+.alert-sheet-later {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.2rem;
+  color: #173f4f;
+  font-family: var(--font-text);
+}
+
+.watch-card {
+  margin: 0 0 1.6rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: #f3e9d2;
+  color: #173f4f;
+}
+.watch-card h2,
+.watch-headline,
+.watch-beats p,
+.watch-why,
+.watch-fun,
+.watch-sources {
+  color: #173f4f;
+}
+.watch-card h2 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+.watch-headline {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+.watch-beats p { margin: 0 0 0.85rem; }
+.watch-time {
+  display: block;
+  margin-bottom: 0.12rem;
+  font-weight: 700;
+}
+.watch-why,
+.watch-fun { margin: 0.35rem 0 0; }
+.watch-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.watch-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

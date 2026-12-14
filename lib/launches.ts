@@ -5,6 +5,7 @@ import path from 'node:path'
 import { cache } from 'react'
 import { resolveCompany } from '@/lib/companies'
 import { upcomingPageUrl } from '@/lib/launch-query'
+import { launchesIntro } from '@/lib/launches-intro'
 import { normalizeLaunch, normalizeLaunches } from '@/lib/normalize'
 import { recordNetSlips } from '@/lib/pro/net-slip-store'
 import { recordSlips } from '@/lib/slip-store'
@@ -110,7 +111,7 @@ async function loadBoard(): Promise<LaunchBoard> {
         ...cached,
         source: 'cache',
         stale: age > FRESH_MS,
-        notice: `The live feed is resting (${message}). Showing the board saved ${new Date(cached.fetchedAt).toUTCString()}.`,
+        notice: 'These times were saved earlier.',
       }
       memory = { expires: Date.now() + (rateLimited(message) ? RATE_LIMIT_BACKOFF_MS : FRESH_MS), board }
       return board
@@ -188,14 +189,13 @@ async function fetchLive(): Promise<LaunchBoard> {
   })
   if (launches.length === 0) throw new Error('Launch Library returned an empty board')
   const short = stoppedEarly || (total != null && upcoming < total)
+  const shown = launches.filter((launch) => !launch.historical).length
   return {
     launches,
     fetchedAt: new Date().toISOString(),
     source: 'live',
     stale: false,
-    notice: short
-      ? `The public list names ${total ?? 'more'} upcoming launches. This copy has ${upcoming} of them because the feed stopped early.`
-      : null,
+    notice: short ? launchesIntro(shown) : null,
     total: total ?? upcoming,
   }
 }
@@ -247,7 +247,7 @@ async function readFallback(reason: string): Promise<LaunchBoard> {
       fetchedAt: new Date().toISOString(),
       source: 'fallback',
       stale: true,
-      notice: `The launch feed is down (${reason}) and there is no saved board either.`,
+      notice: 'No launches posted yet.',
       total: 0,
     }
   }
@@ -256,7 +256,7 @@ async function readFallback(reason: string): Promise<LaunchBoard> {
     ...board,
     source: 'fallback',
     stale: !Number.isFinite(age) || age > STALE_OK_MS,
-    notice: `Showing a saved copy of the board from ${new Date(board.fetchedAt).toUTCString()}. The live feed is resting: ${reason}.`,
+    notice: 'These times were saved earlier.',
   }
 }
 

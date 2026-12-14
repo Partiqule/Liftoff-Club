@@ -1,13 +1,43 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { LocationEditor } from '@/components/location-editor'
-import { PhoneAlerts } from '@/components/phone-alerts'
+import { PhoneAlerts, subscribeWebAlerts } from '@/components/phone-alerts'
+import { askNativeAlerts, nativeAlertsGranted } from '@/components/native-bridge'
 import { useClub } from '@/components/club-provider'
+import { useAlertZone } from '@/components/use-zone'
+import { ALERTS_ON, ALERT_ASK_BUTTON } from '@/lib/alert-ask'
 import { defaultSettings } from '@/lib/settings'
 
 export function SettingsPanel() {
   const { settings, updateSettings, notifyPermission, enableNotifications } = useClub()
+  const timezone = useAlertZone()
   const notes = settings.notifications
+  const [nativeOn, setNativeOn] = useState(false)
+
+  useEffect(() => {
+    void nativeAlertsGranted().then(setNativeOn)
+  }, [])
+
+  const alertsOn = nativeOn || (notes.enabled && notifyPermission === 'granted')
+
+  async function turnOn() {
+    if (window.Capacitor?.isNativePlatform?.()) {
+      const ok = await askNativeAlerts(settings)
+      if (!ok) return
+      setNativeOn(true)
+      updateSettings({ ...settings, notifications: { ...settings.notifications, enabled: true } })
+      return
+    }
+    await enableNotifications()
+    await subscribeWebAlerts({
+      quietStart: settings.quietStart,
+      quietEnd: settings.quietEnd,
+      timezone,
+      kidsMode: settings.kidsMode,
+    })
+  }
+
   return (
     <div className="house">
       <LocationEditor />
@@ -67,12 +97,11 @@ export function SettingsPanel() {
 
       <section>
         <h2>Launch alerts</h2>
-        <p className="lede">For a reminder you can count on, add the launch to your calendar.</p>
-        {notifyPermission === 'unsupported' ? (
-          <p className="note">This browser does not offer notifications. Subscribe to the launch calendar instead.</p>
+        {alertsOn ? (
+          <p className="lede alert-status">{ALERTS_ON}</p>
         ) : (
-          <button className="btn" type="button" onClick={() => void enableNotifications()}>
-            {notes.enabled && notifyPermission === 'granted' ? 'Alerts are on' : 'Allow alerts'}
+          <button className="btn btn-fill" type="button" onClick={() => void turnOn()}>
+            {ALERT_ASK_BUTTON}
           </button>
         )}
         <div className="choice" style={{ marginTop: '0.8rem' }} role="group" aria-label="How early">
