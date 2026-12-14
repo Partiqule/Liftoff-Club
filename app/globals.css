@@ -1372,6 +1372,8 @@ h1.tonight-lead {
 .predict-votes button {
   min-height: 44px;
   padding: 0.35rem 0.2rem;
+  border: 0;
+  box-shadow: none;
   background: transparent;
   color: #173f4f;
   font-family: var(--font-text);
