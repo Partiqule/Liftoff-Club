@@ -1,0 +1,17 @@
+{
+  "id": "fixture-watch-preview",
+  "name": "Paper rocket sample",
+  "date": "2099-01-01",
+  "headline": "A bright climb you can follow",
+  "watchFor": [
+    { "time": "2 min before", "text": "The clock goes quiet. Everyone waits." },
+    { "time": "Liftoff", "text": "A bright flame, then a slow climb." },
+    { "time": "8 min later", "text": "The engines stop. The rocket is in space." }
+  ],
+  "whyItMatters": "This flight carries satellites that help phones talk and help us see the weather.",
+  "funNumber": {
+    "text": "The rocket is taller than twenty stories.",
+    "source": "Public rocket fact sheet"
+  },
+  "sources": ["https://example.com/launch-notes"]
+}
