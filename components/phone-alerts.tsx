@@ -126,37 +126,6 @@ export function PhoneAlerts() {
     void syncPhoneAlerts({ kidsMode: settings.kidsMode, quietStart: settings.quietStart, quietEnd: settings.quietEnd, timezone })
   }, [pushEnabled, settings.kidsMode, settings.quietStart, settings.quietEnd, timezone])
 
-  async function allow() {
-    if (!pushEnabled || ios) return
-    if (typeof Notification === 'undefined' || typeof Notification.requestPermission !== 'function') return
-    if (!('serviceWorker' in navigator) || !navigator.serviceWorker?.register) return
-    const permission = await Notification.requestPermission()
-    if (permission !== 'granted') return
-    const registration = await navigator.serviceWorker.register('/sw.js')
-    if (!registration.pushManager?.subscribe) return
-    const config = (await fetch('/api/push/config').then((response) => response.json())) as { enabled?: boolean; publicKey?: string }
-    if (!config.enabled || !config.publicKey) return
-    const key = urlBase64ToUint8Array(config.publicKey)
-    const subscription = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: key.buffer.slice(key.byteOffset, key.byteOffset + key.byteLength) as ArrayBuffer,
-    })
-    const launchIds = readFollowedLaunchIds()
-    await fetch('/api/push/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        subscription: subscription.toJSON(),
-        launchIds,
-        quietStart: settings.quietStart,
-        quietEnd: settings.quietEnd,
-        timezone,
-        kidsMode: false,
-      }),
-    })
-    updateSettings({ ...settings, notifications: { ...settings.notifications, enabled: true } })
-  }
-
   async function erase() {
     const subscription = await currentSubscription().catch(() => null)
     if (subscription) {
@@ -202,23 +171,9 @@ export function PhoneAlerts() {
       <section>
         <h2>One hour before, and at liftoff</h2>
         {townZone || zoneReady ? <p className="meta">Times in the alert use {zoneName}.</p> : null}
-        {pushReady === 'unknown' ? (
-          <p className="lede">Checking whether this copy can send phone alerts.</p>
-        ) : !pushEnabled ? (
-          <p className="lede">This copy of the site does not have phone alerts turned on yet. The calendar feed still works.</p>
-        ) : ios ? (
-          <p className="lede">Add Liftoff Club to the home screen first. iOS only sends web alerts to an installed home screen app.</p>
-        ) : (
-          <>
-            <p className="lede">
-              A parent can allow a flyover alert while kids mode stays on. You also get a note about one hour before a launch you follow, at liftoff, and when the public clock moves. Quiet hours still apply.
-            </p>
-            <button className="btn btn-fill" type="button" onClick={() => void allow()}>
-              Allow phone alerts
-            </button>
-            <p className="meta">{followed.length === 0 ? 'No reminders yet. Open a launch and tap Remind me.' : `${followed.length} reminder${followed.length === 1 ? '' : 's'} on this phone.`}</p>
-          </>
-        )}
+        {pushEnabled && !ios ? (
+          <p className="meta">{followed.length === 0 ? 'No reminders yet. Open a launch and tap Remind me.' : `${followed.length} reminder${followed.length === 1 ? '' : 's'} on this phone.`}</p>
+        ) : null}
       </section>
 
       <section>
@@ -236,4 +191,40 @@ export function PhoneAlerts() {
 
 export async function syncPhoneAlerts(input: { kidsMode: boolean; quietStart: string; quietEnd: string; timezone: string }) {
   await syncSubscription({ ...input, launchIds: readFollowedLaunchIds() })
+}
+
+/** Saves a phone subscription after permission is already granted. */
+export async function subscribeWebAlerts(input: { quietStart: string; quietEnd: string; timezone: string; kidsMode: boolean }): Promise<boolean> {
+  if (iosNeedsHomeScreen()) return false
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return false
+  if (!('serviceWorker' in navigator) || !navigator.serviceWorker?.register) return false
+  try {
+    const registration = await navigator.serviceWorker.register('/sw.js')
+    if (!registration.pushManager?.subscribe) return false
+    const config = (await fetch('/api/push/config').then((response) => response.json())) as { enabled?: boolean; publicKey?: string }
+    if (!config.enabled || !config.publicKey) return false
+    const key = urlBase64ToUint8Array(config.publicKey)
+    const existing = registration.pushManager.getSubscription ? await registration.pushManager.getSubscription() : null
+    const subscription =
+      existing ??
+      (await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: key.buffer.slice(key.byteOffset, key.byteOffset + key.byteLength) as ArrayBuffer,
+      }))
+    await fetch('/api/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        subscription: subscription.toJSON(),
+        launchIds: readFollowedLaunchIds(),
+        quietStart: input.quietStart,
+        quietEnd: input.quietEnd,
+        timezone: input.timezone,
+        kidsMode: input.kidsMode,
+      }),
+    })
+    return true
+  } catch {
+    return false
+  }
 }
